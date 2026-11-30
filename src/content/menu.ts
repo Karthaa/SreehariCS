@@ -46,6 +46,9 @@ export const dishes: Dish[] = [
 export const dishById = Object.fromEntries(dishes.map((d) => [d.id, d])) as Record<string, Dish>;
 
 export const menuNotes = {
+  /** The 22 dishes are menu options, not one fixed package. */
+  options:
+    "These are the dishes on our menu. Your Sadya does not have to include every one: we agree the dishes for your leaf with you when you enquire.",
   customise:
     "We are happy to customise. If you would like to change any dish, tell us when you enquire.",
   arrangements:

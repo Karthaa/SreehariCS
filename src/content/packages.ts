@@ -7,7 +7,17 @@
  * Every dish id must exist in menu.ts.
  */
 
-import { dishes } from "./menu";
+/**
+ * What a quote depends on. Shown on the Packages page. Keep this to factors
+ * the owner confirms; no prices or inclusions are implied.
+ */
+export const quoteFactors: { title: string; text: string }[] = [
+  { title: "Guest count", text: "The number of leaves to prepare and serve." },
+  { title: "Your dishes", text: "Which curries, sides and payasam you choose from our menu." },
+  { title: "Date and serving time", text: "When the Sadya is served, including festival days such as Onam." },
+  { title: "Venue", text: "Where the meal is served, so we can confirm we can reach it." },
+  { title: "Serving arrangements", text: "Any serving staff, paper rolls, glasses or cleaning help you ask for." },
+];
 
 export type AddOnId = "serving-staff" | "paper-rolls" | "glasses" | "cleaning";
 
@@ -20,6 +30,8 @@ export type PriceTier = {
 export type SadyaPackage = {
   id: string;
   name: string;
+  /** Short label above the name. */
+  eyebrow: string;
   summary: string;
   /** Dish ids from menu.ts. */
   dishIds: string[];
@@ -44,8 +56,10 @@ export const packages: SadyaPackage[] = [
   {
     id: "traditional",
     name: "Traditional Sadya",
-    summary: "The full Sreehari leaf: all 22 items from our menu, served in the traditional way.",
-    dishIds: dishes.map((d) => d.id),
+    eyebrow: "From our 22-dish menu",
+    summary: "A traditional leaf chosen from our menu. Tell us how full a Sadya you want, and we will suggest the dishes and agree the final leaf with you.",
+    // Inclusions are agreed per booking, so no fixed dish list is published.
+    dishIds: [],
     pricePerLeaf: null,
     minGuests: null,
     customisable: true,
@@ -54,6 +68,7 @@ export const packages: SadyaPackage[] = [
   {
     id: "custom",
     name: "Your own Sadya",
+    eyebrow: "Made to order",
     summary: "Choose the curries, sides and payasam you want from our menu, and we will plan the leaf with you.",
     dishIds: [],
     pricePerLeaf: null,

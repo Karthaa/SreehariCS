@@ -31,10 +31,14 @@ export default function SadyaPage() {
   return (
     <>
       <JsonLd data={menuLd} />
-      <PageHero eyebrow="Our Sadya" title="The Sreehari Sadya leaf" ml="ശ്രീഹരി സദ്യ" lead={`Twenty-two traditional dishes, served on banana leaf. ${menuNotes.customise}`}>
+      <PageHero eyebrow="Our Sadya" title="The Sreehari Sadya leaf" ml="ശ്രീഹരി സദ്യ" lead={`Our menu of twenty-two traditional Kerala dishes, served on banana leaf. Choose the dishes you want and we will plan your leaf with you.`}>
         <WhatsAppButton variant="light" message={`Namaskaram, I would like a quote for the Sreehari Sadya (${business.name}).`} />
       </PageHero>
       <Section tone="deep">
+        <div className="mx-auto mb-10 max-w-2xl rounded-2xl border border-brass/30 bg-white px-6 py-5 text-center">
+          <p className="eyebrow">Menu options</p>
+          <p className="mt-2 text-lg leading-relaxed text-ink-soft">{menuNotes.options} {menuNotes.customise}</p>
+        </div>
         <MenuExplorer />
       </Section>
       <Section tone="rice">

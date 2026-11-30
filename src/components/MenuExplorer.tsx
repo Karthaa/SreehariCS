@@ -13,7 +13,7 @@ export default function MenuExplorer() {
     <div>
       <div className="relative mx-auto max-w-5xl">
         <SadyaLeaf stage={5} interactive selected={sel} onSelect={setSel} className="w-full" title="Interactive illustration of the Sreehari Sadya leaf. Select a dish to see its name." />
-        <p className="mt-2 text-center text-xs text-ink-soft">Illustration. Tap a numbered dish to see its name.</p>
+        <p className="mt-2 text-center text-xs text-ink-soft">Illustration showing every dish on our menu. Tap a numbered dish to see its name.</p>
       </div>
       <div aria-live="polite" className="mx-auto mt-6 max-w-xl">
         {d && (

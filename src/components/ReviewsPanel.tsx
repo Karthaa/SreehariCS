@@ -36,14 +36,14 @@ export default function ReviewsPanel() {
         <a href={reviewWriteHref()} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between gap-4 rounded-2xl bg-green px-6 py-5 text-white transition-colors hover:bg-green-deep" data-track="review-write">
           <span>
             <span className="block text-lg font-semibold">Review us on Google</span>
-            <span className="block text-sm text-white/75">Opens our Google Business Profile</span>
+            <span className="block text-sm text-white/75">{business.google.reviewWriteUrl ? "Opens the Google review form" : "Opens our Google Business Profile"}</span>
           </span>
           <ArrowIcon className="h-5 w-5 transition-transform group-hover:translate-x-1" />
         </a>
         <a href={business.google.reviewsReadUrl} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between gap-4 rounded-2xl border border-green/20 bg-white px-6 py-5 text-green-deep transition-colors hover:border-green" data-track="review-read">
           <span>
             <span className="block text-lg font-semibold">Read our Google Reviews</span>
-            <span className="block text-sm text-ink-soft">See what customers have written</span>
+            <span className="block text-sm text-ink-soft">See what customers have written on Google Maps</span>
           </span>
           <ArrowIcon className="h-5 w-5 transition-transform group-hover:translate-x-1" />
         </a>

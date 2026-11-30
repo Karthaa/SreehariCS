@@ -60,12 +60,12 @@ export default function Home() {
             title="A Sadya the way Kerala has always served it"
             lead={
               <>
-                Sreehari is a pure vegetarian catering service led by {business.owner.name}. We cook and serve one thing with care: the traditional Kerala Sadya, from the first spoon of parippu to the last of the pradhaman.
+                Sreehari is a pure vegetarian catering service led by {business.owner.name}. Our speciality is the traditional Kerala Sadya, from the first spoon of parippu to the last of the pradhaman.
               </>
             }
           />
           <div className="grid grid-cols-3 gap-4 text-center">
-            <Fact big="22" small="items on our Sadya leaf" />
+            <Fact big="22" small="dishes on our Sadya menu" />
             <Fact big="100%" small="pure vegetarian" />
             <Fact big="Leaf" small="served the traditional way" />
           </div>
@@ -86,7 +86,7 @@ export default function Home() {
       {/* Menu highlight */}
       <Section tone="white">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <SectionHeading eyebrow="Our Sadya" title="Twenty-two items, one leaf" lead={menuNotes.customise} />
+          <SectionHeading eyebrow="Our Sadya" title="Twenty-two dishes to choose from" lead={menuNotes.options} />
           <Link href="/sadya" className="inline-flex shrink-0 items-center gap-2 font-semibold text-green hover:text-green-deep">
             Explore the full menu <ArrowIcon />
           </Link>
@@ -106,11 +106,11 @@ export default function Home() {
 
       {/* Packages */}
       <Section tone="rice">
-        <SectionHeading eyebrow="Sadya collections" title="Choose your leaf" lead="Every quote is prepared for your guest count, menu and venue." />
+        <SectionHeading eyebrow="Sadya collections" title="Choose your leaf" lead="Every quote is prepared for your guest count, the dishes you choose, your date and your venue." />
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {packages.map((p) => (
             <div key={p.id} className={`flex flex-col rounded-3xl p-8 ${p.highlight ? "bg-green-deep text-rice" : "border border-green/15 bg-white"}`}>
-              <p className={`eyebrow ${p.highlight ? "!text-brass-light" : ""}`}>{p.dishIds.length ? `${p.dishIds.length} items` : "Made to order"}</p>
+              <p className={`eyebrow ${p.highlight ? "!text-brass-light" : ""}`}>{p.eyebrow}</p>
               <h3 className={`mt-3 font-display text-3xl font-semibold ${p.highlight ? "text-rice" : "text-green-deep"}`}>{p.name}</h3>
               <p className={`mt-3 leading-relaxed ${p.highlight ? "text-rice/80" : "text-ink-soft"}`}>{p.summary}</p>
               <p className={`mt-6 font-semibold ${p.highlight ? "text-brass-light" : "text-green"}`}>{priceLabel(p)}</p>

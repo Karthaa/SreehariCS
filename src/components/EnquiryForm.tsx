@@ -98,7 +98,7 @@ export default function EnquiryForm({ defaultOccasion = "", defaultPackage = "" 
     if (!w) window.location.href = url;
   }
 
-  const field = "mt-2 block w-full rounded-xl border border-green/20 bg-white px-4 py-3 text-base text-ink shadow-[inset_0_1px_2px_rgba(0,0,0,.04)] placeholder:text-ink-soft/60 focus:border-green focus:outline-none focus:ring-2 focus:ring-green/20";
+  const field = "mt-2 block w-full rounded-xl border border-green/20 bg-white px-4 py-3 text-base text-ink shadow-[inset_0_1px_2px_rgba(0,0,0,.04)] placeholder:text-ink-soft/90 focus:border-green focus:outline-none focus:ring-2 focus:ring-green/20";
   const label = "block text-sm font-semibold text-green-deep";
   const err = (k: keyof Fields) =>
     errors[k] ? (

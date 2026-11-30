@@ -40,7 +40,7 @@ export default function Footer() {
               <a href={`tel:${business.phone.tel}`} className="hover:text-white hover:underline underline-offset-4">Call {business.phone.display}</a>
             </p>
             <p>
-              <a href={business.google.mapsShareUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline underline-offset-4">Find us on Google Maps</a>
+              <a href={business.google.directionsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline underline-offset-4">Find us on Google Maps</a>
             </p>
           </address>
         </div>

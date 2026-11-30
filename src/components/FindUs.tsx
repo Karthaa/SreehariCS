@@ -59,7 +59,7 @@ export default function FindUs() {
                   Show the map here
                 </button>
               ) : (
-                <a href={business.google.mapsShareUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-rice px-5 py-2.5 font-semibold text-green-deep hover:bg-white" data-track="maps">
+                <a href={business.google.directionsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-rice px-5 py-2.5 font-semibold text-green-deep hover:bg-white" data-track="maps">
                   Open in Google Maps <ArrowIcon />
                 </a>
               )}

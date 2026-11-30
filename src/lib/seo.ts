@@ -42,7 +42,7 @@ export function localBusinessJsonLd() {
       addressCountry: business.address.country,
     },
     areaServed: { "@type": "AdministrativeArea", name: "Ernakulam, Kerala" },
-    hasMap: business.google.mapsShareUrl,
+    hasMap: business.google.directionsUrl,
     sameAs: [business.google.mapsShareUrl, business.social.facebook, business.social.instagram].filter(Boolean),
     hasMenu: `${siteUrl}/sadya`,
   };

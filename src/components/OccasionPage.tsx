@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import { occasions } from "@/content/occasions";
 import { PageHero, Section, SectionHeading } from "./Section";
 import EnquiryForm from "./EnquiryForm";
 import WhatsAppButton from "./WhatsAppButton";
@@ -17,10 +19,14 @@ type Props = {
 };
 
 export default function OccasionPage({ occasionId, eyebrow, title, ml, lead, points, message }: Props) {
+  const photo = occasions.find((o) => o.id === occasionId)?.photo;
   return (
     <>
       <PageHero eyebrow={eyebrow} title={title} ml={ml} lead={lead}>
         <WhatsAppButton variant="light" message={message} />
+        <a href="#enquire" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-rice/30 px-6 py-3 font-semibold text-rice hover:bg-rice hover:text-green-deep">
+          Check your date
+        </a>
       </PageHero>
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
@@ -40,10 +46,16 @@ export default function OccasionPage({ occasionId, eyebrow, title, ml, lead, poi
               <Link href="/packages" className="inline-flex items-center gap-2 font-semibold text-green hover:text-green-deep">Packages <ArrowIcon /></Link>
             </div>
           </div>
-          <div>
-            <SadyaLeaf stage={5} className="w-full drop-shadow-[0_30px_40px_rgba(8,61,39,.2)]" />
-            <p className="mt-2 text-center text-xs text-ink-soft">Illustration of the Sreehari Sadya leaf.</p>
-          </div>
+          {photo ? (
+            <figure>
+              <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-[0_30px_60px_-40px_rgba(8,61,39,.5)]" />
+            </figure>
+          ) : (
+            <div>
+              <SadyaLeaf stage={5} className="w-full drop-shadow-[0_30px_40px_rgba(8,61,39,.2)]" />
+              <p className="mt-2 text-center text-xs text-ink-soft">Illustration of the Sreehari Sadya leaf.</p>
+            </div>
+          )}
         </div>
       </Section>
       <Section tone="deep" id="enquire">

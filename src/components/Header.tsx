@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Logo from "./Logo";
 import { whatsappLink, defaultEnquiryMessage, business } from "@/content/business";
 import { WhatsAppIcon } from "./icons";
@@ -12,10 +12,28 @@ import { nav } from "@/content/nav";
 export default function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  useEffect(() => setOpen(false), [pathname]);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const wasOpen = useRef(false);
+  // Closing because a page link was followed: don't pull focus back to the button.
+  useEffect(() => { wasOpen.current = false; setOpen(false); }, [pathname]);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    // While the menu is open, keep keyboard and screen-reader focus inside it.
+    const behind = [document.getElementById("main"), document.querySelector("footer")];
+    behind.forEach((el) => el?.toggleAttribute("inert", open));
+    if (open) {
+      panelRef.current?.querySelector<HTMLElement>("a")?.focus();
+      const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+      document.addEventListener("keydown", onKey);
+      wasOpen.current = true;
+      return () => {
+        document.removeEventListener("keydown", onKey);
+        document.body.style.overflow = "";
+        behind.forEach((el) => el?.removeAttribute("inert"));
+      };
+    }
+    if (wasOpen.current) { toggleRef.current?.focus(); wasOpen.current = false; }
   }, [open]);
 
   return (
@@ -57,6 +75,7 @@ export default function Header() {
             <WhatsAppIcon className="h-4.5 w-4.5" /> Enquire
           </a>
           <button
+            ref={toggleRef}
             type="button"
             className="inline-flex h-11 w-11 items-center justify-center rounded-full text-green-deep hover:bg-rice-deep lg:hidden"
             aria-expanded={open}
@@ -72,7 +91,7 @@ export default function Header() {
       </div>
     </header>
       {open && (
-        <div id="mobile-nav" className="fixed inset-x-0 top-[72px] bottom-0 z-50 overflow-y-auto bg-rice lg:hidden">
+        <div id="mobile-nav" ref={panelRef} className="fixed inset-x-0 top-[72px] bottom-0 z-50 overflow-y-auto bg-rice lg:hidden">
           <nav aria-label="Mobile" className="px-6 py-6">
             <ul className="divide-y divide-green/10">
               <li><Link href="/" className="block py-4 font-display text-2xl text-green-deep">Home</Link></li>

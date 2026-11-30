@@ -4,6 +4,12 @@ export type Occasion = {
   ml?: string;
   href?: string;
   summary: string;
+  /**
+   * Optional genuine Sreehari photo for this occasion (file in /public/gallery).
+   * Shown on the occasion card and landing page only when set; nothing is
+   * shown in its place until then. Never use stock or AI-generated images.
+   */
+  photo?: GalleryPhoto;
 };
 
 /**
@@ -16,7 +22,7 @@ export const occasions: Occasion[] = [
     name: "Wedding Sadya",
     ml: "കല്യാണ സദ്യ",
     href: "/occasions/wedding-sadya",
-    summary: "A full leaf for every guest, planned with you around your muhurtham.",
+    summary: "A traditional leaf for every guest, planned with you around your muhurtham.",
   },
   {
     id: "onam",

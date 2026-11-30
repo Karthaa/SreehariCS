@@ -58,18 +58,24 @@ export const business = {
     /** Supplied share link, tested in a real browser on 30 Nov 2026. */
     mapsShareUrl: "https://share.google/F1KX7LJ8n4786PxZW",
     /**
-     * Directions. Defaults to the verified share link, which opens the
-     * business on Google Maps with its Directions button.
+     * Directions. The share link above lands on a Google Search page on
+     * desktop, so directions use the Google Maps place page instead. This URL
+     * was copied from the business's own Google listing (not built by hand)
+     * and checked in a browser on 30 Nov 2026: it opens the Sreehari profile
+     * in Google Maps, with its Directions button.
      */
-    directionsUrl: "https://share.google/F1KX7LJ8n4786PxZW",
+    directionsUrl:
+      "https://www.google.com/maps/place/Sreehari+Pure+Vegetarian+Catering+Services+Kochi/data=!4m2!3m1!1s0x3b080b79fa91abaf:0x73b080b16fd40653",
     /**
-     * Official "Ask for reviews" link from the Google Business Profile
-     * dashboard. Not constructed by hand. Until it is supplied, the review
-     * button opens the business profile, where "Write a review" is available.
+     * Official review link from the Google Business Profile ("Get more
+     * reviews" > Review link). Copied from the profile, not constructed, and
+     * checked on 30 Nov 2026: it opens the Sreehari profile's review page.
+     * Set to null to fall back to the profile link.
      */
-    reviewWriteUrl: null as string | null,
-    /** Link to read reviews. Defaults to the profile share link. */
-    reviewsReadUrl: "https://share.google/F1KX7LJ8n4786PxZW",
+    reviewWriteUrl: "https://g.page/r/CVMG1G-xgLBzEBE/review" as string | null,
+    /** Link to read reviews: the profile's Google Maps page. */
+    reviewsReadUrl:
+      "https://www.google.com/maps/place/Sreehari+Pure+Vegetarian+Catering+Services+Kochi/data=!4m2!3m1!1s0x3b080b79fa91abaf:0x73b080b16fd40653",
     /**
      * `src` value from Google Maps > Share > Embed a map, for this profile.
      * Until supplied, the Find Us section shows the address card and

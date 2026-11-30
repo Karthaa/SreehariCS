@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Logo from "./Logo";
-import { business, whatsappLink, defaultEnquiryMessage } from "@/content/business";
+import { business, whatsappLink, defaultEnquiryMessage, reviewWriteHref } from "@/content/business";
 import { nav } from "@/content/nav";
 
 export default function Footer() {
@@ -41,6 +41,10 @@ export default function Footer() {
             </p>
             <p>
               <a href={business.google.directionsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline underline-offset-4">Find us on Google Maps</a>
+            </p>
+            <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-rice/75">
+              <a href={business.google.reviewsReadUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline underline-offset-4">Google reviews</a>
+              <a href={reviewWriteHref()} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline underline-offset-4">Write a review</a>
             </p>
           </address>
         </div>

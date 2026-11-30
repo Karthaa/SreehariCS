@@ -1,4 +1,4 @@
-import { business, whatsappLink, defaultEnquiryMessage } from "@/content/business";
+import { business, whatsappLink, defaultEnquiryMessage, reviewWriteHref } from "@/content/business";
 import { PageHero, Section, SectionHeading } from "@/components/Section";
 import EnquiryForm from "@/components/EnquiryForm";
 import EnquiryChecklist from "@/components/EnquiryChecklist";
@@ -48,6 +48,11 @@ export default function ContactPage() {
       <Section tone="deep" id="find-us">
         <SectionHeading eyebrow="Find us" title="Location" />
         <div className="mt-10"><FindUs /></div>
+        <p className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-[0.95rem]">
+          <a href={business.google.directionsUrl} target="_blank" rel="noopener noreferrer" className="link">Sreehari on Google Maps</a>
+          <a href={business.google.reviewsReadUrl} target="_blank" rel="noopener noreferrer" className="link">Read Google reviews</a>
+          <a href={reviewWriteHref()} target="_blank" rel="noopener noreferrer" className="link">Write a Google review</a>
+        </p>
       </Section>
     </>
   );

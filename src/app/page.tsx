@@ -9,7 +9,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import EnquiryForm from "@/components/EnquiryForm";
 import EnquiryChecklist from "@/components/EnquiryChecklist";
 import FindUs from "@/components/FindUs";
-import ReviewsPanel from "@/components/ReviewsPanel";
+import ReviewSection from "@/components/ReviewSection";
 import GalleryGrid from "@/components/GalleryGrid";
 import PhotoFrame from "@/components/PhotoFrame";
 import { Section, SectionHeading, LeafPattern } from "@/components/Section";
@@ -174,6 +174,11 @@ export default function Home() {
         </Section>
       )}
 
+      {/* Kind words and experiences: after the storytelling, before the final WhatsApp enquiry */}
+      <Section tone="deep" id="reviews">
+        <ReviewSection />
+      </Section>
+
       {/* Enquiry */}
       <Section tone="rice" id="enquire">
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
@@ -183,19 +188,17 @@ export default function Home() {
               title="Tell us about your occasion"
               lead="Fill in what you know. WhatsApp opens with your details ready to send, and we reply to talk through the arrangements."
             />
+            <div className="mt-8">
+              <WhatsAppButton size="lg" label="Check your date on WhatsApp" message="Namaskaram, I would like to check if Sreehari is available for my Sadya date." />
+            </div>
             <EnquiryChecklist className="mt-10" />
           </div>
           <EnquiryForm />
         </div>
       </Section>
 
-      {/* Reviews */}
-      <Section tone="deep" id="reviews" tight>
-        <ReviewsPanel />
-      </Section>
-
       {/* Find us */}
-      <Section tone="rice" id="find-us">
+      <Section tone="white" id="find-us">
         <SectionHeading eyebrow="Find us" title="Visit or message us" />
         <div className="mt-10">
           <FindUs />

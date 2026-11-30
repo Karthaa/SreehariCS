@@ -69,13 +69,22 @@ export const business = {
     /**
      * Official review link from the Google Business Profile ("Get more
      * reviews" > Review link). Copied from the profile, not constructed, and
-     * checked on 30 Nov 2026: it opens the Sreehari profile's review page.
+     * checked on 30 Nov 2026: it opens Google's "Write a review" dialog for
+     * the Sreehari profile. The same link is encoded in
+     * /public/brand/google-review-qr.png (Google's own QR from that panel).
      * Set to null to fall back to the profile link.
      */
     reviewWriteUrl: "https://g.page/r/CVMG1G-xgLBzEBE/review" as string | null,
-    /** Link to read reviews: the profile's Google Maps page. */
+    /**
+     * Read reviews: the listing's Reviews tab in Google Maps. URL captured
+     * from Google Maps after opening the Reviews tab (30 Nov 2026), and checked
+     * to open with Reviews selected. Not the same as the write link above.
+     */
     reviewsReadUrl:
-      "https://www.google.com/maps/place/Sreehari+Pure+Vegetarian+Catering+Services+Kochi/data=!4m2!3m1!1s0x3b080b79fa91abaf:0x73b080b16fd40653",
+      "https://www.google.com/maps/place/Sreehari+Pure+Vegetarian+Catering+Services/@10.0578665,76.384935,17z/data=!4m8!3m7!1s0x3b080b79fa91abaf:0x73b080b16fd40653!8m2!3d10.0578665!4d76.384935!9m1!1b1!16s%2Fg%2F11q41lgss0",
+    /** Official review QR code (PNG) and a printable card with it. */
+    reviewQr: "/brand/google-review-qr.png",
+    reviewCard: "/brand/google-review-card.png",
     /**
      * `src` value from Google Maps > Share > Embed a map, for this profile.
      * Until supplied, the Find Us section shows the address card and

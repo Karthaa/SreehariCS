@@ -31,19 +31,19 @@ export default function ServingSequence() {
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
-      <div className="sticky top-[72px] z-10 -mx-5 self-start bg-rice-deep px-5 py-3 sm:mx-0 sm:rounded-3xl sm:px-0 lg:top-28 lg:bg-transparent lg:py-0 lg:backdrop-blur-none">
+      <div className="sticky top-[72px] z-10 -mx-5 self-start border-b border-brass/20 bg-rice-deep px-5 py-3 sm:mx-0 sm:border-0 sm:px-0 lg:top-28 lg:bg-transparent lg:py-0">
         <SadyaLeaf stage={stage} className="mx-auto w-full max-w-[720px] drop-shadow-[0_30px_40px_rgba(8,61,39,.18)]" title="Illustration of the Sadya serving sequence" />
-        <p className="mt-2 text-center text-xs text-ink-soft lg:mt-4">Illustration. The leaf is built up step by step here; on the day, our team serves in the traditional rounds.</p>
+        <p className="mt-2 text-center text-xs text-ink-soft lg:mt-4">Illustration of the serving order. On the day, the leaf is served in the traditional rounds.</p>
       </div>
-      <ol className="relative space-y-6 pb-4 lg:space-y-0 lg:pt-10">
+      <ol className="relative border-t border-brass/35 pb-4 lg:border-t-0 lg:pt-6">
         {steps.map((s, i) => (
           <li
             key={s.stage}
             ref={(el) => { refs.current[i] = el; }}
             data-stage={s.stage}
-            className={`rounded-2xl border p-6 transition-colors duration-500 lg:flex lg:min-h-[46vh] lg:flex-col lg:justify-center lg:border-0 lg:bg-transparent lg:p-0 ${stage === s.stage ? "border-brass/40 bg-white" : "border-transparent bg-white/50"}`}
+            className={`border-b border-brass/25 py-6 pl-5 transition-colors duration-500 lg:flex lg:min-h-[30vh] lg:flex-col lg:justify-center lg:border-b-0 lg:border-l lg:py-0 lg:pl-8 ${stage === s.stage ? "border-l-2 border-l-brass lg:border-l-brass" : "border-l-2 border-l-transparent lg:border-l-brass/25"}`}
           >
-            <p className="text-sm font-semibold tracking-[0.18em] text-brass">0{s.stage}</p>
+            <p className="text-sm font-semibold tracking-[0.18em] text-brass">{String(s.stage).padStart(2, "0")}</p>
             <h3 className={`mt-2 font-display text-3xl font-semibold transition-colors lg:text-4xl ${stage >= s.stage ? "text-green-deep" : "text-green-deep/60"}`}>{s.title}</h3>
             <p lang="ml" className="mt-1 text-brass">{s.ml}</p>
             <p className="mt-3 max-w-md leading-relaxed text-ink-soft">{s.text}</p>

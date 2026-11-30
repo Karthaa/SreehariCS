@@ -1,7 +1,9 @@
 import { business, whatsappLink, defaultEnquiryMessage } from "@/content/business";
 import { PageHero, Section, SectionHeading } from "@/components/Section";
 import EnquiryForm from "@/components/EnquiryForm";
+import EnquiryChecklist from "@/components/EnquiryChecklist";
 import FindUs from "@/components/FindUs";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import { PhoneIcon, WhatsAppIcon } from "@/components/icons";
 import { pageMeta } from "@/lib/seo";
 
@@ -14,17 +16,32 @@ export const metadata = pageMeta({
 export default function ContactPage() {
   return (
     <>
-      <PageHero eyebrow="Contact" title="Let's plan your Sadya" lead="The quickest way to reach us is WhatsApp. Use the form for a complete enquiry, or message or call us directly.">
-        <a href={whatsappLink(defaultEnquiryMessage)} target="_blank" rel="noopener noreferrer" data-track="whatsapp" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-rice px-6 py-3 font-semibold text-green-deep hover:bg-white">
-          <WhatsAppIcon /> {business.whatsapp.display}
-        </a>
-        <a href={`tel:${business.phone.tel}`} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-rice/30 px-6 py-3 font-semibold text-rice hover:bg-rice hover:text-green-deep">
-          <PhoneIcon /> Call us
-        </a>
+      <PageHero
+        eyebrow="Contact"
+        title="Let's plan your Sadya"
+        lead="WhatsApp is the quickest way to reach us. Send a message directly, or use the form below to put your details together first."
+        aside={
+          <div className="kasavu-panel p-7 sm:p-8">
+            <p className="eyebrow">WhatsApp and phone</p>
+            <a href={whatsappLink(defaultEnquiryMessage)} target="_blank" rel="noopener noreferrer" data-track="whatsapp" className="mt-4 flex items-center gap-3 font-display text-[2rem] leading-none font-semibold text-green-deep hover:text-green">
+              <WhatsAppIcon className="h-6 w-6 text-whatsapp" /> {business.whatsapp.display}
+              <span className="sr-only"> (opens WhatsApp)</span>
+            </a>
+            <p className="mt-3 text-sm text-ink-soft">The same number takes calls.</p>
+            <a href={`tel:${business.phone.tel}`} className="btn btn-outline mt-6 w-full sm:w-auto">
+              <PhoneIcon /> Call {business.phone.display}
+            </a>
+          </div>
+        }
+      >
+        <WhatsAppButton size="lg" label="Message us on WhatsApp" />
       </PageHero>
-      <Section id="enquire">
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-          <SectionHeading eyebrow="Enquiry" title="Your Sadya details" lead="Fill in what you know. WhatsApp opens with a ready message; you can edit it before sending." />
+      <Section id="enquire" tone="white">
+        <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <SectionHeading eyebrow="Enquiry form" title="Your Sadya details" lead="Fill in what you know. WhatsApp opens with a ready message, and you can edit it before sending." />
+            <EnquiryChecklist className="mt-10" />
+          </div>
           <EnquiryForm />
         </div>
       </Section>

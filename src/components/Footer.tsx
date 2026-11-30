@@ -10,7 +10,7 @@ export default function Footer() {
       <div className="kasavu" />
       <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
-          <div className="inline-block rounded-2xl bg-white p-3">
+          <div className="inline-block rounded-sm bg-white p-3 outline outline-1 outline-offset-4 outline-brass-light/40">
             <Logo className="h-20 w-auto" />
           </div>
           <p className="mt-6 font-display text-2xl text-rice">{business.name}</p>

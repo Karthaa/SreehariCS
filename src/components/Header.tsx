@@ -38,7 +38,7 @@ export default function Header() {
 
   return (
     <>
-    <header className="sticky top-0 z-40 border-b border-green/10 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
+    <header className="sticky top-0 z-40 border-b border-brass/20 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-green-deep focus:px-4 focus:py-2 focus:text-white">
         Skip to content
       </a>

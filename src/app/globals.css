@@ -61,12 +61,64 @@ body {
 }
 
 .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   font-family: var(--font-sans);
   font-size: 0.75rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--color-brass);
   font-weight: 600;
+}
+/* A short gold rule before each label: a quiet kasavu note, not decoration. */
+.eyebrow::before {
+  content: "";
+  width: 1.75rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+  flex: none;
+}
+
+p { text-wrap: pretty; }
+
+/* Buttons: one primary, one secondary, used everywhere. */
+.btn {
+  display: inline-flex;
+  min-height: 2.875rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 999px;
+  padding: 0.7rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.97rem;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+.btn-outline {
+  border: 1px solid color-mix(in srgb, var(--color-green-deep) 35%, transparent);
+  color: var(--color-green-deep);
+}
+.btn-outline:hover { background: var(--color-green-deep); color: var(--color-rice); border-color: var(--color-green-deep); }
+
+/* Text link with a gold underline that firms up on hover. */
+.link {
+  font-weight: 600;
+  color: var(--color-green);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-brass) 55%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+.link:hover { color: var(--color-green-deep); text-decoration-color: var(--color-brass); }
+
+/* Kasavu panel: an ivory panel edged with a fine gold double line. */
+.kasavu-panel {
+  background: #fff;
+  border: 1px solid color-mix(in srgb, var(--color-brass) 30%, transparent);
+  box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 5px color-mix(in srgb, var(--color-brass) 18%, transparent);
 }
 
 /* Leaf serving stages */

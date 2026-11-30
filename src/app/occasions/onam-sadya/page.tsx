@@ -3,7 +3,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "Onam Sadya Catering in Ernakulam",
-  description: "Book a traditional Onam Sadya in Ernakulam from Sreehari: pure vegetarian, chosen from our 22-dish menu and served on banana leaf, for families, associations and workplaces.",
+  description: "Book a traditional Onam Sadya in Ernakulam from Sreehari: pure vegetarian and served on banana leaf, with the dishes agreed with you, for families, associations and workplaces.",
   path: "/occasions/onam-sadya",
 });
 

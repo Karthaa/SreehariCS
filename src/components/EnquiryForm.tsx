@@ -98,7 +98,7 @@ export default function EnquiryForm({ defaultOccasion = "", defaultPackage = "" 
     if (!w) window.location.href = url;
   }
 
-  const field = "mt-2 block w-full rounded-xl border border-green/20 bg-white px-4 py-3 text-base text-ink shadow-[inset_0_1px_2px_rgba(0,0,0,.04)] placeholder:text-ink-soft/90 focus:border-green focus:outline-none focus:ring-2 focus:ring-green/20";
+  const field = "mt-2 block w-full rounded-md border border-green/25 bg-rice/40 px-4 py-3 text-base text-ink shadow-[inset_0_1px_2px_rgba(0,0,0,.04)] placeholder:text-ink-soft/90 focus:border-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-green/20";
   const label = "block text-sm font-semibold text-green-deep";
   const err = (k: keyof Fields) =>
     errors[k] ? (
@@ -111,7 +111,7 @@ export default function EnquiryForm({ defaultOccasion = "", defaultPackage = "" 
   });
 
   return (
-    <form onSubmit={onSubmit} noValidate className="rounded-3xl border border-green/10 bg-white p-6 shadow-[0_30px_60px_-40px_rgba(8,61,39,.45)] sm:p-9" aria-label="Sadya enquiry">
+    <form onSubmit={onSubmit} noValidate className="kasavu-panel p-6 sm:p-10" aria-label="Sadya enquiry">
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="sm:col-span-2">
           <label htmlFor={`${uid}-name`} className={label}>Your name</label>
@@ -142,7 +142,7 @@ export default function EnquiryForm({ defaultOccasion = "", defaultPackage = "" 
           {err("guests")}
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor={`${uid}-pkg`} className={label}>Sadya</label>
+          <label htmlFor={`${uid}-pkg`} className={label}>Starting point (optional)</label>
           <select id={`${uid}-pkg`} className={field} value={f.pkg} onChange={(e) => set("pkg", e.target.value)}>
             <option value="">Not sure yet</option>
             {packages.map((p) => (<option key={p.id} value={p.id}>{p.name}</option>))}
@@ -154,7 +154,7 @@ export default function EnquiryForm({ defaultOccasion = "", defaultPackage = "" 
             {addOns.map((a) => {
               const checked = f.addOns.includes(a.id);
               return (
-                <label key={a.id} className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-[0.95rem] transition-colors ${checked ? "border-green bg-green/5 text-green-deep" : "border-green/15 text-ink-soft hover:border-green/40"}`}>
+                <label key={a.id} className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-md border px-4 py-3 text-[0.95rem] transition-colors ${checked ? "border-green bg-green/5 text-green-deep" : "border-green/15 text-ink-soft hover:border-green/40"}`}>
                   <input
                     type="checkbox"
                     className="h-4.5 w-4.5 accent-[#0b6640]"
@@ -175,7 +175,7 @@ export default function EnquiryForm({ defaultOccasion = "", defaultPackage = "" 
       <button type="submit" className="mt-7 inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-whatsapp px-7 py-3.5 text-base font-semibold text-white shadow-[0_10px_28px_-12px_rgba(18,140,74,.8)] transition-colors hover:bg-green-deep sm:w-auto" data-track="whatsapp-form">
         <WhatsAppIcon /> Send enquiry on WhatsApp
       </button>
-      <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+      <p className="mt-5 border-t border-brass/20 pt-4 text-sm leading-relaxed text-ink-soft">
         This opens WhatsApp with your details ready to send to {business.whatsapp.display}. Nothing is stored on this website.
       </p>
       <div aria-live="polite">

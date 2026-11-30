@@ -394,16 +394,14 @@ export default function SadyaLeaf({ stage = 5, interactive = false, selected = n
             role="button"
             tabIndex={0}
             aria-pressed={isSel}
-            aria-label={`${dish.number}. ${dish.en}`}
+            aria-label={dish.en}
             onClick={() => onSelect?.(it.id)}
             onKeyDown={handleKey(it.id)}
           >
             {content}
+            {/* Small marker showing the dish can be selected. No numbering: the menu is a guide, not a fixed count. */}
             <g transform={`translate(${it.x + it.r * 0.7} ${it.y - it.r * 0.75})`} pointerEvents="none">
-              <circle r="15" fill={isSel ? "#a9852f" : "#083d27"} stroke="#faf7ef" strokeWidth="2.5" />
-              <text textAnchor="middle" y="5" fontSize="14" fontWeight="700" fill="#faf7ef" fontFamily="system-ui, sans-serif">
-                {dish.number}
-              </text>
+              <circle r={isSel ? 10 : 7} fill={isSel ? "#a9852f" : "#083d27"} stroke="#faf7ef" strokeWidth="2.5" />
             </g>
           </g>
         );

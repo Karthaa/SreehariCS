@@ -12,8 +12,8 @@ export const metadata = pageMeta({
 export default function ReviewsPage() {
   return (
     <>
-      <PageHero eyebrow="Reviews" title="What our guests say" lead="We only show genuine feedback. Read our reviews on Google, or share your own experience." />
-      <Section><ReviewsPanel /></Section>
+      <PageHero eyebrow="Reviews" title="In our guests' words" lead="We show only genuine feedback. Read what customers have written on Google, or share your own experience." />
+      <Section tone="white"><ReviewsPanel /></Section>
       <CtaBand />
     </>
   );

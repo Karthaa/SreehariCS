@@ -1,6 +1,8 @@
 /**
- * The confirmed Sreehari Sadya menu: 22 items, taken from the owner's
- * printed menu sheet. Malayalam names are copied from that sheet.
+ * A recommended selection of Kerala Sadya dishes Sreehari commonly prepares,
+ * taken from the owner's printed menu sheet. It is a guide, not a fixed
+ * combination: never present it as a set number of dishes or a package.
+ * Malayalam names are copied from that sheet.
  * English names and short descriptions are plain-language helpers for
  * visitors and should be checked by the owner.
  *
@@ -46,11 +48,11 @@ export const dishes: Dish[] = [
 export const dishById = Object.fromEntries(dishes.map((d) => [d.id, d])) as Record<string, Dish>;
 
 export const menuNotes = {
-  /** The 22 dishes are menu options, not one fixed package. */
+  /** The dishes are a guide, not one fixed combination. */
   options:
-    "These are the dishes on our menu. Your Sadya does not have to include every one: we agree the dishes for your leaf with you when you enquire.",
+    "A guide to the Kerala Sadya dishes we commonly prepare. There is no fixed combination: tell us about your occasion, guests and preferences, and we will discuss the dishes and arrangements with you.",
   customise:
-    "We are happy to customise. If you would like to change any dish, tell us when you enquire.",
+    "Tell us which dishes you would like and anything you would prefer to change, and we will discuss what suits your occasion.",
   arrangements:
     "Paper rolls, glasses, serving staff, cleaning assistance and other catering-related services can also be arranged on request.",
 };
@@ -64,4 +66,16 @@ export const categoryLabels: Record<DishCategory, string> = {
   fruit: "Fruit",
   drink: "Drinks",
   payasam: "Payasam",
+};
+
+/** One line about each group, shown on the menu page. */
+export const categoryNotes: Record<DishCategory, string> = {
+  rice: "The centre of the leaf.",
+  curry: "Poured over rice or served beside it, in the traditional order.",
+  side: "Lighter accompaniments along the top of the leaf.",
+  pickle: "Sharp, sour and sweet relishes at the tip.",
+  crisp: "Upperi and pappadam for texture.",
+  fruit: "Ripe banana, eaten with payasam or on its own.",
+  payasam: "The sweet finish to the meal.",
+  drink: "To settle the meal.",
 };

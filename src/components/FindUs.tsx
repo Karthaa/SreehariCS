@@ -14,7 +14,7 @@ export default function FindUs() {
   const embed = business.google.mapEmbedSrc;
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-stretch">
-      <div className="flex flex-col rounded-3xl bg-white p-7 shadow-[0_30px_60px_-45px_rgba(8,61,39,.5)] sm:p-9">
+      <div className="kasavu-panel flex flex-col p-7 sm:p-9">
         <div className="flex items-start gap-4">
           <span className="mt-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-green/10 text-green"><PinIcon /></span>
           <div>
@@ -38,7 +38,7 @@ export default function FindUs() {
         </div>
       </div>
 
-      <div className="relative min-h-[320px] overflow-hidden rounded-3xl bg-green-deep">
+      <div className="relative min-h-[320px] overflow-hidden bg-green-deep outline outline-1 outline-offset-[6px] outline-brass/35">
         {embed && load ? (
           <iframe
             src={embed}

@@ -1,12 +1,11 @@
 import Link from "next/link";
-import Image from "next/image";
+import PhotoFrame from "./PhotoFrame";
+import EnquiryChecklist from "./EnquiryChecklist";
 import { occasions } from "@/content/occasions";
 import { PageHero, Section, SectionHeading } from "./Section";
 import EnquiryForm from "./EnquiryForm";
 import WhatsAppButton from "./WhatsAppButton";
-import SadyaLeaf from "./SadyaLeaf";
 import { menuNotes } from "@/content/menu";
-import { ArrowIcon } from "./icons";
 
 type Props = {
   occasionId: string;
@@ -23,44 +22,43 @@ export default function OccasionPage({ occasionId, eyebrow, title, ml, lead, poi
   return (
     <>
       <PageHero eyebrow={eyebrow} title={title} ml={ml} lead={lead}>
-        <WhatsAppButton variant="light" message={message} />
-        <a href="#enquire" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-rice/30 px-6 py-3 font-semibold text-rice hover:bg-rice hover:text-green-deep">
-          Check your date
-        </a>
+        <WhatsAppButton message={message} />
+        <a href="#enquire" className="btn btn-outline">Check your date</a>
       </PageHero>
-      <Section>
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+      <Section tone="white">
+        <div className="grid gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
           <div>
             <SectionHeading eyebrow="What to expect" title="Planned around your day" />
-            <ul className="mt-8 space-y-6">
+            <dl className="mt-10 border-t border-brass/40">
               {points.map((p) => (
-                <li key={p.title} className="border-l-2 border-brass/60 pl-5">
-                  <p className="font-display text-2xl font-semibold text-green-deep">{p.title}</p>
-                  <p className="mt-1 leading-relaxed text-ink-soft">{p.text}</p>
-                </li>
+                <div key={p.title} className="grid gap-1 border-b border-brass/25 py-6 sm:grid-cols-[14rem_1fr] sm:gap-8">
+                  <dt className="font-display text-2xl leading-tight font-semibold text-green-deep">{p.title}</dt>
+                  <dd className="leading-relaxed text-ink-soft sm:pt-1">{p.text}</dd>
+                </div>
               ))}
-            </ul>
-            <p className="mt-8 text-ink-soft">{menuNotes.arrangements}</p>
-            <div className="mt-6 flex flex-wrap gap-5">
-              <Link href="/sadya" className="inline-flex items-center gap-2 font-semibold text-green hover:text-green-deep">See the full Sadya menu <ArrowIcon /></Link>
-              <Link href="/packages" className="inline-flex items-center gap-2 font-semibold text-green hover:text-green-deep">Packages <ArrowIcon /></Link>
-            </div>
+            </dl>
           </div>
           {photo ? (
-            <figure>
-              <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-[0_30px_60px_-40px_rgba(8,61,39,.5)]" />
-            </figure>
+            <PhotoFrame photo={photo} ratio="4/5" sizes="(min-width: 1024px) 40vw, 100vw" />
           ) : (
-            <div>
-              <SadyaLeaf stage={5} className="w-full drop-shadow-[0_30px_40px_rgba(8,61,39,.2)]" />
-              <p className="mt-2 text-center text-xs text-ink-soft">Illustration of the Sreehari Sadya leaf.</p>
-            </div>
+            <aside className="kasavu-panel p-8 sm:p-10 lg:mt-24">
+              <p className="eyebrow">Your occasion, your leaf</p>
+              <p className="mt-4 text-lg leading-relaxed text-ink-soft">{menuNotes.options}</p>
+              <p className="mt-4 leading-relaxed text-ink-soft">{menuNotes.arrangements}</p>
+              <div className="mt-7 flex flex-col gap-3">
+                <Link href="/sadya" className="link">See the dishes we commonly prepare</Link>
+                <Link href="/packages" className="link">How arrangements and quotes work</Link>
+              </div>
+            </aside>
           )}
         </div>
       </Section>
-      <Section tone="deep" id="enquire">
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-          <SectionHeading eyebrow="Enquire" title="Check your date" lead="Send your details and we will reply on WhatsApp with availability and a quote." />
+      <Section tone="rice" id="enquire">
+        <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <SectionHeading eyebrow="Enquire" title="Check your date" lead="Send your details and we will reply on WhatsApp to talk through availability and the arrangements." />
+            <EnquiryChecklist className="mt-10" />
+          </div>
           <EnquiryForm defaultOccasion={occasionId} />
         </div>
       </Section>

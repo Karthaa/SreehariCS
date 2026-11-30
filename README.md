@@ -9,7 +9,7 @@ Built with Next.js (App Router), TypeScript and Tailwind CSS. It is deployed to 
 | Page | Path |
 | --- | --- |
 | Home (hero, serving story, menu, packages, occasions, hospitality, reviews, Find Us, enquiry) | `/` |
-| Our Sadya: interactive leaf and the full 22-item menu | `/sadya` |
+| Our Sadya: interactive leaf and a guide to the dishes Sreehari commonly prepares | `/sadya` |
 | Sadya packages and add-ons | `/packages` |
 | Occasions | `/occasions` |
 | Wedding Sadya landing page | `/occasions/wedding-sadya` |
@@ -30,21 +30,22 @@ All business facts are in **`src/content/`**. Edit them there and every page upd
 | File | What it holds |
 | --- | --- |
 | `business.ts` | Name, tagline, owner, WhatsApp and phone, address, Google Maps and review links, hours, founding year |
-| `menu.ts` | The 22 confirmed Sadya dishes (Malayalam and English) and the menu notes |
+| `menu.ts` | The recommended selection of Sadya dishes (Malayalam and English) and the menu notes |
 | `packages.ts` | Sadya collections, prices (empty for now), guest tiers and add-ons |
 | `occasions.ts` | Occasions, gallery photos, and customer testimonials |
 
 The rules this site follows:
 
 - Only genuine information is published. A value set to `null` is hidden until it is confirmed.
-- **Prices:** set `pricePerLeaf` (rupees per guest) on a package to show "From ₹… per leaf". Add `tiers` for bulk rates. While a price is `null`, the site says "Quoted for your guest count".
+- **Prices:** set `pricePerLeaf` (rupees per guest) on a package to show "From ₹… per leaf". Add `tiers` for bulk rates. While a price is `null`, the site says "Quoted once we have discussed your requirements".
 - **Founding year:** `foundingYear` is 2010, but it is hidden (`showFoundingYear: false`) until it is confirmed. A Facebook listing currently says "25 years", so the two need reconciling first.
 - **Google review link:** `google.reviewWriteUrl` holds the official review link copied from the Google Business Profile ("Get more reviews" > Review link), checked on 30 Nov 2026. If the profile ever changes, copy the new link from the same place. Do not build this link by hand. Set it to `null` to fall back to the profile link.
 - **Directions:** `google.directionsUrl` is the Google Maps place page copied from the business listing. The share link (`mapsShareUrl`) opens a Google Search page on desktop, so it is not used for directions.
 - **Google map embed:** in Google Maps, open the business, choose Share, then Embed a map. Paste only the `src` URL from that code into `google.mapEmbedSrc`. The map then loads when a visitor taps "Show the map here".
 - **Gallery:** put genuine Sreehari photos in `public/gallery/` (about 1600 px wide, WebP or JPEG) and list them in `gallery` in `occasions.ts`, with real alt text. The Gallery page and the home-page strip appear automatically. Never add stock or AI-generated food photos.
 - **Occasion photos:** add a genuine photo to an occasion in `occasions.ts` with `photo: { src, alt, width, height }`. It then appears on the Occasions card and replaces the illustration on that occasion's page. Without one, the illustration stays; no placeholder is shown.
-- **Menu wording:** the 22 dishes are presented as menu options. No package publishes a fixed dish list; the leaf is agreed with each customer. Quote factors on the Packages page are in `quoteFactors` in `packages.ts`.
+- **Menu wording:** the dishes are a recommended selection, a guide and source of ideas. There is no compulsory combination, and the site never states a number of dishes (no "N dishes" or "N curries" in content, headings, metadata or captions). The `number` field in `menu.ts` only orders the list and is never shown. Quote factors on the Packages page are in `quoteFactors` in `packages.ts`.
+- **Business photographs:** `src/content/photos.ts` lists the photo slots (home, menu, founder, hospitality). Each is `null` until a genuine photo is added, and an empty slot shows nothing.
 - **Testimonials:** add only genuine feedback, with the customer's permission, to `testimonials` in `occasions.ts`.
 
 The Sadya artwork in `src/components/SadyaLeaf.tsx` is an illustration, and it is labelled as one on the site. Dish positions are plain numbers in that file. They follow the common Kerala layout and can be adjusted to match how the Sreehari team actually serves.

@@ -1,0 +1,20 @@
+import { notFound } from "next/navigation";
+import { gallery } from "@/content/occasions";
+import GalleryGrid from "@/components/GalleryGrid";
+import { PageHero, Section } from "@/components/Section";
+import CtaBand from "@/components/CtaBand";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta({ title: "Gallery", description: "Photos from Sreehari Sadya occasions in Ernakulam.", path: "/gallery" });
+
+export default function GalleryPage() {
+  // The gallery is published only once genuine Sreehari photos are added.
+  if (!gallery.length) notFound();
+  return (
+    <>
+      <PageHero eyebrow="Gallery" title="Our Sadya, at real occasions" />
+      <Section><GalleryGrid /></Section>
+      <CtaBand />
+    </>
+  );
+}

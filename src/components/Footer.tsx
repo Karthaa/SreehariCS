@@ -1,0 +1,59 @@
+import Link from "next/link";
+import Logo from "./Logo";
+import { business, whatsappLink, defaultEnquiryMessage } from "@/content/business";
+import { nav } from "@/content/nav";
+
+export default function Footer() {
+  const year = new Date().getFullYear();
+  return (
+    <footer className="bg-green-deep text-rice">
+      <div className="kasavu" />
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-[1.3fr_1fr_1fr]">
+        <div>
+          <div className="inline-block rounded-2xl bg-white p-3">
+            <Logo className="h-20 w-auto" />
+          </div>
+          <p className="mt-6 font-display text-2xl text-rice">{business.name}</p>
+          <p className="mt-1 text-brass-light">{business.tagline}</p>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-rice/70">{business.positioning}, {business.market}.</p>
+        </div>
+        <div>
+          <p className="eyebrow !text-brass-light">Explore</p>
+          <ul className="mt-4 space-y-2.5 text-rice/85">
+            {nav.map((n) => (
+              <li key={n.href}><Link href={n.href} className="hover:text-white hover:underline underline-offset-4">{n.label}</Link></li>
+            ))}
+            <li><Link href="/reviews" className="hover:text-white hover:underline underline-offset-4">Reviews</Link></li>
+          </ul>
+        </div>
+        <div>
+          <p className="eyebrow !text-brass-light">Contact</p>
+          <address className="mt-4 space-y-3 not-italic text-rice/85">
+            <p>
+              {business.address.lines.map((l) => (<span key={l} className="block">{l}</span>))}
+              <span className="block">{business.address.region}</span>
+            </p>
+            <p>
+              <a href={whatsappLink(defaultEnquiryMessage)} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline underline-offset-4" data-track="whatsapp">WhatsApp {business.whatsapp.display}</a>
+            </p>
+            <p>
+              <a href={`tel:${business.phone.tel}`} className="hover:text-white hover:underline underline-offset-4">Call {business.phone.display}</a>
+            </p>
+            <p>
+              <a href={business.google.mapsShareUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline underline-offset-4">Find us on Google Maps</a>
+            </p>
+          </address>
+        </div>
+      </div>
+      <div className="border-t border-rice/10">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-sm text-rice/60 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <p>© {year} {business.name}. Owner: {business.owner.name}.</p>
+          <p className="flex gap-4">
+            <Link href="/privacy" className="hover:text-white">Privacy</Link>
+            <span>Sadya illustrations are artwork, not photographs.</span>
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}

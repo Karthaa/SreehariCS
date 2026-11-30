@@ -1,0 +1,102 @@
+/**
+ * Single source of truth for business details.
+ *
+ * Every page reads from this file. Change a value here and rebuild; nothing
+ * else needs editing. Values marked `null` are not yet confirmed by the owner
+ * and are never shown on the site until they are filled in.
+ */
+
+export const business = {
+  /** Confirmed public-facing name (30 Nov 2026). */
+  name: "Sreehari Pure Vegetarian Catering Service",
+  shortName: "Sreehari",
+  /** The logo's own wordmark reads "Sree Hari Catering Services"; the logo is used unchanged. */
+  logoAlt: "Sreehari Catering Services logo with green Ganesha illustration",
+  tagline: "Tradition Served With Purity.",
+  positioning: "Authentic Kerala Vegetarian Sadya Catering",
+  market: "Ernakulam, Kerala",
+
+  owner: {
+    name: "Suresh Kartha",
+    role: "Founder",
+  },
+
+  /**
+   * Reported founding year. Kept hidden until confirmed, because a Facebook
+   * listing currently says "25 years", which conflicts with 2010.
+   * Set `showFoundingYear` to true once the owner confirms.
+   */
+  foundingYear: 2010,
+  showFoundingYear: false,
+
+  whatsapp: {
+    /** E.164 without "+", as wa.me requires. */
+    number: "919633149274",
+    display: "+91 96331 49274",
+  },
+  /** Phone for calls. Same as WhatsApp (also shown on the Google profile). */
+  phone: {
+    tel: "+919633149274",
+    display: "+91 96331 49274",
+  },
+
+  /** Address exactly as supplied by the owner. Nothing is added to it. */
+  address: {
+    lines: ["Kalathil Krishna Bhavan", "Near Kalathil Vettakorumakan Temple"],
+    region: "Ernakulam, Kerala",
+    country: "IN",
+  },
+
+  /**
+   * Service area wording. Exact coverage is not yet confirmed, so the site
+   * only says where the business is based and invites enquiries.
+   */
+  serviceAreaText:
+    "Based in Ernakulam. Tell us your venue when you enquire and we will confirm whether we can serve there.",
+
+  google: {
+    /** Supplied share link, tested in a real browser on 30 Nov 2026. */
+    mapsShareUrl: "https://share.google/F1KX7LJ8n4786PxZW",
+    /**
+     * Directions. Defaults to the verified share link, which opens the
+     * business on Google Maps with its Directions button.
+     */
+    directionsUrl: "https://share.google/F1KX7LJ8n4786PxZW",
+    /**
+     * Official "Ask for reviews" link from the Google Business Profile
+     * dashboard. Not constructed by hand. Until it is supplied, the review
+     * button opens the business profile, where "Write a review" is available.
+     */
+    reviewWriteUrl: null as string | null,
+    /** Link to read reviews. Defaults to the profile share link. */
+    reviewsReadUrl: "https://share.google/F1KX7LJ8n4786PxZW",
+    /**
+     * `src` value from Google Maps > Share > Embed a map, for this profile.
+     * Until supplied, the Find Us section shows the address card and
+     * map buttons without an embedded map.
+     */
+    mapEmbedSrc: null as string | null,
+  },
+
+  /** Enquiry hours. Not yet confirmed (the Google profile shows "Open 24 hours"). */
+  hours: null as string | null,
+
+  social: {
+    facebook: null as string | null,
+    instagram: null as string | null,
+  },
+} as const;
+
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://sreehari-catering.workers.dev").replace(/\/$/, "");
+
+export function whatsappLink(message?: string) {
+  const base = `https://wa.me/${business.whatsapp.number}`;
+  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+}
+
+export const defaultEnquiryMessage =
+  "Namaskaram, I would like to enquire about Sadya catering from Sreehari.";
+
+export function reviewWriteHref() {
+  return business.google.reviewWriteUrl ?? business.google.mapsShareUrl;
+}

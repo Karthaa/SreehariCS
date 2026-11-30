@@ -1,0 +1,64 @@
+/**
+ * The confirmed Sreehari Sadya menu: 22 items, taken from the owner's
+ * printed menu sheet. Malayalam names are copied from that sheet.
+ * English names and short descriptions are plain-language helpers for
+ * visitors and should be checked by the owner.
+ *
+ * Do not add dishes here that are not on the owner's menu.
+ */
+
+export type DishCategory = "rice" | "curry" | "side" | "pickle" | "crisp" | "fruit" | "drink" | "payasam";
+
+export type Dish = {
+  id: string;
+  number: number;
+  ml: string;
+  en: string;
+  description: string;
+  category: DishCategory;
+};
+
+export const dishes: Dish[] = [
+  { id: "choru", number: 1, ml: "ചോറ്", en: "Choru", description: "Steamed Kerala rice, the heart of the leaf.", category: "rice" },
+  { id: "kaalan", number: 2, ml: "കാളൻ", en: "Kaalan", description: "Thick curry of yoghurt and coconut.", category: "curry" },
+  { id: "olan", number: 3, ml: "ഓലൻ / ഇഷ്ടു", en: "Olan / Ishtu", description: "Mild curry in coconut milk.", category: "curry" },
+  { id: "koottukari", number: 4, ml: "കൂട്ടുകറി / എരിശേരി", en: "Koottukari / Erissery", description: "Hearty coconut-roasted vegetable curry.", category: "curry" },
+  { id: "avial", number: 5, ml: "അവിയൽ", en: "Avial", description: "Mixed vegetables in coconut and yoghurt.", category: "curry" },
+  { id: "sambar", number: 6, ml: "സാമ്പാർ", en: "Sambar", description: "Lentil and vegetable curry, poured over rice.", category: "curry" },
+  { id: "thoran", number: 7, ml: "തോരൻ", en: "Thoran", description: "Vegetables stir-fried with grated coconut.", category: "side" },
+  { id: "rasam", number: 8, ml: "രസം", en: "Rasam", description: "Thin, peppery tamarind broth.", category: "curry" },
+  { id: "kichadi", number: 9, ml: "കിച്ചടി", en: "Kichadi", description: "Cooling yoghurt-based side.", category: "side" },
+  { id: "pachadi", number: 10, ml: "പച്ചടി", en: "Pachadi", description: "Sweet-tangy yoghurt-based side.", category: "side" },
+  { id: "neyy-parippu", number: 11, ml: "നേയ് പരിപ്പ്", en: "Neyy Parippu", description: "Dal served with ghee, the first pour on rice.", category: "curry" },
+  { id: "manga-achar", number: 12, ml: "മാങ്ങ അച്ചാർ", en: "Manga Achar", description: "Mango pickle.", category: "pickle" },
+  { id: "naranga-achar", number: 13, ml: "നാരങ്ങ അച്ചാർ", en: "Naranga Achar", description: "Lemon pickle.", category: "pickle" },
+  { id: "puli-inji", number: 14, ml: "പുളിഞ്ചി", en: "Puli Inji", description: "Tamarind and ginger relish.", category: "pickle" },
+  { id: "kaaya-upperi", number: 15, ml: "കായ ഉപ്പേരി", en: "Kaaya Upperi", description: "Crisp banana chips.", category: "crisp" },
+  { id: "sharkara-upperi", number: 16, ml: "ശർക്കര ഉപ്പേരി", en: "Sharkara Upperi", description: "Banana pieces coated in jaggery.", category: "crisp" },
+  { id: "pazham", number: 17, ml: "പഴം", en: "Pazham", description: "Ripe banana.", category: "fruit" },
+  { id: "pappadam", number: 18, ml: "പപ്പടം", en: "Pappadam", description: "Crisp, light pappadam.", category: "crisp" },
+  { id: "moru", number: 19, ml: "മോര്", en: "Moru", description: "Spiced buttermilk.", category: "drink" },
+  { id: "chukku-vellam", number: 20, ml: "ചുക്കുവെള്ളം", en: "Chukku Vellam", description: "Warm dry-ginger drinking water.", category: "drink" },
+  { id: "gothambu-pradhaman", number: 21, ml: "ഗോതമ്പ് പ്രഥമൻ / പരിപ്പ് പ്രഥമൻ", en: "Gothambu or Parippu Pradhaman", description: "Wheat or lentil payasam with jaggery and coconut milk.", category: "payasam" },
+  { id: "palada-pradhaman", number: 22, ml: "പാലട പ്രഥമൻ", en: "Palada Pradhaman", description: "Rice-flake payasam in sweetened milk.", category: "payasam" },
+];
+
+export const dishById = Object.fromEntries(dishes.map((d) => [d.id, d])) as Record<string, Dish>;
+
+export const menuNotes = {
+  customise:
+    "We are happy to customise. If you would like to change any dish, tell us when you enquire.",
+  arrangements:
+    "Paper rolls, glasses, serving staff, cleaning assistance and other catering-related services can also be arranged on request.",
+};
+
+export const categoryLabels: Record<DishCategory, string> = {
+  rice: "Rice",
+  curry: "Curries",
+  side: "Sides",
+  pickle: "Pickles & relish",
+  crisp: "Crisps",
+  fruit: "Fruit",
+  drink: "Drinks",
+  payasam: "Payasam",
+};

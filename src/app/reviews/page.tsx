@@ -3,6 +3,7 @@ import { business } from "@/content/business";
 import { PageHero, Section } from "@/components/Section";
 import { GoogleFeedback } from "@/components/ReviewSection";
 import CtaBand from "@/components/CtaBand";
+import { AddressCard } from "@/components/Address";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -31,6 +32,9 @@ export default function ReviewsPage() {
             </div>
           </div>
         </div>
+      </Section>
+      <Section tone="rice" tight>
+        <AddressCard className="max-w-xl" />
       </Section>
       <CtaBand />
     </>

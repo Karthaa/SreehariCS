@@ -26,7 +26,8 @@ export default function ReviewCarousel({ cardHeading = "h3" }: { cardHeading?: "
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
   const [visible, setVisible] = useState(1);
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState(true); // default; set from the motion preference on mount
+  const [mounted, setMounted] = useState(false);
   const [hold, setHold] = useState({ hover: false, focus: false });
   const [reduced, setReduced] = useState(false);
   const [armed, setArmed] = useState(false);
@@ -36,6 +37,7 @@ export default function ReviewCarousel({ cardHeading = "h3" }: { cardHeading?: "
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     setReduced(mq.matches);
     setPlaying(!mq.matches);
+    setMounted(true);
     const on = () => { setReduced(mq.matches); if (mq.matches) setPlaying(false); };
     mq.addEventListener("change", on);
     return () => mq.removeEventListener("change", on);
@@ -90,7 +92,7 @@ export default function ReviewCarousel({ cardHeading = "h3" }: { cardHeading?: "
   // Any deliberate interaction stops the motion; the visitor can resume it.
   const interact = (fn: () => void) => () => { setPlaying(false); fn(); };
 
-  const paused = !playing || hold.hover || hold.focus;
+  const paused = !mounted || !playing || hold.hover || hold.focus;
   useEffect(() => {
     if (paused) return;
     const id = window.setInterval(() => {
@@ -103,7 +105,7 @@ export default function ReviewCarousel({ cardHeading = "h3" }: { cardHeading?: "
     return () => window.clearInterval(id);
   }, [paused, index, goTo]);
 
-  const status = !playing ? (reduced ? "Motion off: reduced-motion setting." : "Motion paused.") : hold.hover || hold.focus ? "Paused while you read." : "";
+  const status = !mounted ? "" : !playing ? (reduced ? "Motion off: reduced-motion setting." : "Motion paused.") : hold.hover || hold.focus ? "Paused while you read." : "";
   const iconBtn = "inline-flex h-11 w-11 items-center justify-center rounded-full border border-green-deep/30 bg-white text-green-deep transition-colors hover:bg-green-deep hover:text-rice disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-white disabled:hover:text-green-deep";
   const positions = Math.max(1, n - visible + 1);
 

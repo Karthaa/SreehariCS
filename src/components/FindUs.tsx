@@ -20,7 +20,7 @@ export default function FindUs() {
           <div>
             <p className="font-display text-2xl font-semibold text-green-deep">{business.name}</p>
             <address className="mt-2 not-italic leading-relaxed text-ink-soft">
-              {business.address.display.map((l) => (<span key={l} className="block">{l}</span>))}
+              {business.address.display.map((l, i) => (<span key={l}>{i > 0 && <br />}{l}</span>))}
             </address>
           </div>
         </div>

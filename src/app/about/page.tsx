@@ -4,6 +4,7 @@ import { PageHero, Section, SectionHeading } from "@/components/Section";
 import CtaBand from "@/components/CtaBand";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import PhotoFrame from "@/components/PhotoFrame";
+import { AddressCard } from "@/components/Address";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -84,6 +85,7 @@ export default function AboutPage() {
                   </div>
                 ))}
               </dl>
+              <AddressCard className="mt-8" />
             </aside>
           )}
         </div>

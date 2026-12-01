@@ -25,16 +25,16 @@ export const metadata = pageMeta({
 export default function Home() {
   return (
     <>
-      {/* HERO. Refined in place; the separately produced hero film can replace the leaf visual later. */}
+      {/* HERO: AI-generated Sadya film (poster first). Food visual dominant, WhatsApp the main action. */}
       <section className="relative overflow-hidden bg-green-deep text-rice">
         <LeafPattern />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-5 pt-6 pb-12 sm:px-8 sm:pt-10 lg:grid-cols-[0.78fr_1.35fr] lg:gap-10 lg:pt-16 lg:pb-20">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-7 px-5 pt-5 pb-12 sm:px-8 sm:pt-8 lg:grid-cols-[0.72fr_1.4fr] lg:gap-10 lg:pt-14 lg:pb-16">
           <div>
             <p className="rise font-display text-xl text-brass-light sm:text-2xl">{business.name}</p>
-            <h1 className="rise rise-2 mt-4 font-display text-[2.85rem] leading-[1.03] font-semibold text-balance sm:text-6xl lg:text-[4.1rem]">
+            <h1 className="rise rise-2 mt-3 font-display text-[2.6rem] leading-[1.03] font-semibold text-balance sm:text-6xl lg:text-[3.6rem] xl:text-[3.9rem]">
               A Kerala Sadya, planned with your family.
             </h1>
-            <p className="rise rise-3 mt-6 max-w-lg text-lg leading-relaxed text-rice/85">
+            <p className="rise rise-3 mt-5 max-w-md text-lg leading-relaxed text-rice/85">
               Traditional pure vegetarian Sadya catering for weddings, Onam and family occasions in Ernakulam.
             </p>
             <div className="rise rise-4 mt-8 flex flex-wrap gap-3">
@@ -44,7 +44,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <div className="order-first lg:order-none"><HeroMedia /></div>
+          <div className="order-first -mx-5 sm:mx-0 lg:order-none lg:-mr-16 xl:-mr-28"><HeroMedia /></div>
         </div>
         <div className="kasavu" />
       </section>

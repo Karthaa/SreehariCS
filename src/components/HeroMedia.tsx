@@ -48,11 +48,11 @@ export default function HeroMedia() {
 
   return (
     <figure className="relative">
-      <div className="relative aspect-video overflow-hidden rounded-sm bg-green-deep shadow-[0_40px_80px_-40px_rgba(0,0,0,.6)] outline outline-1 outline-offset-[6px] outline-brass-light/35">
+      <div className="relative aspect-video overflow-hidden bg-green-deep shadow-[0_40px_80px_-40px_rgba(0,0,0,.6)] sm:rounded-sm sm:outline sm:outline-1 sm:outline-offset-[6px] sm:outline-brass-light/35">
         <img
           src="/hero/sadya-hero-poster-1280.webp"
           srcSet="/hero/sadya-hero-poster-854.webp 854w, /hero/sadya-hero-poster-1280.webp 1280w"
-          sizes="(min-width: 1152px) 670px, (min-width: 1024px) 58vw, 100vw"
+          sizes="(min-width: 1280px) 800px, (min-width: 1024px) 66vw, 100vw"
           width={1280}
           height={720}
           alt="AI illustration of a traditional Kerala Sadya served on a banana leaf, with rice, parippu, curries, pickles, banana, pappadam and payasam"
@@ -91,7 +91,7 @@ export default function HeroMedia() {
           {playing ? "Pause film" : "Play film"}
         </button>
       </div>
-      <figcaption className="mt-3 hidden text-xs text-rice/75 sm:block">AI-generated illustration of a Sadya, not a photograph of Sreehari&apos;s food.</figcaption>
+      <figcaption className="mt-3 hidden px-5 text-xs text-rice/75 sm:block sm:px-0">AI-generated illustration of a Sadya, not a photograph of Sreehari&apos;s food.</figcaption>
     </figure>
   );
 }

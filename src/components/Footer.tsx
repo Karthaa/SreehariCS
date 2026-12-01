@@ -30,7 +30,7 @@ export default function Footer() {
           <p className="eyebrow !text-brass-light">Contact</p>
           <address className="mt-4 space-y-3 not-italic text-rice/85">
             <p>
-              {business.address.display.map((l) => (<span key={l} className="block">{l}</span>))}
+              {business.address.display.map((l, i) => (<span key={l}>{i > 0 && <br />}{l}</span>))}
             </p>
             <p>
               <a href={whatsappLink(defaultEnquiryMessage)} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline underline-offset-4" data-track="whatsapp">WhatsApp {business.whatsapp.display}</a>

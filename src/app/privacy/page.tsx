@@ -10,10 +10,11 @@ export default function PrivacyPage() {
       <PageHero eyebrow="Privacy" title="Your information" />
       <Section>
         <div className="max-w-2xl space-y-5 text-lg leading-relaxed text-ink-soft">
-          <p>This website does not store the details you type into the enquiry form. When you press the button, your browser opens WhatsApp with a message containing those details, and you choose whether to send it to {business.whatsapp.display}.</p>
-          <p>Messages you send us on WhatsApp are used only to reply to your enquiry and plan your booking.</p>
-          <p>We may use Cloudflare Web Analytics to count page visits. It does not use cookies or track you across other websites.</p>
-          <p>Links to Google Maps and Google reviews take you to Google, whose own privacy policy applies there. The map is only loaded if you choose to show it.</p>
+          <p><strong className="text-green-deep">Enquiry form and dish shortlist.</strong> What you type stays in your browser. This website does not send it to a server or store it. When you press &ldquo;Enquire on WhatsApp&rdquo;, your browser opens WhatsApp with a message containing those details, and nothing is sent until you press Send in WhatsApp to {business.whatsapp.display}.</p>
+          <p><strong className="text-green-deep">WhatsApp messages.</strong> Messages you send us are used only to reply to your enquiry and plan your booking. WhatsApp&apos;s own privacy policy applies to the app.</p>
+          <p><strong className="text-green-deep">Cookies and analytics.</strong> This website sets no cookies and does not currently use any analytics or advertising tools.</p>
+          <p><strong className="text-green-deep">Hosting.</strong> The site is hosted on Cloudflare, which processes technical request data (such as your IP address and browser type) to deliver and protect the site, and may keep short-term logs.</p>
+          <p><strong className="text-green-deep">Google.</strong> Links to Google Maps and Google reviews take you to Google, whose own privacy policy applies there. No Google content is loaded on this site until you follow one of those links.</p>
           <p>Questions? Message us on WhatsApp at {business.whatsapp.display}.</p>
         </div>
       </Section>

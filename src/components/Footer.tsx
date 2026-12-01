@@ -53,7 +53,7 @@ export default function Footer() {
           <p>© {year} {business.name}. Owner: {business.owner.name}.</p>
           <p className="flex gap-4">
             <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-white">Privacy</Link>
-            <span>Sadya illustrations are artwork, not photographs.</span>
+            <span>Sadya images on this site are illustrations, some AI-generated, not photographs.</span>
           </p>
         </div>
       </div>

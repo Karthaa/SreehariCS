@@ -29,6 +29,27 @@ export default function AboutPage() {
         title={`Led by ${business.owner.name}`}
         lead={`${business.name}${business.showFoundingYear ? `, serving since ${business.foundingYear},` : ""} is a pure vegetarian caterer in ${business.market}, specialising in the traditional Kerala Sadya.`}
       />
+      {!photos.founder && (
+        <section className="bg-rice">
+          <figure className="mx-auto max-w-6xl px-5 pt-14 sm:px-8 sm:pt-16">
+            <div className="relative overflow-hidden rounded-sm outline outline-1 outline-offset-[6px] outline-brass/35" style={{ aspectRatio: "2752 / 1536" }}>
+              <img
+                src="/illustrations/sadya-dishes-1400.webp"
+                srcSet="/illustrations/sadya-dishes-800.webp 800w, /illustrations/sadya-dishes-1400.webp 1400w"
+                sizes="(min-width: 1152px) 1100px, 100vw"
+                width={1400}
+                height={781}
+                loading="lazy"
+                decoding="async"
+                alt="AI illustration of Sadya dishes served in a row on a banana leaf"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              <span className="absolute top-3 left-3 rounded-sm bg-green-deep px-2.5 py-1 text-xs font-semibold tracking-wide text-rice">AI illustration</span>
+            </div>
+            <figcaption className="mt-3 text-sm text-ink-soft">An AI-generated illustration of Sadya dishes, not a photograph of Sreehari&apos;s food or events.</figcaption>
+          </figure>
+        </section>
+      )}
       <Section tone="white">
         <div className={`grid gap-14 ${photos.founder ? "lg:grid-cols-[0.8fr_1.2fr] lg:items-start" : "lg:grid-cols-[1.2fr_0.8fr]"}`}>
           {photos.founder && <PhotoFrame photo={photos.founder} ratio="4/5" sizes="(min-width: 1024px) 40vw, 100vw" />}

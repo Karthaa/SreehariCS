@@ -58,6 +58,9 @@ export default function DishShortlist() {
                           <p className="text-[1.05rem] font-semibold text-green-deep">{x.en}</p>
                           <p lang="ml" className="text-[0.95rem] text-brass">{x.ml}</p>
                           <p className="mt-0.5 text-[0.95rem] leading-relaxed text-ink-soft">{x.description}</p>
+                          {x.alternativeTo && dishById[x.alternativeTo] && (
+                            <p className="mt-1 text-sm text-brass">On our menu as an alternative to {dishById[x.alternativeTo].en}</p>
+                          )}
                         </div>
                         <button
                           type="button"

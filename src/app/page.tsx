@@ -3,7 +3,7 @@ import { business } from "@/content/business";
 import { dishById, menuNotes } from "@/content/menu";
 import { occasions, gallery } from "@/content/occasions";
 import { photos } from "@/content/photos";
-import HeroLeaf from "@/components/HeroLeaf";
+import HeroMedia from "@/components/HeroMedia";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import EnquiryForm from "@/components/EnquiryForm";
 import EnquiryChecklist from "@/components/EnquiryChecklist";
@@ -28,7 +28,7 @@ export default function Home() {
       {/* HERO. Refined in place; the separately produced hero film can replace the leaf visual later. */}
       <section className="relative overflow-hidden bg-green-deep text-rice">
         <LeafPattern />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pt-12 pb-14 sm:px-8 lg:grid-cols-[1fr_1.15fr] lg:pt-20 lg:pb-24">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-5 pt-6 pb-12 sm:px-8 sm:pt-10 lg:grid-cols-[0.78fr_1.35fr] lg:gap-10 lg:pt-16 lg:pb-20">
           <div>
             <p className="rise font-display text-xl text-brass-light sm:text-2xl">{business.name}</p>
             <h1 className="rise rise-2 mt-4 font-display text-[2.85rem] leading-[1.03] font-semibold text-balance sm:text-6xl lg:text-[4.1rem]">
@@ -44,11 +44,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <figure className="relative">
-            <div className="absolute inset-x-6 bottom-8 h-10 rounded-[50%] bg-black/30 blur-2xl" aria-hidden="true" />
-            <HeroLeaf className="relative w-full" />
-            <figcaption className="mt-1 text-center text-xs text-rice/70">Illustration, not a photograph.</figcaption>
-          </figure>
+          <div className="order-first lg:order-none"><HeroMedia /></div>
         </div>
         <div className="kasavu" />
       </section>
@@ -100,10 +96,23 @@ export default function Home() {
       {/* 3. Palada */}
       <section className="relative overflow-hidden border-y border-brass/25 bg-rice-deep">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-          <div className="text-center lg:text-left">
-            <p lang="ml" className="font-display text-[3.25rem] leading-none text-brass sm:text-[4.5rem]">പാലട</p>
-            <p className="mt-4 text-sm font-semibold tracking-[0.22em] text-brass uppercase">Palada Pradhaman</p>
-          </div>
+          <figure>
+            <div className="relative overflow-hidden rounded-sm outline outline-1 outline-offset-[6px] outline-brass/35" style={{ aspectRatio: "2752 / 1536" }}>
+              <img
+                src="/illustrations/palada-1400.webp"
+                srcSet="/illustrations/palada-800.webp 800w, /illustrations/palada-1400.webp 1400w"
+                sizes="(min-width: 1024px) 520px, 100vw"
+                width={1400}
+                height={781}
+                loading="lazy"
+                decoding="async"
+                alt="AI illustration of payasam in a brass vessel and small steel cups on a banana leaf"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              <span className="absolute top-3 left-3 rounded-sm bg-green-deep px-2.5 py-1 text-xs font-semibold tracking-wide text-rice">AI illustration</span>
+            </div>
+            <figcaption className="mt-3 flex items-baseline gap-3 text-sm text-ink-soft"><span lang="ml" className="text-brass">പാലട പ്രഥമൻ</span> Palada Pradhaman, illustrated</figcaption>
+          </figure>
           <div>
             <p className="eyebrow">The sweet finish</p>
             <h2 className="mt-4 font-display text-[2.25rem] leading-[1.08] font-semibold text-balance text-green-deep sm:text-5xl">A payasam to end the meal well</h2>
@@ -210,9 +219,9 @@ export default function Home() {
 }
 
 const menuTaste = [
-  { label: "Kootan", ids: ["avial", "olan", "kaalan", "sambar", "koottukari"] },
+  { label: "Curries (Kootan)", ids: ["avial", "olan", "kaalan", "sambar", "koottukari"] },
   { label: "Sides & relish", ids: ["thoran", "pachadi", "kichadi", "puli-inji"] },
-  { label: "Payasam", ids: ["palada-pradhaman", "gothambu-pradhaman"] },
+  { label: "Payasam", ids: ["palada-pradhaman", "gothambu-pradhaman", "parippu-pradhaman"] },
 ];
 
 const planSteps = [

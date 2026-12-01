@@ -103,7 +103,7 @@ export default function ReviewCarousel({ cardHeading = "h3" }: { cardHeading?: "
     return () => window.clearInterval(id);
   }, [paused, index, goTo]);
 
-  const status = !playing ? (reduced ? "Motion is off because your device prefers reduced motion." : "Motion paused.") : hold.hover || hold.focus ? "Paused while you read." : "";
+  const status = !playing ? (reduced ? "Motion off: reduced-motion setting." : "Motion paused.") : hold.hover || hold.focus ? "Paused while you read." : "";
   const iconBtn = "inline-flex h-11 w-11 items-center justify-center rounded-full border border-green-deep/30 bg-white text-green-deep transition-colors hover:bg-green-deep hover:text-rice disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-white disabled:hover:text-green-deep";
   const positions = Math.max(1, n - visible + 1);
 
@@ -133,7 +133,6 @@ export default function ReviewCarousel({ cardHeading = "h3" }: { cardHeading?: "
             )}
             <span>{playing ? "Pause motion" : "Resume motion"}</span>
           </button>
-          <p className="min-h-5 text-sm text-ink-soft" role="status">{status}</p>
         </div>
         <div className="flex items-center gap-3">
           <p className="min-w-[4.5rem] text-center text-sm tabular-nums text-ink-soft" aria-hidden="true">{visible > 1 ? `${index + 1}–${Math.min(n, index + visible)}` : index + 1} of {n}</p>
@@ -146,6 +145,9 @@ export default function ReviewCarousel({ cardHeading = "h3" }: { cardHeading?: "
         </div>
       </div>
 
+      {/* Status on its own fixed-height line: never part of the button name, never shifts the layout. */}
+      <p className="mt-3 h-5 text-sm leading-5 text-ink-soft" role="status">{status}</p>
+
       <ul
         ref={trackRef}
         aria-live={paused ? "polite" : "off"}
@@ -153,7 +155,7 @@ export default function ReviewCarousel({ cardHeading = "h3" }: { cardHeading?: "
         tabIndex={0}
         onPointerDown={() => setPlaying(false)}
         onKeyDown={(e) => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") setPlaying(false); }}
-        className="no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-5 px-5 pt-1 pb-4 sm:mx-0 sm:scroll-px-0 sm:px-0"
+        className="no-scrollbar -mx-5 mt-5 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-5 px-5 pt-1 pb-4 sm:mx-0 sm:scroll-px-0 sm:px-0"
       >
         {slides.map((h, i) => (
           <li

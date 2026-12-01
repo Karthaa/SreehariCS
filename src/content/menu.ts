@@ -18,13 +18,20 @@ export type Dish = {
   en: string;
   description: string;
   category: DishCategory;
+  /** The owner's menu sheet lists this as an either/or pair with another dish. */
+  alternativeTo?: string;
 };
 
 export const dishes: Dish[] = [
   { id: "choru", number: 1, ml: "ചോറ്", en: "Choru", description: "Steamed Kerala rice, the heart of the leaf.", category: "rice" },
   { id: "kaalan", number: 2, ml: "കാളൻ", en: "Kaalan", description: "Thick curry of yoghurt and coconut.", category: "curry" },
-  { id: "olan", number: 3, ml: "ഓലൻ / ഇഷ്ടു", en: "Olan / Ishtu", description: "Mild curry in coconut milk.", category: "curry" },
-  { id: "koottukari", number: 4, ml: "കൂട്ടുകറി / എരിശേരി", en: "Koottukari / Erissery", description: "Hearty coconut-roasted vegetable curry.", category: "curry" },
+  // The menu sheet lists "Olan / Ishtu", "Koottukari / Erissery" and "Gothambu / Parippu Pradhaman"
+  // as alternatives. They are separate choices here so a shortlist names the exact dish.
+  // English descriptions to be confirmed by Suresh Kartha.
+  { id: "olan", number: 3, ml: "ഓലൻ", en: "Olan", description: "Mild dish of vegetables in coconut milk.", category: "curry", alternativeTo: "ishtu" },
+  { id: "ishtu", number: 3.5, ml: "ഇഷ്ടു", en: "Ishtu", description: "Gentle vegetable stew in coconut milk.", category: "curry", alternativeTo: "olan" },
+  { id: "koottukari", number: 4, ml: "കൂട്ടുകറി", en: "Koottukari", description: "Hearty vegetables with roasted coconut.", category: "curry", alternativeTo: "erissery" },
+  { id: "erissery", number: 4.5, ml: "എരിശേരി", en: "Erissery", description: "Pumpkin and beans with roasted coconut.", category: "curry", alternativeTo: "koottukari" },
   { id: "avial", number: 5, ml: "അവിയൽ", en: "Avial", description: "Mixed vegetables in coconut and yoghurt.", category: "curry" },
   { id: "sambar", number: 6, ml: "സാമ്പാർ", en: "Sambar", description: "Lentil and vegetable curry, poured over rice.", category: "curry" },
   { id: "thoran", number: 7, ml: "തോരൻ", en: "Thoran", description: "Vegetables stir-fried with grated coconut.", category: "side" },
@@ -41,7 +48,8 @@ export const dishes: Dish[] = [
   { id: "pappadam", number: 18, ml: "പപ്പടം", en: "Pappadam", description: "Crisp, light pappadam.", category: "crisp" },
   { id: "moru", number: 19, ml: "മോര്", en: "Moru", description: "Spiced buttermilk.", category: "drink" },
   { id: "chukku-vellam", number: 20, ml: "ചുക്കുവെള്ളം", en: "Chukku Vellam", description: "Warm dry-ginger drinking water.", category: "drink" },
-  { id: "gothambu-pradhaman", number: 21, ml: "ഗോതമ്പ് പ്രഥമൻ / പരിപ്പ് പ്രഥമൻ", en: "Gothambu or Parippu Pradhaman", description: "Wheat or lentil payasam with jaggery and coconut milk.", category: "payasam" },
+  { id: "gothambu-pradhaman", number: 21, ml: "ഗോതമ്പ് പ്രഥമൻ", en: "Gothambu Pradhaman", description: "Wheat payasam with jaggery and coconut milk.", category: "payasam", alternativeTo: "parippu-pradhaman" },
+  { id: "parippu-pradhaman", number: 21.5, ml: "പരിപ്പ് പ്രഥമൻ", en: "Parippu Pradhaman", description: "Lentil payasam with jaggery and coconut milk.", category: "payasam", alternativeTo: "gothambu-pradhaman" },
   { id: "palada-pradhaman", number: 22, ml: "പാലട പ്രഥമൻ", en: "Palada Pradhaman", description: "Rice-flake payasam in sweetened milk.", category: "payasam" },
 ];
 
@@ -59,7 +67,7 @@ export const menuNotes = {
 
 export const categoryLabels: Record<DishCategory, string> = {
   rice: "Rice",
-  curry: "Kootan · main dishes",
+  curry: "Curries (Kootan)",
   side: "Sides",
   pickle: "Pickles & relish",
   crisp: "Crisps",

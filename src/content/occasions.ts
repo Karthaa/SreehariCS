@@ -44,7 +44,10 @@ export const gallery: GalleryPhoto[] = [];
 
 /** Genuine customer feedback, added only with the customer's permission. */
 export type Testimonial = { quote: string; name: string; occasion?: string; date?: string; source: "google" | "direct" };
-export const testimonials: Testimonial[] = [];
+export const testimonials: Testimonial[] = [
+  // Public Google review, shown word for word (typos kept) with the owner's approval, 1 Dec 2026.
+  { quote: "Amzinh and super food no words to say all are appreciated. Thanku", name: "Bindu K M", source: "google" },
+];
 
 /**
  * Example occasions: illustrations of how a Sadya might be planned.
@@ -56,19 +59,19 @@ export const exampleOccasions: ExampleOccasion[] = [
   {
     id: "wedding-aluva",
     title: "A wedding Sadya near Aluva",
-    guests: "About 300 guests",
+    guests: "Scenario: about 300 guests",
     points: ["Serving planned around the muhurtham time", "A traditional leaf, with the family's choice of payasam", "Serving staff and paper rolls requested", "Quote shared after the dishes and arrangements are agreed"],
   },
   {
     id: "onam-angamaly",
     title: "An Onam Sadya in Angamaly",
-    guests: "About 120 guests",
+    guests: "Scenario: about 120 guests",
     points: ["Date booked early for the festival days", "Dishes agreed with the organisers", "Glasses and cleaning help after the meal", "Venue confirmed before the quote"],
   },
   {
     id: "family-perumbavoor",
     title: "A family function at home in Perumbavoor",
-    guests: "About 60 guests",
+    guests: "Scenario: about 60 guests",
     points: ["A smaller selection chosen with the family", "Serving time fixed around the function", "Only the help the family asked for", "Everything confirmed on WhatsApp"],
   },
 ];

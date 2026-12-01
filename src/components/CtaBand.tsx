@@ -11,7 +11,7 @@ export default function CtaBand({ title = "Planning a Sadya?", text = "Share you
         <h2 className="mt-8 font-display text-4xl leading-tight font-semibold text-balance text-green-deep sm:text-5xl">{title}</h2>
         <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">{text}</p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <WhatsAppButton size="lg" label="Check your date on WhatsApp" message={message ?? "Namaskaram, I would like to check if Sreehari is available for my Sadya date."} />
+          <WhatsAppButton size="lg" message={message ?? "Namaskaram, I would like to check if Sreehari is available for my Sadya date."} />
           <Link href="/contact#enquire" className="btn btn-outline">
             Use the enquiry form
           </Link>

@@ -1,21 +1,22 @@
 import Image from "next/image";
 import { business } from "@/content/business";
-import { Section } from "@/components/Section";
-import ReviewSection from "@/components/ReviewSection";
+import { PageHero, Section } from "@/components/Section";
+import { GoogleFeedback } from "@/components/ReviewSection";
 import CtaBand from "@/components/CtaBand";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "Customer Reviews",
-  description: "Kind words and experiences: read Google reviews of Sreehari Pure Vegetarian Catering Service, or share your own honest feedback on Google.",
+  description: "Read genuine Google reviews of Sreehari Pure Vegetarian Catering Service, or share your own honest feedback on Google.",
   path: "/reviews",
 });
 
 export default function ReviewsPage() {
   return (
     <>
+      <PageHero eyebrow="Reviews" title="Customer reviews" lead="Genuine feedback from Google, shown word for word. If we have served at your occasion, we would value your honest review." />
       <Section tone="rice">
-        <ReviewSection headingLevel="h1" />
+        <GoogleFeedback headingAs="h2" />
       </Section>
       <Section tone="white" tight>
         <div className="grid gap-10 md:grid-cols-[auto_1fr] md:items-center">
@@ -31,7 +32,7 @@ export default function ReviewsPage() {
           </div>
         </div>
       </Section>
-      <CtaBand title="Planning a Sadya?" text="Share your date, venue and approximate guest count, and we will talk through the arrangements with you." message="Namaskaram, I would like to check if Sreehari is available for my Sadya date." />
+      <CtaBand />
     </>
   );
 }

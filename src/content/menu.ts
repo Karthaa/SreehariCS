@@ -59,7 +59,7 @@ export const menuNotes = {
 
 export const categoryLabels: Record<DishCategory, string> = {
   rice: "Rice",
-  curry: "Curries",
+  curry: "Kootan · main dishes",
   side: "Sides",
   pickle: "Pickles & relish",
   crisp: "Crisps",

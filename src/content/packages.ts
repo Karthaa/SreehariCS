@@ -13,7 +13,7 @@
  */
 export const quoteFactors: { title: string; text: string }[] = [
   { title: "Guest count", text: "The number of leaves to prepare and serve." },
-  { title: "Your dishes", text: "The curries, sides and payasam you would like, using our dishes as a guide." },
+  { title: "Your dishes", text: "The dishes, sides and payasam you would like, using our dishes as a guide." },
   { title: "Date and serving time", text: "When the Sadya is served, including festival days such as Onam." },
   { title: "Venue", text: "Where the meal is served, so we can confirm we can reach it." },
   { title: "Serving arrangements", text: "Any serving staff, paper rolls, glasses or cleaning help you ask for." },
@@ -69,7 +69,7 @@ export const packages: SadyaPackage[] = [
     id: "custom",
     name: "Your own Sadya",
     eyebrow: "Made to order",
-    summary: "Tell us the curries, sides and payasam you would prefer, and we will discuss the leaf with you.",
+    summary: "Tell us the dishes, sides and payasam you would prefer, and we will discuss the leaf with you.",
     dishIds: [],
     pricePerLeaf: null,
     minGuests: null,

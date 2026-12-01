@@ -1,7 +1,8 @@
 import { menuNotes, dishes } from "@/content/menu";
 import { photos } from "@/content/photos";
-import { PageHero, Section } from "@/components/Section";
-import MenuExplorer from "@/components/MenuExplorer";
+import { PageHero, Section, SectionHeading } from "@/components/Section";
+import DishShortlist from "@/components/DishShortlist";
+import SadyaLeaf from "@/components/SadyaLeaf";
 import CtaBand from "@/components/CtaBand";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import PhotoFrame from "@/components/PhotoFrame";
@@ -12,9 +13,17 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Our Kerala Sadya Menu",
   description:
-    "A guide to the traditional Kerala vegetarian Sadya dishes Sreehari commonly prepares, from avial, olan and kaalan to pickles, upperi and pradhaman. Dishes are agreed for each occasion in Ernakulam.",
+    "A guide to the traditional Kerala vegetarian Sadya dishes Sreehari commonly prepares, from avial, olan and kaalan to pickles, upperi and pradhaman. Shortlist dishes and enquire on WhatsApp.",
   path: "/sadya",
 });
+
+const servingOrder = [
+  ["The leaf", "A fresh banana leaf is laid for each guest."],
+  ["Rice and parippu", "Rice first, with parippu and ghee."],
+  ["The dishes", "Sambar, avial, olan, kaalan, thoran and the other dishes are served in turn."],
+  ["Pickles, upperi and pappadam", "Served alongside, with banana."],
+  ["Payasam", "Pradhaman to finish, with moru or rasam to close the meal."],
+];
 
 export default function SadyaPage() {
   const menuLd = {
@@ -36,37 +45,57 @@ export default function SadyaPage() {
         eyebrow="Our Sadya"
         title="Dishes we commonly prepare"
         ml="ശ്രീഹരി സദ്യ"
-        lead="A guide to the traditional Kerala vegetarian Sadya, served on banana leaf. Use it for ideas; your own leaf is decided with us for your occasion."
+        lead="A guide to the traditional Kerala vegetarian Sadya, served on banana leaf. Shortlist the dishes you like, add your own requests, and send them to us on WhatsApp."
         aside={
-          <div className="border-l border-brass/40 pl-6 text-ink-soft">
-            <p className="font-display text-2xl leading-snug text-green-deep">No fixed combination.</p>
-            <p className="mt-2 leading-relaxed">Tell us about your occasion, your guests and your preferences, and we will discuss the dishes and arrangements with you.</p>
+          <div className="border-l-2 border-brass pl-6">
+            <p className="font-display text-[1.75rem] leading-snug text-green-deep">Our dishes are recommendations. Your Sadya is planned with you.</p>
+            <p className="mt-3 leading-relaxed text-ink-soft">{menuNotes.customise}</p>
           </div>
         }
       >
-        <WhatsAppButton message="Namaskaram, I would like to discuss Sadya dishes for my occasion with Sreehari." label="Discuss your menu" />
+        <WhatsAppButton message="Namaskaram, I would like to discuss Sadya dishes for my occasion with Sreehari." />
       </PageHero>
+
       <Section tone="deep">
-        <MenuExplorer />
+        <DishShortlist />
       </Section>
+
       {photos.menuFeature && (
         <Section tone="white">
           <PhotoFrame photo={photos.menuFeature} ratio="3/2" sizes="(min-width: 1152px) 1100px, 100vw" />
         </Section>
       )}
-      <Section tone="rice" tight>
-        <div className="mx-auto grid max-w-4xl gap-8 sm:grid-cols-2">
+
+      <Section tone="white" id="serving">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-center">
           <div>
-            <p className="eyebrow">Your preferences</p>
-            <p className="mt-3 text-lg leading-relaxed text-ink-soft">{menuNotes.customise}</p>
+            <SectionHeading eyebrow="On the day" title="The serving order" ml="സദ്യ വിളമ്പുന്നത്" lead="A Sadya is served in rounds. The order and placement vary between families and regions, and are agreed with you." />
+            <ol className="mt-10 border-t border-brass/35">
+              {servingOrder.map(([t, d], i) => (
+                <li key={t} className="grid grid-cols-[2.25rem_1fr] gap-3 border-b border-brass/25 py-4">
+                  <span className="font-display text-2xl leading-none text-brass">{i + 1}</span>
+                  <span>
+                    <span className="block font-semibold text-green-deep">{t}</span>
+                    <span className="block leading-relaxed text-ink-soft">{d}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
           </div>
-          <div>
-            <p className="eyebrow">Around the meal</p>
-            <p className="mt-3 text-lg leading-relaxed text-ink-soft">{menuNotes.arrangements}</p>
-          </div>
+          <figure>
+            <SadyaLeaf stage={5} className="w-full drop-shadow-[0_30px_40px_rgba(8,61,39,.18)]" title="Illustration of a Sadya on a banana leaf" />
+            <figcaption className="mt-3 text-center text-sm text-ink-soft">Illustration only. Dish positions are indicative, not a fixed layout.</figcaption>
+          </figure>
         </div>
       </Section>
-      <CtaBand title="Plan your leaf with us" text="Tell us the occasion, the approximate guest count and any dishes you have in mind. We will talk it through with you on WhatsApp." />
+
+      <Section tone="rice" tight>
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="eyebrow justify-center">Around the meal</p>
+          <p className="mt-3 text-lg leading-relaxed text-ink-soft">{menuNotes.arrangements}</p>
+        </div>
+      </Section>
+      <CtaBand title="Plan your Sadya with us" text="Tell us the occasion, the approximate guest count and any dishes you have in mind. We will talk it through with you on WhatsApp." />
     </>
   );
 }

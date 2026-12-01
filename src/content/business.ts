@@ -44,6 +44,8 @@ export const business = {
   address: {
     lines: ["Kalathil Krishna Bhavan", "Near Kalathil Vettakorumakan Temple"],
     region: "Ernakulam, Kerala",
+    /** Display form, exactly as the owner asked (1 Dec 2026). */
+    display: ["Kalathil Krishna Bhavan,", "Near Kalathil Vettakorumakan Temple,", "Ernakulam, Kerala."],
     country: "IN",
   },
 

@@ -30,8 +30,7 @@ export default function Footer() {
           <p className="eyebrow !text-brass-light">Contact</p>
           <address className="mt-4 space-y-3 not-italic text-rice/85">
             <p>
-              {business.address.lines.map((l) => (<span key={l} className="block">{l}</span>))}
-              <span className="block">{business.address.region}</span>
+              {business.address.display.map((l) => (<span key={l} className="block">{l}</span>))}
             </p>
             <p>
               <a href={whatsappLink(defaultEnquiryMessage)} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline underline-offset-4" data-track="whatsapp">WhatsApp {business.whatsapp.display}</a>
@@ -42,9 +41,9 @@ export default function Footer() {
             <p>
               <a href={business.google.directionsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline underline-offset-4">Find us on Google Maps</a>
             </p>
-            <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-rice/75">
-              <a href={business.google.reviewsReadUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline underline-offset-4">Google reviews</a>
-              <a href={reviewWriteHref()} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline underline-offset-4">Write a review</a>
+            <p className="flex flex-wrap gap-x-5 text-sm text-rice/75">
+              <a href={business.google.reviewsReadUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-white hover:underline underline-offset-4">Google reviews</a>
+              <a href={reviewWriteHref()} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-white hover:underline underline-offset-4">Write a review</a>
             </p>
           </address>
         </div>
@@ -53,7 +52,7 @@ export default function Footer() {
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-sm text-rice/60 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>© {year} {business.name}. Owner: {business.owner.name}.</p>
           <p className="flex gap-4">
-            <Link href="/privacy" className="hover:text-white">Privacy</Link>
+            <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-white">Privacy</Link>
             <span>Sadya illustrations are artwork, not photographs.</span>
           </p>
         </div>

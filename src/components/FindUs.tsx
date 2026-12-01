@@ -20,8 +20,7 @@ export default function FindUs() {
           <div>
             <p className="font-display text-2xl font-semibold text-green-deep">{business.name}</p>
             <address className="mt-2 not-italic leading-relaxed text-ink-soft">
-              {business.address.lines.map((l) => (<span key={l} className="block">{l}</span>))}
-              <span className="block">{business.address.region}</span>
+              {business.address.display.map((l) => (<span key={l} className="block">{l}</span>))}
             </address>
           </div>
         </div>
@@ -33,7 +32,7 @@ export default function FindUs() {
             <span className="sr-only"> (opens Google Maps)</span>
           </a>
           <a href={whatsappLink("Namaskaram, I would like to enquire about Sadya catering from Sreehari.")} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-green/25 px-5 py-2.5 font-semibold text-green-deep hover:bg-green hover:text-white" data-track="whatsapp">
-            <WhatsAppIcon /> Ask on WhatsApp
+            <WhatsAppIcon /> Enquire on WhatsApp
           </a>
         </div>
       </div>

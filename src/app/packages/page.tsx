@@ -7,7 +7,7 @@ import { ArrowIcon } from "@/components/icons";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Packages and Arrangements",
+  title: "Planning & Quotes",
   description: "How Sreehari plans a Sadya: arrangements and quotes depend on your occasion, guest count, preferred dishes and venue, discussed with you in Ernakulam.",
   path: "/packages",
 });
@@ -23,11 +23,11 @@ export default function PackagesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Packages and arrangements"
-        title="Arranged around your occasion"
+        eyebrow="Arranged around your occasion"
+        title="Planning & Quotes"
         lead="There is no fixed package to choose from. The dishes, the serving and the price depend on your occasion, your guest count and your preferences, and are agreed with you in conversation."
       >
-        <WhatsAppButton message="Namaskaram, I would like to discuss Sadya arrangements and a quote with Sreehari." label="Discuss arrangements" />
+        <WhatsAppButton message="Namaskaram, I would like to discuss Sadya arrangements and a quote with Sreehari."  />
       </PageHero>
 
       <Section tone="white">

@@ -16,7 +16,7 @@ export const metadata = pageMeta({
 export default function ServicesPage() {
   return (
     <>
-      <PageHero eyebrow="Hospitality and serving" title="Served with care, cleared with care" lead={menuNotes.arrangements} />
+      <PageHero eyebrow="Hospitality · optional, on request" title="Served with care, cleared with care" lead={`${menuNotes.arrangements} None of these are included unless you ask for them.`} />
       <Section tone="white">
         <div className={`grid gap-14 ${photos.hospitality ? "lg:grid-cols-[1fr_1fr] lg:items-center" : ""}`}>
           {photos.hospitality && <PhotoFrame photo={photos.hospitality} ratio="4/5" sizes="(min-width: 1024px) 50vw, 100vw" />}

@@ -72,7 +72,7 @@ export default function Header() {
             data-track="whatsapp"
             className="hidden items-center gap-2 rounded-full bg-whatsapp px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-green-deep sm:inline-flex"
           >
-            <WhatsAppIcon className="h-4.5 w-4.5" /> Enquire
+            <WhatsAppIcon className="h-4.5 w-4.5" /> Enquire on WhatsApp
           </a>
           <button
             ref={toggleRef}

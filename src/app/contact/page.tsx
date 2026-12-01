@@ -34,7 +34,7 @@ export default function ContactPage() {
           </div>
         }
       >
-        <WhatsAppButton size="lg" label="Message us on WhatsApp" />
+        <WhatsAppButton size="lg" />
       </PageHero>
       <Section id="enquire" tone="white">
         <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
@@ -48,7 +48,7 @@ export default function ContactPage() {
       <Section tone="deep" id="find-us">
         <SectionHeading eyebrow="Find us" title="Location" />
         <div className="mt-10"><FindUs /></div>
-        <p className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-[0.95rem]">
+        <p className="mt-8 flex flex-wrap gap-x-7 gap-y-1 text-[0.95rem] [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center">
           <a href={business.google.directionsUrl} target="_blank" rel="noopener noreferrer" className="link">Sreehari on Google Maps</a>
           <a href={business.google.reviewsReadUrl} target="_blank" rel="noopener noreferrer" className="link">Read Google reviews</a>
           <a href={reviewWriteHref()} target="_blank" rel="noopener noreferrer" className="link">Write a Google review</a>

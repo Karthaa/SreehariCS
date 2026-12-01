@@ -36,17 +36,20 @@ export default function AboutPage() {
             <SectionHeading eyebrow={business.owner.role} title={business.owner.name} />
             <div className="mt-8 space-y-6 text-lg leading-relaxed text-ink-soft">
               <p>
-                At Sreehari, we believe a Kerala Sadya should taste, look and feel the way it does at home on an important day. {business.owner.name} leads the business with that idea in mind.
+                Most Kerala families carry a memory of a Sadya: the leaf laid out at a wedding, the first spoon of parippu and ghee, the payasam everyone waits for. At Sreehari, we want your occasion to feel like that. {business.owner.name} leads the business with that idea in mind.
               </p>
               <p>
-                A good Sadya asks for more than recipes. Each curry has its own balance of coconut, yoghurt and spice, the payasam needs patience, and on the day, many leaves must be served in order and on time. Planning the menu with the family, preparing the food and arranging the serving are all part of the work.
+                A good Sadya asks for more than recipes. Each dish has its own balance of coconut, yoghurt and spice, the payasam needs patience, and on the day, many leaves must be served in order and on time. Planning the menu with the family, preparing the food and arranging the serving are all part of the work.
               </p>
               <p>
-                Every occasion is different, so we begin by listening: the kind of occasion, the number of guests, the dishes the family would like. The arrangements follow from that conversation.
+                Every occasion is different, so we begin by listening: the kind of occasion, the number of guests, the dishes your family would like, and anything you would rather leave out. The arrangements follow from that conversation.
+              </p>
+              <p className="font-display text-2xl leading-snug text-green-deep">
+                Planning a Sadya? {business.owner.name.split(" ")[0]} and the team are happy to talk it through with you.
               </p>
             </div>
             <div className="mt-10 flex flex-wrap gap-3">
-              <WhatsAppButton label={`Speak with ${firstName}'s team`} />
+              <WhatsAppButton message={`Namaskaram, I would like to speak with ${firstName} about a Sadya.`} />
             </div>
           </div>
           {!photos.founder && (

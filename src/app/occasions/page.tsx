@@ -40,14 +40,14 @@ export default function OccasionsPage() {
       </Section>
       <Section tone="deep">
         <SectionHeading
-          eyebrow="Example occasions"
+          eyebrow="Illustrative planning scenarios"
           title="How a Sadya might be planned"
-          lead="These are examples to show how arrangements come together. They are not past bookings or customer reviews: every occasion is planned with the family."
+          lead="These scenarios only illustrate how arrangements come together. They are not past bookings, case studies or customer reviews, and they do not promise availability, capacity or service in any area. Every occasion is discussed and confirmed with you."
         />
         <ul className="mt-12 grid gap-6 md:grid-cols-3">
           {exampleOccasions.map((e) => (
             <li key={e.id} className="kasavu-panel flex flex-col p-7">
-              <p className="text-xs font-semibold tracking-[0.18em] text-brass uppercase">Example</p>
+              <p className="text-xs font-semibold tracking-[0.18em] text-brass uppercase">Illustrative scenario</p>
               <h3 className="mt-3 font-display text-[1.75rem] leading-tight font-semibold text-green-deep">{e.title}</h3>
               <p className="mt-1 text-sm font-semibold text-ink-soft">{e.guests}</p>
               <ul className="mt-5 flex-1 space-y-2.5 border-t border-brass/25 pt-5">
@@ -61,7 +61,7 @@ export default function OccasionsPage() {
             </li>
           ))}
         </ul>
-        <p className="mt-8 text-sm text-ink-soft">Planning something similar? Share your date, venue and approximate guest count, and we will talk it through with you.</p>
+        <p className="mt-8 text-sm text-ink-soft">Planning something similar? Share your date, venue and approximate guest count, and we will confirm what is possible for your occasion.</p>
       </Section>
       <CtaBand />
     </>

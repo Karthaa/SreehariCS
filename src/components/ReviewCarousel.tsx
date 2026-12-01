@@ -2,42 +2,36 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { highlights, type Highlight } from "@/content/reviews";
-import { testimonials } from "@/content/occasions";
-import { business } from "@/content/business";
-
-type Slide =
-  | { kind: "testimonial"; key: string; quote: string; name: string; occasion?: string; source: "google" | "direct" }
-  | ({ kind: "highlight"; key: string } & Highlight);
 
 const ADVANCE_MS = 7000; // long enough to read a card comfortably
 
 /**
- * Accessible carousel, following the W3C WAI carousel tutorial:
- * - native horizontal scroll with snap points (smooth on touch, no duplicated slides);
- * - previous / next / pause controls and slide picker;
- * - auto-advance pauses on hover or keyboard focus, and is off by default when the
- *   visitor prefers reduced motion;
- * - live region announces slide changes only while auto-advance is paused.
+ * "The Sreehari Experience" carousel (business-written cards only).
+ * Follows the W3C WAI carousel tutorial:
+ * - native horizontal scroll with snap points: smooth on touch, no duplicated slides;
+ * - Pause motion / Resume motion button, previous / next and dot controls;
+ * - motion pauses on hover, keyboard focus and any interaction (swipe, arrows, dots);
+ * - no automatic motion when the visitor prefers reduced motion;
+ * - slide changes are announced only while motion is paused.
+ *
+ * The status ("Paused while you read.") is a separate element, never part of the
+ * button's name, so the button always reads simply "Pause motion" or "Resume motion".
  */
 export default function ReviewCarousel({ cardHeading = "h3" }: { cardHeading?: "h2" | "h3" }) {
-  const slides: Slide[] = [
-    ...testimonials.map((t, i) => ({ kind: "testimonial" as const, key: `t${i}`, quote: t.quote, name: t.name, occasion: t.occasion, source: t.source })),
-    ...highlights.map((h) => ({ kind: "highlight" as const, key: h.id, ...h })),
-  ];
+  const slides = highlights;
   const n = slides.length;
   const trackRef = useRef<HTMLUListElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
-  const [visible, setVisible] = useState(1); // cards in view at once (1 on phones, up to 3 on desktop)
+  const [visible, setVisible] = useState(1);
   const [playing, setPlaying] = useState(false);
   const [hold, setHold] = useState({ hover: false, focus: false });
   const [reduced, setReduced] = useState(false);
+  const [armed, setArmed] = useState(false);
   const [shown, setShown] = useState(false);
-  const [armed, setArmed] = useState(false); // entrance effect only once JS runs, so cards never stay hidden
 
-  // Reduced motion: start paused and jump rather than glide.
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     setReduced(mq.matches);
@@ -47,7 +41,6 @@ export default function ReviewCarousel({ cardHeading = "h3" }: { cardHeading?: "
     return () => mq.removeEventListener("change", on);
   }, []);
 
-  // Subtle entrance once the section scrolls into view.
   useEffect(() => {
     const el = rootRef.current;
     if (!el) return;
@@ -59,14 +52,14 @@ export default function ReviewCarousel({ cardHeading = "h3" }: { cardHeading?: "
 
   const measure = useCallback(() => {
     const t = trackRef.current;
-    if (!t) return;
+    if (!t || !t.children.length) return;
     const items = [...t.children] as HTMLElement[];
     const left = t.scrollLeft;
-    let best = 0, dist = Infinity;
-    items.forEach((it, i) => { const d = Math.abs(it.offsetLeft - t.offsetLeft - left); if (d < dist) { dist = d; best = i; } });
     const first = items[0];
     const gap = items[1] ? items[1].offsetLeft - first.offsetLeft - first.offsetWidth : 0;
-    const v = first ? Math.max(1, Math.round((t.clientWidth + gap) / (first.offsetWidth + gap))) : 1;
+    const v = Math.max(1, Math.round((t.clientWidth + gap) / (first.offsetWidth + gap)));
+    let best = 0, dist = Infinity;
+    items.forEach((it, i) => { const d = Math.abs(it.offsetLeft - first.offsetLeft - left); if (d < dist) { dist = d; best = i; } });
     const end = left + t.clientWidth >= t.scrollWidth - 2;
     setVisible(v);
     setIndex(end ? Math.max(0, items.length - v) : best);
@@ -88,12 +81,15 @@ export default function ReviewCarousel({ cardHeading = "h3" }: { cardHeading?: "
   const goTo = useCallback((i: number) => {
     const t = trackRef.current;
     if (!t) return;
-    const item = t.children[Math.max(0, Math.min(n - 1, i))] as HTMLElement | undefined;
+    const items = [...t.children] as HTMLElement[];
+    const item = items[Math.max(0, Math.min(n - 1, i))];
     if (!item) return;
-    t.scrollTo({ left: item.offsetLeft - t.offsetLeft, behavior: reduced ? "auto" : "smooth" });
+    t.scrollTo({ left: item.offsetLeft - items[0].offsetLeft, behavior: reduced ? "auto" : "smooth" });
   }, [n, reduced]);
 
-  // Auto-advance one card at a time; at the end, glide back to the first card.
+  // Any deliberate interaction stops the motion; the visitor can resume it.
+  const interact = (fn: () => void) => () => { setPlaying(false); fn(); };
+
   const paused = !playing || hold.hover || hold.focus;
   useEffect(() => {
     if (paused) return;
@@ -107,42 +103,44 @@ export default function ReviewCarousel({ cardHeading = "h3" }: { cardHeading?: "
     return () => window.clearInterval(id);
   }, [paused, index, goTo]);
 
-  const btn = "inline-flex h-11 w-11 items-center justify-center rounded-full border border-green-deep/30 text-green-deep transition-colors hover:bg-green-deep hover:text-rice disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-green-deep";
+  const status = !playing ? (reduced ? "Motion is off because your device prefers reduced motion." : "Motion paused.") : hold.hover || hold.focus ? "Paused while you read." : "";
+  const iconBtn = "inline-flex h-11 w-11 items-center justify-center rounded-full border border-green-deep/30 bg-white text-green-deep transition-colors hover:bg-green-deep hover:text-rice disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-white disabled:hover:text-green-deep";
+  const positions = Math.max(1, n - visible + 1);
 
   return (
     <div
       ref={rootRef}
       role="region"
       aria-roledescription="carousel"
-      aria-label="Kind words and experiences"
+      aria-label="The Sreehari Experience"
       onMouseEnter={() => setHold((h) => ({ ...h, hover: true }))}
       onMouseLeave={() => setHold((h) => ({ ...h, hover: false }))}
       onFocusCapture={() => setHold((h) => ({ ...h, focus: true }))}
       onBlurCapture={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setHold((h) => ({ ...h, focus: false })); }}
     >
-      {/* Controls first, so keyboard users reach pause before the moving content. */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <button
-          type="button"
-          onClick={() => setPlaying((p) => !p)}
-          aria-pressed={!playing}
-          className="inline-flex min-h-11 items-center gap-2.5 rounded-full border border-green-deep/30 px-4 py-2 text-sm font-semibold text-green-deep transition-colors hover:bg-green-deep hover:text-rice"
-        >
-          {playing ? (
-            <svg viewBox="0 0 16 16" className="h-4 w-4" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor" /></svg>
-          ) : (
-            <svg viewBox="0 0 16 16" className="h-4 w-4" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>
-          )}
-          {playing ? "Pause" : "Play"}
-          <span className="sr-only"> automatic scrolling</span>
-          {playing && (hold.hover || hold.focus) && <span className="text-xs font-normal text-ink-soft">(paused while you read)</span>}
-        </button>
+      {/* Controls come first, so keyboard users reach "Pause motion" before the moving content. */}
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <button
+            type="button"
+            onClick={() => setPlaying((p) => !p)}
+            className="inline-flex min-h-11 items-center gap-2.5 rounded-full border border-green-deep/30 bg-white px-4 py-2 text-sm font-semibold text-green-deep transition-colors hover:bg-green-deep hover:text-rice"
+          >
+            {playing ? (
+              <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor" /></svg>
+            ) : (
+              <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>
+            )}
+            <span>{playing ? "Pause motion" : "Resume motion"}</span>
+          </button>
+          <p className="min-h-5 text-sm text-ink-soft" role="status">{status}</p>
+        </div>
         <div className="flex items-center gap-3">
           <p className="min-w-[4.5rem] text-center text-sm tabular-nums text-ink-soft" aria-hidden="true">{visible > 1 ? `${index + 1}–${Math.min(n, index + visible)}` : index + 1} of {n}</p>
-          <button type="button" className={btn} onClick={() => goTo(index - 1)} disabled={atStart} aria-label="Previous card">
+          <button type="button" className={iconBtn} onClick={interact(() => goTo(index - 1))} disabled={atStart} aria-label="Previous card">
             <svg viewBox="0 0 20 20" className="h-5 w-5" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
-          <button type="button" className={btn} onClick={() => goTo(index + 1)} disabled={atEnd} aria-label="Next card">
+          <button type="button" className={iconBtn} onClick={interact(() => goTo(index + 1))} disabled={atEnd} aria-label="Next card">
             <svg viewBox="0 0 20 20" className="h-5 w-5" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
         </div>
@@ -153,31 +151,33 @@ export default function ReviewCarousel({ cardHeading = "h3" }: { cardHeading?: "
         aria-live={paused ? "polite" : "off"}
         aria-label="Cards. Use the left and right arrow keys to scroll."
         tabIndex={0}
-        className="no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-5 px-5 pb-4 sm:mx-0 sm:scroll-px-0 sm:px-0"
+        onPointerDown={() => setPlaying(false)}
+        onKeyDown={(e) => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") setPlaying(false); }}
+        className="no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-5 px-5 pt-1 pb-4 sm:mx-0 sm:scroll-px-0 sm:px-0"
       >
-        {slides.map((s, i) => (
+        {slides.map((h, i) => (
           <li
-            key={s.key}
+            key={h.id}
             role="group"
             aria-roledescription="slide"
-            aria-label={`${i + 1} of ${n}`}
-            className={`${armed ? "review-card" : ""} flex shrink-0 basis-[86%] snap-start sm:basis-[calc(50%-0.625rem)] lg:basis-[calc(33.333%-0.834rem)] ${shown ? "is-shown" : ""}`}
+            aria-label={`${i + 1} of ${n}: ${h.title}`}
+            className={`${armed ? "review-card" : ""} ${shown ? "is-shown" : ""} flex shrink-0 basis-[86%] snap-start sm:basis-[calc(50%-0.625rem)] lg:basis-[calc(33.333%-0.834rem)]`}
             style={{ transitionDelay: shown ? `${Math.min(i, 3) * 90}ms` : undefined }}
           >
-            {s.kind === "testimonial" ? <TestimonialCard s={s} /> : <HighlightCard h={s} as={cardHeading} />}
+            <HighlightCard h={h} as={cardHeading} />
           </li>
         ))}
       </ul>
 
-      <div className="mt-4 flex justify-center gap-1" role="group" aria-label="Choose a card">
-        {slides.slice(0, Math.max(1, n - visible + 1)).map((s, i) => (
+      <div className="mt-3 flex justify-center gap-1" role="group" aria-label="Choose cards">
+        {Array.from({ length: positions }, (_, i) => (
           <button
-            key={s.key}
+            key={i}
             type="button"
-            onClick={() => goTo(i)}
+            onClick={interact(() => goTo(i))}
             aria-label={visible > 1 ? `Show cards ${i + 1} to ${Math.min(n, i + visible)} of ${n}` : `Show card ${i + 1} of ${n}`}
             aria-current={i === index ? "true" : undefined}
-            className="group flex h-11 w-8 items-center justify-center"
+            className="group flex h-11 w-9 items-center justify-center"
           >
             <span className={`block h-1.5 rounded-full transition-all duration-300 ${i === index ? "w-6 bg-brass" : "w-1.5 bg-green-deep/25 group-hover:bg-green-deep/50"}`} />
           </button>
@@ -187,33 +187,12 @@ export default function ReviewCarousel({ cardHeading = "h3" }: { cardHeading?: "
   );
 }
 
-function TestimonialCard({ s }: { s: Extract<Slide, { kind: "testimonial" }> }) {
-  return (
-    <figure className="kasavu-panel flex w-full flex-col p-7 sm:p-8">
-      <p className="font-display text-6xl leading-none text-brass" aria-hidden="true">“</p>
-      <blockquote className="mt-2 flex-1 font-display text-2xl leading-snug text-green-deep">{s.quote}</blockquote>
-      <figcaption className="mt-6 border-t border-brass/25 pt-4 text-sm text-ink-soft">
-        <span className="font-semibold text-green-deep">{s.name}</span>
-        {s.occasion ? `, ${s.occasion}` : ""}
-        {s.source === "google" && (
-          <> · <a href={business.google.reviewsReadUrl} target="_blank" rel="noopener noreferrer" className="link">Google review</a></>
-        )}
-      </figcaption>
-    </figure>
-  );
-}
-
 function HighlightCard({ h, as: Tag }: { h: Highlight; as: "h2" | "h3" }) {
   return (
     <article className="kasavu-panel flex w-full flex-col p-7 sm:p-8">
-      <div className="flex items-center gap-3">
-        <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-brass/40 text-brass"><Icon name={h.icon} /></span>
-        <p className="text-xs font-semibold tracking-[0.18em] text-brass uppercase">{h.eyebrow}</p>
-      </div>
-      <Tag className="mt-6 font-display text-[1.85rem] leading-tight font-semibold text-green-deep">{h.title}</Tag>
-      {h.ml && <p lang="ml" className="mt-1 text-brass">{h.ml}</p>}
+      <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-brass/40 text-brass"><Icon name={h.icon} /></span>
+      <Tag className="mt-6 font-display text-[1.75rem] leading-tight font-semibold text-balance text-green-deep">{h.title}</Tag>
       <p className="mt-3 flex-1 text-[1.02rem] leading-relaxed text-ink-soft">{h.text}</p>
-      <p className="mt-6 border-t border-brass/25 pt-4 text-xs font-semibold tracking-[0.18em] text-ink-soft uppercase">From Sreehari</p>
     </article>
   );
 }

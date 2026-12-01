@@ -144,9 +144,10 @@ p { text-wrap: pretty; }
 .rise-4 { animation-delay: 360ms; }
 
 @keyframes steam { 0% { opacity: 0; transform: translateY(6px) scaleX(1); } 40% { opacity: .5; } 100% { opacity: 0; transform: translateY(-26px) scaleX(1.3); } }
-.steam { animation: steam 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
-.steam-2 { animation-delay: 1.2s; }
-.steam-3 { animation-delay: 2.4s; }
+/* Steam rises once (all motion ends within five seconds, so it needs no pause control). */
+.steam { opacity: 0; animation: steam 3.2s ease-in-out 1 both; transform-box: fill-box; transform-origin: bottom center; }
+.steam-2 { animation-delay: 0.7s; }
+.steam-3 { animation-delay: 1.4s; }
 
 /* Review carousel */
 .no-scrollbar { scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }

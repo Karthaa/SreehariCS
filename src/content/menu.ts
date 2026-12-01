@@ -79,7 +79,7 @@ export const categoryLabels: Record<DishCategory, string> = {
 /** One line about each group, shown on the menu page. */
 export const categoryNotes: Record<DishCategory, string> = {
   rice: "The centre of the leaf.",
-  curry: "Poured over rice or served beside it, in the traditional order.",
+  curry: "Poured over rice or served beside it.",
   side: "Lighter accompaniments along the top of the leaf.",
   pickle: "Sharp, sour and sweet relishes at the tip.",
   crisp: "Upperi and pappadam for texture.",

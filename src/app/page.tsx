@@ -44,7 +44,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <div className="order-first -mx-5 sm:mx-0 lg:order-none lg:-mr-16 xl:-mr-28"><HeroMedia /></div>
+          <div className="order-first -mx-5 sm:mx-0 lg:order-none xl:-mr-12 min-[1400px]:-mr-24"><HeroMedia /></div>
         </div>
         <div className="kasavu" />
       </section>

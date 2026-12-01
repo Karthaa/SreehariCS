@@ -47,7 +47,7 @@ export default function Header() {
           <Logo className="h-[58px] w-auto" priority />
         </Link>
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-0.5 xl:gap-1">
             {nav.map((n) => {
               const active = pathname === n.href || pathname.startsWith(n.href + "/");
               return (
@@ -55,7 +55,7 @@ export default function Header() {
                   <Link
                     href={n.href}
                     aria-current={active ? "page" : undefined}
-                    className={`rounded-full px-3.5 py-2 text-[0.94rem] font-medium transition-colors ${active ? "text-green-deep bg-rice-deep" : "text-ink-soft hover:text-green-deep"}`}
+                    className={`whitespace-nowrap rounded-full px-2.5 py-2 text-[0.92rem] font-medium transition-colors xl:px-3.5 xl:text-[0.94rem] ${active ? "text-green-deep bg-rice-deep" : "text-ink-soft hover:text-green-deep"}`}
                   >
                     {n.label}
                   </Link>
@@ -70,7 +70,7 @@ export default function Header() {
             target="_blank"
             rel="noopener noreferrer"
             data-track="whatsapp"
-            className="hidden items-center gap-2 rounded-full bg-whatsapp px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-green-deep sm:inline-flex"
+            className="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-whatsapp px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-green-deep sm:inline-flex"
           >
             <WhatsAppIcon className="h-4.5 w-4.5" /> Enquire on WhatsApp
           </a>

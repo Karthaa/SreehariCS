@@ -112,7 +112,8 @@ export const business = {
   closes: "21:00",
 
   social: {
-    facebook: null as string | null,
+    /** Business Facebook page, shared by the owner on 9 Dec 2026. */
+    facebook: "https://www.facebook.com/people/Sreehari-Catering-Services/61559697121151/" as string | null,
     instagram: null as string | null,
   },
 } as const;

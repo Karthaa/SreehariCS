@@ -40,7 +40,7 @@ export function siteGraph() {
         name: business.name,
         url: `${siteUrl}/`,
         logo: { "@type": "ImageObject", url: `${siteUrl}/brand/sreehari-logo.png` },
-        sameAs: [maps],
+        sameAs: [maps, business.social.facebook].filter(Boolean),
       },
       {
         // schema.org has no "Caterer" type; FoodEstablishment is the LocalBusiness
@@ -76,7 +76,7 @@ export function siteGraph() {
             }
           : {}),
         hasMap: maps,
-        sameAs: [maps],
+        sameAs: [maps, business.social.facebook].filter(Boolean),
         hasMenu: `${siteUrl}/sadya`,
         parentOrganization: { "@id": `${siteUrl}/#org` },
       },

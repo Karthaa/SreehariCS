@@ -34,6 +34,11 @@ export const business = {
     number: "919633149274",
     display: "+91 96331 49274",
   },
+  /**
+   * Call buttons and tel: links. The owner confirmed on 9 Dec 2026 that calls
+   * to this number are answered. Set to false to hide every call link.
+   */
+  callsEnabled: true as boolean,
   /** Phone for calls. Same as WhatsApp (also shown on the Google profile). */
   phone: {
     tel: "+919633149274",
@@ -104,7 +109,7 @@ export const business = {
   },
 } as const;
 
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://sreehari-catering.workers.dev").replace(/\/$/, "");
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://sreehari-catering.sreehari-catering.workers.dev").replace(/\/$/, "");
 
 export function whatsappLink(message?: string) {
   const base = `https://wa.me/${business.whatsapp.number}`;

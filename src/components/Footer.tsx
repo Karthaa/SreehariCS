@@ -35,9 +35,9 @@ export default function Footer() {
             <p>
               <a href={whatsappLink(defaultEnquiryMessage)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-white hover:underline underline-offset-4" data-track="whatsapp">WhatsApp {business.whatsapp.display}</a>
             </p>
-            <p>
+            {business.callsEnabled && <p>
               <a href={`tel:${business.phone.tel}`} className="inline-flex min-h-11 items-center hover:text-white hover:underline underline-offset-4">Call {business.phone.display}</a>
-            </p>
+            </p>}
             <p>
               <a href={business.google.directionsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-white hover:underline underline-offset-4">Find us on Google Maps</a>
             </p>

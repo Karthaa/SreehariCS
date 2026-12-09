@@ -117,9 +117,9 @@ export default function Header() {
             <a href={whatsappLink(defaultEnquiryMessage)} target="_blank" rel="noopener noreferrer" data-track="whatsapp" className="mt-8 flex items-center justify-center gap-2 rounded-full bg-whatsapp px-6 py-4 font-semibold text-white">
               <WhatsAppIcon /> Get a catering quote<span className="sr-only"> on WhatsApp</span>
             </a>
-            <a href={`tel:${business.phone.tel}`} className="mt-3 flex items-center justify-center gap-2 rounded-full border border-green/25 px-6 py-4 font-semibold text-green-deep">
+            {business.callsEnabled && <a href={`tel:${business.phone.tel}`} className="mt-3 flex items-center justify-center gap-2 rounded-full border border-green/25 px-6 py-4 font-semibold text-green-deep">
               Call {business.phone.display}
-            </a>
+            </a>}
           </nav>
         </div>
       )}

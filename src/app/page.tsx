@@ -256,7 +256,7 @@ export default function Home() {
             />
             <div className="mt-8 flex flex-wrap gap-3">
               <WhatsAppButton size="lg" />
-              <a href={`tel:${business.phone.tel}`} className="btn btn-outline">Call {business.phone.display}</a>
+              {business.callsEnabled && <a href={`tel:${business.phone.tel}`} className="btn btn-outline">Call {business.phone.display}</a>}
             </div>
           </div>
           <EnquiryForm className="lg:col-start-2 lg:row-span-2 lg:row-start-1" />

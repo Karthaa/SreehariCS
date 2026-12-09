@@ -21,15 +21,21 @@ export default function ContactPage() {
         lead="WhatsApp is the quickest way to reach us. Send a message directly, or use the form below to put your details together first."
         aside={
           <div className="kasavu-panel p-7 sm:p-8">
-            <p className="eyebrow">WhatsApp and phone</p>
+            <p className="eyebrow">{business.callsEnabled ? "WhatsApp and phone" : "WhatsApp"}</p>
             <a href={whatsappLink(defaultEnquiryMessage)} target="_blank" rel="noopener noreferrer" data-track="whatsapp" className="mt-4 flex min-h-11 items-center gap-3 font-display text-[2rem] leading-none font-semibold text-green-deep hover:text-green">
               <WhatsAppIcon className="h-6 w-6 text-whatsapp" /> {business.whatsapp.display}
               <span className="sr-only"> (opens WhatsApp)</span>
             </a>
-            <p className="mt-3 text-sm text-ink-soft">The same number takes calls.</p>
-            <a href={`tel:${business.phone.tel}`} className="btn btn-outline mt-6 w-full sm:w-auto">
-              <PhoneIcon /> Call {business.phone.display}
-            </a>
+            {business.callsEnabled ? (
+              <>
+                <p className="mt-3 text-sm text-ink-soft">The same number takes calls.</p>
+                <a href={`tel:${business.phone.tel}`} className="btn btn-outline mt-6 w-full sm:w-auto">
+                  <PhoneIcon /> Call {business.phone.display}
+                </a>
+              </>
+            ) : (
+              <p className="mt-3 text-sm text-ink-soft">Message us on WhatsApp and we will reply there.</p>
+            )}
           </div>
         }
       >

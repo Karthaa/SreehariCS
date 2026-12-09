@@ -34,5 +34,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: updated,
     changeFrequency: "monthly",
     priority: p === "/" ? 1 : p === "/privacy" ? 0.2 : 0.8,
+    ...(p === "/" || p === "/gallery" ? { images: [`${siteUrl}/photos/sadya-service-dining-hall.webp`] } : {}),
   }));
 }

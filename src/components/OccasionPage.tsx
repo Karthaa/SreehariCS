@@ -9,7 +9,8 @@ import CallButton from "./CallButton";
 import Faq from "./Faq";
 import { menuNotes } from "@/content/menu";
 import type { FaqItem } from "@/content/faq";
-import type { Crumb } from "@/lib/seo";
+import { serviceJsonLd, type Crumb } from "@/lib/seo";
+import JsonLd from "./JsonLd";
 
 type Props = {
   /** Enquiry form preset (an occasion id), or "" for none. */
@@ -30,8 +31,10 @@ type Props = {
 /** Layout shared by the service pages: hero, what to expect, questions, related pages and the enquiry form. */
 export default function OccasionPage({ occasionId, crumbs, title, ml, lead, intro, points, faqs, related, message }: Props) {
   const photo = occasions.find((o) => o.id === occasionId)?.photo;
+  const here = crumbs[crumbs.length - 1];
   return (
     <>
+      <JsonLd data={serviceJsonLd({ name: here.name, path: here.path, description: lead })} />
       <PageHero crumbs={crumbs} title={title} ml={ml} lead={lead}>
         <WhatsAppButton message={message} />
         <CallButton />

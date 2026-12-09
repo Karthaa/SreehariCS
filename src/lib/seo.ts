@@ -64,7 +64,10 @@ export function siteGraph() {
           addressRegion: "Kerala",
           addressCountry: business.address.country,
         },
-        areaServed: business.areasServed.map((name) => (name === "Ernakulam" ? { "@type": "AdministrativeArea", name: "Ernakulam district, Kerala" } : { "@type": "City", name })),
+        areaServed: [
+          ...business.areasServed.map((name) => (name === "Ernakulam" ? { "@type": "AdministrativeArea", name: "Ernakulam district, Kerala" } : { "@type": "City", name })),
+          ...business.partAreas.map((name) => ({ "@type": "AdministrativeArea", name: `${name} district, Kerala` })),
+        ],
         ...(business.hours
           ? {
               openingHoursSpecification: {
@@ -92,5 +95,20 @@ export function breadcrumbJsonLd(crumbs: Crumb[]) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: all.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: `${siteUrl}${c.path === "/" ? "/" : c.path}` })),
+  };
+}
+
+/** Service data for a service page; the provider is the business node in the site graph. */
+export function serviceJsonLd({ name, path, description }: { name: string; path: string; description: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${siteUrl}${path}#service`,
+    name,
+    serviceType: "Catering",
+    description,
+    url: `${siteUrl}${path}`,
+    provider: { "@id": `${siteUrl}/#business` },
+    areaServed: { "@type": "AdministrativeArea", name: "Ernakulam district, Kerala" },
   };
 }

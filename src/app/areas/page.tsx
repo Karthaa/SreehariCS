@@ -10,7 +10,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Sadya Catering across Ernakulam, Kochi, Perumbavoor & Angamaly",
   absoluteTitle: true,
-  description: "Pure vegetarian Kerala Sadya catering across Ernakulam district, from our base in Ernakulam: weddings and larger family functions in Kochi, Perumbavoor and Angamaly.",
+  description: "Kerala Sadya catering across Ernakulam district: weddings and larger functions in Kochi, Perumbavoor and Angamaly, and selected events in Alappuzha and Thrissur.",
   path: "/areas",
 });
 
@@ -93,6 +93,12 @@ export default function AreasPage() {
               <p className="mt-3 text-lg leading-relaxed text-ink-soft">{a.text}</p>
             </section>
           ))}
+        </div>
+      </Section>
+      <Section tone="white" tight id="beyond-ernakulam">
+        <div className="max-w-3xl border-l-2 border-brass pl-6">
+          <h2 className="font-display text-[2rem] leading-tight font-semibold text-green-deep">Beyond Ernakulam</h2>
+          <p className="mt-3 text-lg leading-relaxed text-ink-soft">We also take selected weddings and larger functions in parts of Alappuzha and Thrissur districts. Share your venue and date and we will confirm.</p>
         </div>
       </Section>
       <Section tone="white">

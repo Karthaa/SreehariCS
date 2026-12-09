@@ -59,12 +59,14 @@ export const business = {
    * only says where the business is based and invites enquiries.
    */
   serviceAreaText:
-    "We are based in Ernakulam and cater across the district, including Kochi, Perumbavoor and Angamaly. For other places nearby, tell us your venue when you enquire and we will confirm whether we can serve there.",
+    "We are based in Ernakulam and cater across the district, including Kochi, Perumbavoor and Angamaly. We also take selected weddings and larger functions in parts of Alappuzha and Thrissur districts. Tell us your venue when you enquire and we will confirm whether we can serve there.",
   /**
    * Places the owner confirmed on 9 Dec 2026. Only these are named as served
    * (site copy and areaServed). Do not add a town without the owner's word.
    */
   areasServed: ["Ernakulam", "Kochi", "Perumbavoor", "Angamaly"],
+  /** Districts where only selected larger functions are taken (owner, 9 Dec 2026). No pages for these. */
+  partAreas: ["Alappuzha", "Thrissur"],
 
   google: {
     /** Supplied share link, tested in a real browser on 30 Nov 2026. */

@@ -3,9 +3,9 @@ import { familyFaqs } from "@/content/serviceFaqs";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Family Function & Birthday Catering in Kochi | Sreehari",
+  title: "Family Function & Birthday Catering in Ernakulam | Sreehari",
   absoluteTitle: true,
-  description: "Pure vegetarian Kerala Sadya for family functions and birthdays at home or at a hall in Kochi and Ernakulam. Dishes planned with you. Get a quote on WhatsApp.",
+  description: "Pure vegetarian Kerala Sadya for family functions and birthdays at home or at a hall in Ernakulam and Kochi. Dishes planned with you. Get a quote on WhatsApp.",
   path: "/family-function-catering",
 });
 
@@ -19,7 +19,7 @@ export default function Page() {
       lead="Gatherings at home or at a hall where a traditional vegetarian Sadya belongs."
       message="Namaskaram, I would like a quote for a family function Sadya from Sreehari."
       intro={[
-        "Not every Sadya is for hundreds of guests. Sreehari caters pure vegetarian Kerala Sadya for family functions and birthdays, at home or at a hall, in Kochi, Ernakulam, Perumbavoor and Angamaly.",
+        "Not every Sadya is for hundreds of guests. Sreehari caters pure vegetarian Kerala Sadya for family functions and birthdays, at home or at a hall, across Ernakulam, including Kochi, Perumbavoor and Angamaly.",
         "Share the approximate guest count, the place and the time. We suggest a selection that suits the gathering, including the payasam everyone waits for, and send a quote before you confirm.",
       ]}
       points={[
@@ -29,7 +29,7 @@ export default function Page() {
         { title: "Only the help you ask for", text: "Serving staff, paper rolls, glasses or cleaning, if needed." },
       ]}
       faqs={familyFaqs}
-      related={[{ href: "/sadya", label: "See the Sadya dishes we commonly prepare" }, { href: "/housewarming-catering", label: "Housewarming catering" }, { href: "/areas", label: "Areas we cater in" }, { href: "/packages", label: "How arrangements and quotes work" }]}
+      related={[{ href: "/sadya", label: "See the Sadya dishes we commonly prepare" }, { href: "/housewarming-catering", label: "Housewarming catering" }, { href: "/areas#ernakulam", label: "Sadya catering across Ernakulam" }, { href: "/packages", label: "How arrangements and quotes work" }]}
     />
   );
 }

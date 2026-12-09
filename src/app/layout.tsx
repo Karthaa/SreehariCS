@@ -16,7 +16,7 @@ const ml = Noto_Sans_Malayalam({ subsets: ["malayalam"], weight: ["400", "500"],
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Sreehari Pure Vegetarian Catering | Kerala Sadya & Wedding Catering, Kochi",
+    default: "Pure Vegetarian Sadya Catering in Ernakulam | Sreehari",
     template: `%s | Sreehari Catering`,
   },
   description: `${business.positioning} for weddings, engagements, housewarmings, Onam and family occasions in ${business.market}. ${business.tagline}`,

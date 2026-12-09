@@ -17,10 +17,10 @@ import { ArrowIcon } from "@/components/icons";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Sreehari Pure Vegetarian Catering | Kerala Sadya & Wedding Catering, Kochi",
+  title: "Pure Vegetarian Sadya Catering in Ernakulam | Sreehari",
   absoluteTitle: true,
   description:
-    "Pure vegetarian Kerala Sadya catering in Kochi and Ernakulam for weddings, housewarmings, Onam and family functions, served on banana leaf. Get a quote on WhatsApp.",
+    "Pure vegetarian Kerala Sadya catering across Ernakulam and Kochi for weddings and larger family functions, served on banana leaf. Get a quote on WhatsApp.",
   path: "/",
 });
 
@@ -38,7 +38,7 @@ export default function Home() {
               <MaskWords text={heroTitle} />
             </h1>
             <p className="rise rise-3 mt-4 max-w-md text-[1.05rem] leading-relaxed text-rice/85 sm:mt-5 sm:text-lg">
-              Pure vegetarian Kerala Sadya on banana leaf, for weddings, engagements, housewarmings, birthdays and family functions in Kochi and across Ernakulam.
+              Pure vegetarian Kerala Sadya on banana leaf, for weddings, engagements, housewarmings, birthdays and family functions across Ernakulam and Kochi.
             </p>
             <div className="rise rise-4 mt-6 flex flex-wrap gap-3 sm:mt-8">
               <WhatsAppButton size="lg" />
@@ -253,7 +253,7 @@ export default function Home() {
             <SectionHeading
               eyebrow="Enquire"
               title="Tell us about your occasion"
-              lead="Share your date, venue and approximate guests. WhatsApp opens with your message ready; press Send in WhatsApp to reach us."
+              lead="Best for weddings and larger family functions. Share your date, venue and approximate guests; WhatsApp opens with your message ready, and you press Send to reach us."
             />
             <div className="mt-8 flex flex-wrap gap-3">
               <WhatsAppButton size="lg" />

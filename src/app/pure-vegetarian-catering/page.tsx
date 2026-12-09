@@ -3,9 +3,9 @@ import { vegFaqs } from "@/content/serviceFaqs";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Pure Vegetarian Catering in Kochi & Ernakulam | Sreehari",
+  title: "Pure Vegetarian Catering in Ernakulam & Kochi | Sreehari",
   absoluteTitle: true,
-  description: "Pure vegetarian caterer in Kochi and Ernakulam: traditional Kerala Sadya on banana leaf for religious and cultural occasions, family events and bulk orders.",
+  description: "Pure vegetarian caterer in Ernakulam and Kochi: traditional Kerala Sadya on banana leaf for religious and cultural occasions, family events and bulk orders.",
   path: "/pure-vegetarian-catering",
 });
 
@@ -14,7 +14,7 @@ export default function Page() {
     <OccasionPage
       occasionId=""
       crumbs={[{ name: "Pure vegetarian catering", path: "/pure-vegetarian-catering" }]}
-      title="Pure vegetarian catering in Kochi and Ernakulam"
+      title="Pure vegetarian catering in Ernakulam and Kochi"
       ml="ശുദ്ധ സസ്യാഹാരം"
       lead="Everything we prepare is vegetarian, with the traditional Kerala Sadya at its heart."
       message="Namaskaram, I would like to enquire about pure vegetarian catering from Sreehari."
@@ -29,7 +29,7 @@ export default function Page() {
         { title: "Planned with you", text: "Our dishes are recommendations. Add, leave out or ask, and see the quote before you confirm." },
       ]}
       faqs={vegFaqs}
-      related={[{ href: "/sadya", label: "See the Sadya dishes we commonly prepare" }, { href: "/occasions", label: "All occasions we cater for" }, { href: "/areas", label: "Areas we cater in" }, { href: "/about", label: "About Sreehari and Suresh Kartha" }]}
+      related={[{ href: "/sadya", label: "See the Sadya dishes we commonly prepare" }, { href: "/occasions", label: "All occasions we cater for" }, { href: "/areas#ernakulam", label: "Sadya catering across Ernakulam" }, { href: "/about", label: "About Sreehari and Suresh Kartha" }]}
     />
   );
 }

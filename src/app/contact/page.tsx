@@ -45,7 +45,7 @@ export default function ContactPage() {
       <Section id="enquire" tone="white">
         <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:grid-rows-[auto_1fr]">
           <div>
-            <SectionHeading eyebrow="Enquiry form" title="Your Sadya details" lead="Fill in what you know. WhatsApp opens with a ready message, and you can edit it before sending." />
+            <SectionHeading eyebrow="Enquiry form" title="Your Sadya details" lead="Best for weddings and larger family functions. Fill in your date, venue and guest count; WhatsApp opens with a ready message, and you can edit it before sending." />
           </div>
           <EnquiryForm className="lg:col-start-2 lg:row-span-2 lg:row-start-1" />
           {/* On phones the checklist follows the form, so the form comes first. */}

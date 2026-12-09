@@ -103,7 +103,7 @@ export default function SadyaPage() {
         <SectionHeading eyebrow="Booking a Sadya" title="From the menu to your occasion" lead="This page is the menu guide. For how we cater a Sadya, what is included and answers to common questions, see our Kerala Sadya catering page." />
         <p className="mt-6"><Link href="/kerala-sadya-catering" className="link">Kerala Sadya catering</Link></p>
         <p className="mt-8 max-w-2xl text-lg leading-relaxed text-ink-soft">
-          Planning a particular occasion? See <Link href="/wedding-catering" className="link">wedding Sadya</Link>, <Link href="/onam-sadya-catering" className="link">Onam Sadya</Link>, <Link href="/housewarming-catering" className="link">housewarming</Link> and <Link href="/family-function-catering" className="link">family function</Link> catering, or the <Link href="/areas" className="link">areas we cater in</Link>.
+          Planning a particular occasion? See <Link href="/wedding-catering" className="link">wedding Sadya</Link>, <Link href="/onam-sadya-catering" className="link">Onam Sadya</Link>, <Link href="/housewarming-catering" className="link">housewarming</Link> and <Link href="/family-function-catering" className="link">family function</Link> catering, or <Link href="/areas#ernakulam" className="link">Sadya catering across Ernakulam</Link>.
         </p>
       </Section>
       <CtaBand title="Plan your Sadya with us" text="Tell us the occasion, the approximate guest count and any dishes you have in mind. We will talk it through with you on WhatsApp." />

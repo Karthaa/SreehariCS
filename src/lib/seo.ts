@@ -64,7 +64,7 @@ export function siteGraph() {
           addressRegion: "Kerala",
           addressCountry: business.address.country,
         },
-        areaServed: business.areasServed.map((name) => ({ "@type": "City", name })),
+        areaServed: business.areasServed.map((name) => (name === "Ernakulam" ? { "@type": "AdministrativeArea", name: "Ernakulam district, Kerala" } : { "@type": "City", name })),
         ...(business.hours
           ? {
               openingHoursSpecification: {

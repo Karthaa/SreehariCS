@@ -3,9 +3,9 @@ import { onamFaqs } from "@/content/serviceFaqs";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Onam Sadya Catering in Kochi & Ernakulam | Sreehari",
+  title: "Onam Sadya Catering in Ernakulam & Kochi | Sreehari",
   absoluteTitle: true,
-  description: "Book a traditional pure vegetarian Onam Sadya on banana leaf in Kochi and Ernakulam for families, associations and workplaces. Dishes agreed with you. Book early.",
+  description: "Book a traditional pure vegetarian Onam Sadya on banana leaf in Ernakulam and Kochi for families, associations and workplaces. Dishes agreed with you. Book early.",
   path: "/onam-sadya-catering",
 });
 
@@ -14,7 +14,7 @@ export default function Page() {
     <OccasionPage
       occasionId="onam"
       crumbs={[{ name: "Occasions", path: "/occasions" }, { name: "Onam Sadya catering", path: "/onam-sadya-catering" }]}
-      title="Onam Sadya catering in Kochi and Ernakulam"
+      title="Onam Sadya catering in Ernakulam and Kochi"
       ml="ഓണസദ്യ"
       lead="Celebrate Onam with a traditional leaf for your family, residents' association or workplace."
       message="Namaskaram, I would like to book an Onam Sadya from Sreehari."
@@ -29,7 +29,7 @@ export default function Page() {
         { title: "Serving help on request", text: "Serving staff, glasses and cleaning assistance can be arranged." },
       ]}
       faqs={onamFaqs}
-      related={[{ href: "/sadya", label: "See the Sadya dishes we commonly prepare" }, { href: "/packages", label: "How arrangements and quotes work" }, { href: "/areas", label: "Areas we cater in" }, { href: "/wedding-catering", label: "Wedding Sadya catering" }]}
+      related={[{ href: "/sadya", label: "See the Sadya dishes we commonly prepare" }, { href: "/packages", label: "How arrangements and quotes work" }, { href: "/areas#ernakulam", label: "Sadya catering across Ernakulam" }, { href: "/wedding-catering", label: "Wedding Sadya catering" }]}
     />
   );
 }

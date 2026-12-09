@@ -75,7 +75,7 @@ export default function OccasionPage({ occasionId, crumbs, title, ml, lead, intr
       <Section tone="white" id="enquire">
         <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:grid-rows-[auto_1fr]">
           <div>
-            <SectionHeading eyebrow="Enquire" title="Check your date" lead="Send your details and we will reply on WhatsApp to talk through availability and the arrangements." />
+            <SectionHeading eyebrow="Enquire" title="Check your date" lead="Best for weddings and larger family functions. Tell us your date, venue and guest count, and we will reply on WhatsApp to talk through availability and the arrangements." />
           </div>
           <EnquiryForm defaultOccasion={occasionId} className="lg:col-start-2 lg:row-span-2 lg:row-start-1" />
           {/* On phones the checklist follows the form, so the form comes first. */}

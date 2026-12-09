@@ -8,29 +8,24 @@ import { areaFaqs } from "@/content/serviceFaqs";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Catering in Kochi, Ernakulam, Perumbavoor & Angamaly | Sreehari",
+  title: "Sadya Catering across Ernakulam, Kochi, Perumbavoor & Angamaly",
   absoluteTitle: true,
-  description: "Where Sreehari caters: pure vegetarian Kerala Sadya from our base in Ernakulam for weddings and functions in Kochi, Perumbavoor and Angamaly. Tell us your venue.",
+  description: "Pure vegetarian Kerala Sadya catering across Ernakulam district, from our base in Ernakulam: weddings and larger family functions in Kochi, Perumbavoor and Angamaly.",
   path: "/areas",
 });
 
 /**
- * One page for the places the owner confirmed (9 Dec 2026), instead of a
- * near-identical page per town. Nothing here names a venue or claims a past
- * event. Add a town only with the owner's word (business.areasServed).
+ * One page for the places the owner confirmed (9 Dec 2026), with Ernakulam as
+ * the main section, instead of a near-identical page per town. Nothing here
+ * names a venue or claims a past event. Add a town only with the owner's word
+ * (business.areasServed).
  */
-const areas = [
+const towns = [
   {
     id: "kochi",
     name: "Kochi",
     ml: "കൊച്ചി",
-    text: "From weddings at auditoriums to housewarmings in flats and family homes, Kochi occasions come in every size. Tell us the venue and the serving time; for halls with their own rules on timing or serving space, share those too, and we plan around them.",
-  },
-  {
-    id: "ernakulam",
-    name: "Ernakulam",
-    ml: "എറണാകുളം",
-    text: "Ernakulam is our base, at Kalathil Krishna Bhavan near Kalathil Vettakorumakan Temple. Occasions anywhere in Ernakulam start the same way: send your date, venue and approximate guests on WhatsApp or call us, and we talk it through.",
+    text: "From weddings at auditoriums to housewarmings in flats, Kochi occasions come in every size. Tell us the venue and the serving time; if the hall has its own rules on timing or serving space, share those too, and we plan around them.",
   },
   {
     id: "perumbavoor",
@@ -42,7 +37,26 @@ const areas = [
     id: "angamaly",
     name: "Angamaly",
     ml: "അങ്കമാലി",
-    text: "For occasions in Angamaly, from Onam Sadya for a group to a wedding at a hall, send the date, venue and approximate guests. We talk through the dishes and serving and confirm everything on WhatsApp.",
+    text: "For occasions in Angamaly, from an Onam Sadya for a group to a wedding at a hall, send the date, venue and approximate guests. We talk through the dishes and serving and confirm everything on WhatsApp.",
+  },
+];
+
+const ernakulam = [
+  {
+    title: "Venues we plan for",
+    text: "Auditoriums and kalyana mandapams for weddings and engagements, temple halls for religious and family ceremonies, and homes and flats for housewarmings and smaller functions. Each needs a slightly different plan for where the leaves are laid and how the serving moves.",
+  },
+  {
+    title: "Checking the venue",
+    text: "Before we quote, we confirm the venue details with you: the hall or locality, the serving space and seating, the time the hall is available, and any rules the venue has. If something is unclear, we ask before anything is agreed rather than after.",
+  },
+  {
+    title: "Travel and timing",
+    text: "We plan the day from the serving time backwards, allowing for the distance from our base in Ernakulam and the traffic at that hour, so the Sadya is ready when your guests sit down.",
+  },
+  {
+    title: "How to enquire",
+    text: "Send your date, venue and approximate guest count on WhatsApp, call us, or use the enquiry form. We reply to talk through the dishes and arrangements, and you see the quote before you confirm.",
   },
 ];
 
@@ -51,31 +65,42 @@ export default function AreasPage() {
     <>
       <PageHero
         crumbs={[{ name: "Areas we cater in", path: "/areas" }]}
-        title="Catering in Kochi, Ernakulam, Perumbavoor and Angamaly"
-        lead="Pure vegetarian Kerala Sadya from our base in Ernakulam. If your venue is somewhere else nearby, ask: we will tell you honestly whether we can serve there."
+        title="Sadya catering across Ernakulam: Kochi, Perumbavoor, Angamaly"
+        lead="Pure vegetarian Kerala Sadya from our base in Ernakulam, best for weddings and larger family functions. If your venue is somewhere else nearby, ask: we will tell you honestly whether we can serve there."
       >
         <WhatsAppButton message="Namaskaram, I would like to check whether Sreehari can cater at my venue." />
         <CallButton />
       </PageHero>
-      <Section tone="white">
-        <SectionHeading eyebrow="Where we cater" title="Tell us your venue" lead="Every quote starts with the date, the venue and the approximate guest count. The venue matters: it shapes the serving arrangements and the quote." />
-        <div className="mt-12 grid gap-x-12 border-t border-brass/40 md:grid-cols-2">
-          {areas.map((a) => (
+      <Section tone="white" id="ernakulam">
+        <SectionHeading eyebrow="Our base" title="Sadya catering in Ernakulam" ml="എറണാകുളം" lead="Ernakulam is home: we are based at Kalathil Krishna Bhavan, near Kalathil Vettakorumakan Temple, and cater for weddings, engagements, housewarmings, Onam and family functions across the district." />
+        <dl className="mt-12 grid gap-x-12 border-t border-brass/40 md:grid-cols-2">
+          {ernakulam.map((e) => (
+            <div key={e.title} className="border-b border-brass/25 py-7">
+              <dt className="font-display text-2xl leading-tight font-semibold text-green-deep">{e.title}</dt>
+              <dd className="mt-2 text-lg leading-relaxed text-ink-soft">{e.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+      <Section tone="rice">
+        <SectionHeading eyebrow="Across the district" title="Kochi, Perumbavoor and Angamaly" lead="Every quote starts with the date, the venue and the approximate guest count. The venue matters: it shapes the serving arrangements and the quote." />
+        <div className="mt-12 grid gap-x-12 border-t border-brass/40 md:grid-cols-3">
+          {towns.map((a) => (
             <section key={a.id} id={a.id} aria-labelledby={`${a.id}-h`} className="border-b border-brass/25 py-8">
-              <h2 id={`${a.id}-h`} className="font-display text-[2rem] leading-tight font-semibold text-green-deep">
-                Catering in {a.name} <span lang="ml" className="ml-2 align-middle font-body text-lg font-normal text-brass">{a.ml}</span>
-              </h2>
+              <h3 id={`${a.id}-h`} className="font-display text-[1.9rem] leading-tight font-semibold text-green-deep">
+                Catering in {a.name} <span lang="ml" className="ml-1 block font-body text-lg font-normal text-brass">{a.ml}</span>
+              </h3>
               <p className="mt-3 text-lg leading-relaxed text-ink-soft">{a.text}</p>
             </section>
           ))}
         </div>
       </Section>
-      <Section tone="rice">
+      <Section tone="white">
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
-            <SectionHeading eyebrow="What we cater" title="Occasions across the area" />
+            <SectionHeading eyebrow="What we cater" title="Occasions across Ernakulam" />
             <ul className="mt-8 flex flex-col">
-              <li><Link href="/wedding-catering" className="link inline-flex min-h-11 items-center">Wedding and engagement Sadya</Link></li>
+              <li><Link href="/wedding-catering" className="link inline-flex min-h-11 items-center">Wedding and engagement Sadya in Ernakulam</Link></li>
               <li><Link href="/onam-sadya-catering" className="link inline-flex min-h-11 items-center">Onam Sadya</Link></li>
               <li><Link href="/housewarming-catering" className="link inline-flex min-h-11 items-center">Housewarming Sadya</Link></li>
               <li><Link href="/family-function-catering" className="link inline-flex min-h-11 items-center">Family functions and birthdays</Link></li>
@@ -85,12 +110,12 @@ export default function AreasPage() {
             </ul>
           </div>
           <div>
-            <SectionHeading eyebrow="Our base" title="Find us in Ernakulam" />
+            <SectionHeading eyebrow="Find us" title="Our base in Ernakulam" />
             <div className="mt-8 text-lg leading-relaxed text-ink-soft"><Address /></div>
           </div>
         </div>
       </Section>
-      <Section tone="white">
+      <Section tone="rice">
         <SectionHeading eyebrow="Questions" title="About where we cater" />
         <div className="mt-10 max-w-4xl"><Faq items={areaFaqs} /></div>
       </Section>

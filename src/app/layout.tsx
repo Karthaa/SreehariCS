@@ -22,6 +22,8 @@ export const metadata: Metadata = {
   description: `${business.positioning} for weddings, engagements, housewarmings, Onam and family occasions in ${business.market}. ${business.tagline}`,
   applicationName: business.name,
   formatDetection: { telephone: false },
+  // Google Search Console ownership (URL-prefix property for the workers.dev address). Keep it.
+  verification: { google: "j6DhCH00ugm_oyU_b-Posqcl-mjc40UMcvq524hYWp4" },
 };
 
 export const viewport: Viewport = {

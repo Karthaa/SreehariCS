@@ -14,9 +14,9 @@ export function pageMeta({ title, description, path, absoluteTitle = false }: { 
       siteName: business.name,
       locale: "en_IN",
       type: "website",
-      images: [{ url: "/og.png", width: 1200, height: 630, alt: `${business.name}: ${business.positioning}` }],
+      images: [{ url: "/og-photo.jpg", width: 1200, height: 630, alt: "A Sreehari Sadya service: tables laid with banana leaves in a dining hall" }],
     },
-    twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
+    twitter: { card: "summary_large_image", title, description, images: ["/og-photo.jpg"] },
   };
 }
 
@@ -52,7 +52,7 @@ export function siteGraph() {
         description: `Pure vegetarian Kerala Sadya catering, served on banana leaf, for weddings, engagements, housewarmings, Onam and family functions. Based in Ernakulam, catering in ${business.areasServed.filter((a) => a !== "Ernakulam").join(", ")}.`,
         url: `${siteUrl}/`,
         logo: `${siteUrl}/brand/sreehari-logo.png`,
-        image: `${siteUrl}/og.png`,
+        image: [`${siteUrl}/photos/sadya-service-dining-hall.webp`, `${siteUrl}/og-photo.jpg`],
         telephone: business.phone.tel,
         servesCuisine: ["Kerala", "South Indian", "Vegetarian"],
         founder: { "@type": "Person", name: business.owner.name },

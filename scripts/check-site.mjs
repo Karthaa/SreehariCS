@@ -1,7 +1,7 @@
 // Smoke test for a running build: `npm run build && npm start`, then `npm test`.
 // Set BASE to test another host, e.g. BASE=https://your-domain npm test
 const BASE = (process.env.BASE || "http://localhost:3000").replace(/\/$/, "");
-const pages = ["/", "/sadya", "/kerala-sadya-catering", "/wedding-catering", "/onam-sadya-catering", "/housewarming-catering", "/family-function-catering", "/pure-vegetarian-catering", "/areas", "/packages", "/occasions", "/services", "/about", "/reviews", "/contact", "/privacy"];
+const pages = ["/", "/sadya", "/kerala-sadya-catering", "/wedding-catering", "/onam-sadya-catering", "/housewarming-catering", "/family-function-catering", "/pure-vegetarian-catering", "/areas", "/packages", "/occasions", "/services", "/about", "/reviews", "/contact", "/privacy", "/gallery"];
 // Renamed URLs must answer with a permanent redirect to the new page.
 const moved = { "/occasions/wedding-sadya": "/wedding-catering", "/occasions/onam-sadya": "/onam-sadya-catering" };
 let failures = 0;

@@ -5,10 +5,13 @@ export default function GalleryGrid({ limit }: { limit?: number }) {
   const photos = limit ? gallery.slice(0, limit) : gallery;
   if (!photos.length) return null;
   return (
-    <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+    <ul className="grid gap-6 sm:grid-cols-2">
       {photos.map((p) => (
-        <li key={p.src} className="aspect-[4/5] overflow-hidden bg-rice-deep">
-          <Image src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" sizes="(min-width: 1024px) 33vw, 50vw" className="h-full w-full object-cover" />
+        <li key={p.src}>
+          <figure>
+            <Image src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" sizes="(min-width: 640px) 50vw, 100vw" className="h-auto w-full bg-rice-deep" />
+            {p.caption && <figcaption className="mt-2 text-sm text-ink-soft">{p.caption}</figcaption>}
+          </figure>
         </li>
       ))}
     </ul>

@@ -5,7 +5,7 @@ import { PageHero, Section } from "@/components/Section";
 import CtaBand from "@/components/CtaBand";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta({ title: "Gallery", description: "Photos from Sreehari Sadya occasions in Ernakulam.", path: "/gallery" });
+export const metadata = pageMeta({ title: "Gallery", description: "Real photos from Sreehari pure vegetarian Kerala Sadya services in Ernakulam: tables laid with banana leaves, ready for the guests.", path: "/gallery" });
 
 export default function GalleryPage() {
   // The gallery is published only once genuine Sreehari photos are added.

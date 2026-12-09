@@ -73,7 +73,7 @@ export default function Footer() {
           <p>© {year} {business.name}. Owner: {business.owner.name}.</p>
           <p className="flex flex-col gap-x-6 sm:flex-row sm:items-center">
             <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-white">Privacy</Link>
-            <span className="max-w-md">Sadya images on this site are illustrations, some AI-generated, not photographs.</span>
+            <span className="max-w-md">Images marked “AI illustration” are AI-generated, not photographs. Other photos are from real Sreehari services.</span>
           </p>
         </div>
       </div>

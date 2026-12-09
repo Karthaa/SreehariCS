@@ -23,8 +23,9 @@ export default function HeroMedia() {
     return (
       <figure className="relative">
         <div className="relative aspect-video overflow-hidden bg-green-deep shadow-[0_40px_80px_-40px_rgba(0,0,0,.6)] sm:rounded-sm sm:outline sm:outline-1 sm:outline-offset-[6px] sm:outline-brass-light/35">
-          <img src={real.src} alt={real.alt} width={real.width} height={real.height} fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+          <img src={real.src} srcSet={real.small ? `${real.small} 960w, ${real.src} ${real.width}w` : undefined} sizes="(min-width: 1024px) 55vw, 100vw" alt={real.alt} width={real.width} height={real.height} fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
         </div>
+        {real.caption && <figcaption className="mt-2 px-5 text-sm text-rice/75 sm:px-0">{real.caption}</figcaption>}
       </figure>
     );
   }

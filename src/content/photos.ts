@@ -8,7 +8,7 @@
  *
  * Never use stock, AI-generated or unrelated food photography here.
  */
-export type Photo = { src: string; alt: string; width: number; height: number };
+export type Photo = { src: string; alt: string; width: number; height: number; small?: string; caption?: string };
 
 export const photos: Record<
   | "hero" // Landscape 16:9, at least 2400 px wide: a full Sadya leaf from above in daylight. Replaces the AI film.
@@ -20,7 +20,15 @@ export const photos: Record<
   | "hospitality", // Serving staff or hall set-up at an event.
   Photo | null
 > = {
-  hero: null,
+  // From the business's own Google profile, approved by the owner for the website (9 Dec 2026).
+  hero: {
+    src: "/photos/sadya-service-dining-hall.webp",
+    small: "/photos/sadya-service-dining-hall-960.webp",
+    alt: "Guests' tables laid with banana leaves and Sadya dishes in a long dining hall at a Sreehari Kerala Sadya service",
+    caption: "A Sreehari Sadya service",
+    width: 1920,
+    height: 1080,
+  },
   payasam: null,
   homeLeaf: null,
   homeServing: null,

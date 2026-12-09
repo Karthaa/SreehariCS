@@ -74,8 +74,11 @@ export const occasions: Occasion[] = [
 ];
 
 /** Gallery photos. Add only genuine Sreehari photos (file in /public/gallery). */
-export type GalleryPhoto = { src: string; alt: string; width: number; height: number; occasion?: string };
-export const gallery: GalleryPhoto[] = [];
+export type GalleryPhoto = { src: string; alt: string; width: number; height: number; occasion?: string; caption?: string };
+export const gallery: GalleryPhoto[] = [
+  // From the business's own Google profile, approved by the owner (9 Dec 2026).
+  { src: "/photos/sadya-service-dining-hall.webp", alt: "Guests' tables laid with banana leaves and Sadya dishes in a long dining hall at a Sreehari Kerala Sadya service", width: 1920, height: 1080, caption: "A Sreehari Sadya service" },
+];
 
 /** Genuine customer feedback, added only with the customer's permission. */
 export type Testimonial = { quote: string; name: string; occasion?: string; date?: string; source: "google" | "direct" };

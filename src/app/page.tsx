@@ -213,7 +213,8 @@ export default function Home() {
       </Section>
 
       {/* Gallery (only when genuine photos exist; never AI images) */}
-      {gallery.length > 0 && (
+      {/* The first gallery photo is already the hero, so the strip shows only once there are more. */}
+      {gallery.length > 1 && (
         <Section tone="rice">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading eyebrow="Gallery" title="From our recent occasions" />

@@ -1,8 +1,9 @@
-import { faqs } from "@/content/faq";
+import { faqs as siteFaqs, type FaqItem } from "@/content/faq";
 import JsonLd from "./JsonLd";
 
 /** Questions and answers as native disclosures: keyboard and screen-reader friendly with no script. */
-export default function Faq({ withJsonLd = true }: { withJsonLd?: boolean }) {
+export default function Faq({ items = siteFaqs, withJsonLd = true }: { items?: FaqItem[]; withJsonLd?: boolean }) {
+  const faqs = items;
   return (
     <div className="faq">
       {withJsonLd && (

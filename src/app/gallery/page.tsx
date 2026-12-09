@@ -12,7 +12,7 @@ export default function GalleryPage() {
   if (!gallery.length) notFound();
   return (
     <>
-      <PageHero title="Our Sadya, at real occasions" />
+      <PageHero crumbs={[{ name: "Gallery", path: "/gallery" }]} title="Our Sadya, at real occasions" />
       <Section><GalleryGrid /></Section>
       <CtaBand />
     </>

@@ -15,7 +15,7 @@ export const metadata = pageMeta({
 export default function ReviewsPage() {
   return (
     <>
-      <PageHero title="Customer reviews" lead="Genuine feedback from Google, shown word for word. If we have served at your occasion, we would value your honest review." />
+      <PageHero crumbs={[{ name: "Reviews", path: "/reviews" }]} title="Customer reviews" lead="Genuine feedback from Google, shown word for word. If we have served at your occasion, we would value your honest review." />
       <Section tone="rice">
         <GoogleFeedback headingAs="h2" />
       </Section>

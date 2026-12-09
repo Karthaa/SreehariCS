@@ -1,3 +1,5 @@
+import Breadcrumbs from "./Breadcrumbs";
+import type { Crumb } from "@/lib/seo";
 import { Fragment, type ReactNode } from "react";
 
 export function Section({ id, children, className = "", tone = "rice", tight = false }: { id?: string; children: ReactNode; className?: string; tone?: "rice" | "deep" | "white" | "green"; tight?: boolean }) {
@@ -25,12 +27,13 @@ export function SectionHeading({ eyebrow, title, ml, lead, align = "left", light
  * so each page reads as part of one printed piece rather than a stack of
  * dark blocks. (The home page has its own hero, built separately.)
  */
-export function PageHero({ eyebrow, title, ml, lead, children, aside }: { eyebrow?: string; title: string; ml?: string; lead?: ReactNode; children?: ReactNode; aside?: ReactNode }) {
+export function PageHero({ eyebrow, title, ml, lead, children, aside, crumbs }: { eyebrow?: string; title: string; ml?: string; lead?: ReactNode; children?: ReactNode; aside?: ReactNode; crumbs?: Crumb[] }) {
   return (
     <section className="relative overflow-hidden border-b border-brass/25 bg-rice">
       <LeafPattern tone="brass" />
       <div className={`relative mx-auto grid max-w-6xl gap-10 px-5 pt-14 pb-14 sm:px-8 sm:pt-20 sm:pb-20 ${aside ? "lg:grid-cols-[1.2fr_0.8fr] lg:items-end" : ""}`}>
         <div>
+          {crumbs && <Breadcrumbs crumbs={crumbs} />}
           {eyebrow && <p className="eyebrow rise mb-5">{eyebrow}</p>}
           <h1 className="max-w-3xl font-display text-[2.9rem] leading-[1.04] font-semibold text-balance text-green-deep sm:text-[4.25rem]" aria-label={title}>
             <MaskWords text={title} />

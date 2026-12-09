@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { business, siteUrl } from "@/content/business";
 
-export function pageMeta({ title, description, path }: { title: string; description: string; path: string }): Metadata {
-  const url = `${siteUrl}${path === "/" ? "" : path}`;
+export function pageMeta({ title, description, path, absoluteTitle = false }: { title: string; description: string; path: string; absoluteTitle?: boolean }): Metadata {
+  const url = `${siteUrl}${path === "/" ? "/" : path}`;
   return {
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
     openGraph: {
@@ -20,30 +20,77 @@ export function pageMeta({ title, description, path }: { title: string; descript
   };
 }
 
-export function localBusinessJsonLd() {
+/** Site-wide structured data as one @graph. Every URL and @id comes from siteUrl. */
+export function siteGraph() {
+  const maps = business.google.directionsUrl;
   return {
     "@context": "https://schema.org",
-    "@type": "FoodEstablishment",
-    "@id": `${siteUrl}/#business`,
-    name: business.name,
-    slogan: business.tagline,
-    description: `${business.positioning} in ${business.market}.`,
-    url: siteUrl,
-    logo: `${siteUrl}/brand/sreehari-logo.png`,
-    image: `${siteUrl}/og.png`,
-    telephone: business.phone.tel,
-    servesCuisine: ["Kerala", "South Indian", "Vegetarian"],
-    founder: { "@type": "Person", name: business.owner.name },
-    ...(business.showFoundingYear ? { foundingDate: String(business.foundingYear) } : {}),
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: business.address.lines.join(", "),
-      addressRegion: "Kerala",
-      addressCountry: business.address.country,
-    },
-    areaServed: { "@type": "AdministrativeArea", name: "Ernakulam, Kerala" },
-    hasMap: business.google.directionsUrl,
-    sameAs: [business.google.mapsShareUrl, business.social.facebook, business.social.instagram].filter(Boolean),
-    hasMenu: `${siteUrl}/sadya`,
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        url: `${siteUrl}/`,
+        name: business.name,
+        inLanguage: "en-IN",
+        publisher: { "@id": `${siteUrl}/#org` },
+      },
+      {
+        "@type": "Organization",
+        "@id": `${siteUrl}/#org`,
+        name: business.name,
+        url: `${siteUrl}/`,
+        logo: { "@type": "ImageObject", url: `${siteUrl}/brand/sreehari-logo.png` },
+        sameAs: [maps],
+      },
+      {
+        // schema.org has no "Caterer" type; FoodEstablishment is the LocalBusiness
+        // subtype for businesses that prepare and serve food.
+        "@type": ["FoodEstablishment", "LocalBusiness"],
+        "@id": `${siteUrl}/#business`,
+        name: business.name,
+        slogan: business.tagline,
+        description: `Pure vegetarian Kerala Sadya catering, served on banana leaf, for weddings, engagements, housewarmings, Onam and family functions. Based in Ernakulam, catering in ${business.areasServed.filter((a) => a !== "Ernakulam").join(", ")}.`,
+        url: `${siteUrl}/`,
+        logo: `${siteUrl}/brand/sreehari-logo.png`,
+        image: `${siteUrl}/og.png`,
+        telephone: business.phone.tel,
+        servesCuisine: ["Kerala", "South Indian", "Vegetarian"],
+        founder: { "@type": "Person", name: business.owner.name },
+        ...(business.showFoundingYear ? { foundingDate: String(business.foundingYear) } : {}),
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: business.address.lines.join(", "),
+          addressLocality: "Ernakulam",
+          addressRegion: "Kerala",
+          addressCountry: business.address.country,
+        },
+        areaServed: business.areasServed.map((name) => ({ "@type": "City", name })),
+        ...(business.hours
+          ? {
+              openingHoursSpecification: {
+                "@type": "OpeningHoursSpecification",
+                dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+                opens: business.opens,
+                closes: business.closes,
+              },
+            }
+          : {}),
+        hasMap: maps,
+        sameAs: [maps],
+        hasMenu: `${siteUrl}/sadya`,
+        parentOrganization: { "@id": `${siteUrl}/#org` },
+      },
+    ],
+  };
+}
+
+export type Crumb = { name: string; path: string };
+
+export function breadcrumbJsonLd(crumbs: Crumb[]) {
+  const all = [{ name: "Home", path: "/" }, ...crumbs];
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: all.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: `${siteUrl}${c.path === "/" ? "/" : c.path}` })),
   };
 }

@@ -16,7 +16,7 @@ export const metadata = pageMeta({
 export default function ContactPage() {
   return (
     <>
-      <PageHero
+      <PageHero crumbs={[{ name: "Contact", path: "/contact" }]}
         title="Let's plan your Sadya"
         lead="WhatsApp is the quickest way to reach us. Send a message directly, or use the form below to put your details together first."
         aside={
@@ -26,6 +26,7 @@ export default function ContactPage() {
               <WhatsAppIcon className="h-6 w-6 text-whatsapp" /> {business.whatsapp.display}
               <span className="sr-only"> (opens WhatsApp)</span>
             </a>
+            {business.hours && <p className="mt-3 font-semibold text-green-deep">{business.hours}</p>}
             {business.callsEnabled ? (
               <>
                 <p className="mt-3 text-sm text-ink-soft">The same number takes calls.</p>

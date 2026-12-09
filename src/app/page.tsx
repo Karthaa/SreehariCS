@@ -17,9 +17,10 @@ import { ArrowIcon } from "@/components/icons";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: `${business.name} | Kerala Sadya Catering, Ernakulam`,
+  title: "Sreehari Pure Vegetarian Catering | Kerala Sadya & Wedding Catering, Kochi",
+  absoluteTitle: true,
   description:
-    "Pure vegetarian Kerala Sadya catering in Ernakulam for weddings, engagements, housewarmings, birthdays, Onam and family functions. Dishes and arrangements planned with you. Get a quote on WhatsApp.",
+    "Pure vegetarian Kerala Sadya catering in Kochi and Ernakulam for weddings, housewarmings, Onam and family functions, served on banana leaf. Get a quote on WhatsApp.",
   path: "/",
 });
 
@@ -37,7 +38,7 @@ export default function Home() {
               <MaskWords text={heroTitle} />
             </h1>
             <p className="rise rise-3 mt-4 max-w-md text-[1.05rem] leading-relaxed text-rice/85 sm:mt-5 sm:text-lg">
-              Pure vegetarian Kerala Sadya on banana leaf, for weddings, engagements, housewarmings, birthdays and family functions in Ernakulam.
+              Pure vegetarian Kerala Sadya on banana leaf, for weddings, engagements, housewarmings, birthdays and family functions in Kochi and across Ernakulam.
             </p>
             <div className="rise rise-4 mt-6 flex flex-wrap gap-3 sm:mt-8">
               <WhatsAppButton size="lg" />
@@ -67,7 +68,7 @@ export default function Home() {
             <SectionHeading
               eyebrow={`Sreehari, ${business.market}`}
               title="Pure vegetarian, served on the leaf"
-              lead={<>Led by {business.owner.name}, Sreehari specialises in the traditional Kerala Sadya. Every occasion is different, so the dishes, the number of guests and the serving are talked through with you before anything is agreed.</>}
+              lead={<>Led by {business.owner.name}, Sreehari specialises in the traditional Kerala Sadya, catering from Ernakulam for families in Kochi, Perumbavoor and Angamaly. Every occasion is different, so the dishes, the number of guests and the serving are talked through with you before anything is agreed.</>}
             />
           </div>
           {photos.homeLeaf ? (

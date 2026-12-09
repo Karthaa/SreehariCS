@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 import { useState } from "react";
 import { business, whatsappLink } from "@/content/business";
@@ -25,7 +26,8 @@ export default function FindUs() {
           </div>
         </div>
         <p className="mt-6 leading-relaxed text-ink-soft">{business.serviceAreaText}</p>
-        {business.hours && <p className="mt-3 text-ink-soft"><strong className="text-green-deep">Enquiries:</strong> {business.hours}</p>}
+        <p><Link href="/areas" className="link">Areas we cater in</Link></p>
+        {business.hours && <p className="mt-3 text-ink-soft">{business.hours}</p>}
         <div className="mt-auto flex flex-col gap-3 pt-8 sm:flex-row sm:flex-wrap">
           <a href={business.google.directionsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-green px-5 py-2.5 font-semibold text-white hover:bg-green-deep" data-track="directions">
             Get directions <ArrowIcon />

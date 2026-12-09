@@ -1,3 +1,5 @@
+import Link from "next/link";
+import CallButton from "@/components/CallButton";
 import { menuNotes, dishes } from "@/content/menu";
 import { photos } from "@/content/photos";
 import { PageHero, Section, SectionHeading } from "@/components/Section";
@@ -11,9 +13,10 @@ import { siteUrl } from "@/content/business";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Our Kerala Sadya Menu",
+  title: "Kerala Sadya Menu: Dishes We Commonly Prepare | Sreehari",
+  absoluteTitle: true,
   description:
-    "A guide to the traditional Kerala vegetarian Sadya dishes Sreehari commonly prepares, from avial, olan and kaalan to pickles, upperi and pradhaman. Shortlist dishes and enquire on WhatsApp.",
+    "A guide to the traditional Kerala vegetarian Sadya dishes Sreehari commonly prepares, from avial and olan to pradhaman. Shortlist dishes and enquire on WhatsApp.",
   path: "/sadya",
 });
 
@@ -42,6 +45,7 @@ export default function SadyaPage() {
     <>
       <JsonLd data={menuLd} />
       <PageHero
+        crumbs={[{ name: "Sadya menu", path: "/sadya" }]}
         title="Dishes we commonly prepare"
         ml="ശ്രീഹരി സദ്യ"
         lead="A guide to the traditional Kerala vegetarian Sadya, served on banana leaf. Shortlist the dishes you like, add your own requests, and send them to us on WhatsApp."
@@ -53,6 +57,7 @@ export default function SadyaPage() {
         }
       >
         <WhatsAppButton message="Namaskaram, I would like to discuss Sadya dishes for my occasion with Sreehari." />
+        <CallButton />
       </PageHero>
 
       <Section tone="deep">
@@ -93,6 +98,13 @@ export default function SadyaPage() {
           <p className="eyebrow justify-center">Around the meal</p>
           <p className="mt-3 text-lg leading-relaxed text-ink-soft">{menuNotes.arrangements}</p>
         </div>
+      </Section>
+      <Section tone="white">
+        <SectionHeading eyebrow="Booking a Sadya" title="From the menu to your occasion" lead="This page is the menu guide. For how we cater a Sadya, what is included and answers to common questions, see our Kerala Sadya catering page." />
+        <p className="mt-6"><Link href="/kerala-sadya-catering" className="link">Kerala Sadya catering</Link></p>
+        <p className="mt-8 max-w-2xl text-lg leading-relaxed text-ink-soft">
+          Planning a particular occasion? See <Link href="/wedding-catering" className="link">wedding Sadya</Link>, <Link href="/onam-sadya-catering" className="link">Onam Sadya</Link>, <Link href="/housewarming-catering" className="link">housewarming</Link> and <Link href="/family-function-catering" className="link">family function</Link> catering, or the <Link href="/areas" className="link">areas we cater in</Link>.
+        </p>
       </Section>
       <CtaBand title="Plan your Sadya with us" text="Tell us the occasion, the approximate guest count and any dishes you have in mind. We will talk it through with you on WhatsApp." />
     </>

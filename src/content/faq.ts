@@ -6,7 +6,9 @@ import { menuNotes } from "./menu";
  * already confirmed elsewhere on the site (business.ts, menu.ts, packages.ts).
  * Do not add prices, capacities, minimum orders, years or areas here.
  */
-export const faqs: { q: string; a: string }[] = [
+export type FaqItem = { q: string; a: string };
+
+export const faqs: FaqItem[] = [
   {
     q: "Is all of your food vegetarian?",
     a: "Yes. Sreehari is a pure vegetarian caterer, and the traditional Kerala Sadya is at the heart of what we prepare.",

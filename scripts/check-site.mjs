@@ -1,7 +1,9 @@
 // Smoke test for a running build: `npm run build && npm start`, then `npm test`.
 // Set BASE to test another host, e.g. BASE=https://your-domain npm test
 const BASE = (process.env.BASE || "http://localhost:3000").replace(/\/$/, "");
-const pages = ["/", "/sadya", "/packages", "/occasions", "/occasions/wedding-sadya", "/occasions/onam-sadya", "/services", "/about", "/reviews", "/contact", "/privacy"];
+const pages = ["/", "/sadya", "/kerala-sadya-catering", "/wedding-catering", "/onam-sadya-catering", "/housewarming-catering", "/family-function-catering", "/pure-vegetarian-catering", "/areas", "/packages", "/occasions", "/services", "/about", "/reviews", "/contact", "/privacy"];
+// Renamed URLs must answer with a permanent redirect to the new page.
+const moved = { "/occasions/wedding-sadya": "/wedding-catering", "/occasions/onam-sadya": "/onam-sadya-catering" };
 let failures = 0;
 const fail = (m) => { failures++; console.log("FAIL", m); };
 const ok = (m) => console.log("ok  ", m);
@@ -40,6 +42,11 @@ if (sm.status !== 200 || !smText.includes("<urlset")) fail("sitemap.xml missing"
 const rb = await fetch(BASE + "/robots.txt");
 const rbText = await rb.text();
 if (rb.status !== 200 || !/Sitemap:/i.test(rbText)) fail("robots.txt missing sitemap line"); else ok("robots.txt");
+for (const [from, to] of Object.entries(moved)) {
+  const r = await fetch(BASE + from, { redirect: "manual" });
+  const loc = r.headers.get("location") || "";
+  if (r.status !== 301 || !loc.endsWith(to)) fail(`${from} returned ${r.status} -> ${loc}, expected 301 -> ${to}`); else ok(`${from} 301 -> ${to}`);
+}
 const nf = await fetch(BASE + "/this-page-does-not-exist");
 if (nf.status !== 404) fail(`unknown page returned ${nf.status}, expected 404`); else ok("404 page");
 const g = await fetch(BASE + "/gallery");

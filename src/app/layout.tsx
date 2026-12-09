@@ -7,7 +7,7 @@ import MobileBar from "@/components/MobileBar";
 import JsonLd from "@/components/JsonLd";
 import Reveal, { revealBootScript } from "@/components/Reveal";
 import { business, siteUrl } from "@/content/business";
-import { localBusinessJsonLd } from "@/lib/seo";
+import { siteGraph } from "@/lib/seo";
 
 const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-display-face", display: "swap" });
 const sans = Manrope({ subsets: ["latin"], variable: "--font-sans-face", display: "swap" });
@@ -16,7 +16,7 @@ const ml = Noto_Sans_Malayalam({ subsets: ["malayalam"], weight: ["400", "500"],
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${business.name} | Kerala Sadya Catering, Ernakulam`,
+    default: "Sreehari Pure Vegetarian Catering | Kerala Sadya & Wedding Catering, Kochi",
     template: `%s | Sreehari Catering`,
   },
   description: `${business.positioning} for weddings, engagements, housewarmings, Onam and family occasions in ${business.market}. ${business.tagline}`,
@@ -39,7 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: revealBootScript }} />
       </head>
       <body className="min-h-screen antialiased">
-        <JsonLd data={localBusinessJsonLd()} />
+        <JsonLd data={siteGraph()} />
         <Header />
         <main id="main">{children}</main>
         <Footer />

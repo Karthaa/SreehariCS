@@ -22,7 +22,7 @@ const steps = [
 export default function PackagesPage() {
   return (
     <>
-      <PageHero
+      <PageHero crumbs={[{ name: "Planning and quotes", path: "/packages" }]}
         eyebrow="Arranged around your occasion"
         title="Planning & Quotes"
         lead="There is no fixed package to choose from. The dishes, the serving and the price depend on your occasion, your guest count and your preferences, and are agreed with you in conversation."

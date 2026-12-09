@@ -8,14 +8,14 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "Occasions and Catering Services",
-  description: "Traditional Kerala vegetarian Sadya for weddings and engagements, Onam, housewarmings, birthdays, family functions, religious occasions and bulk catering in Ernakulam.",
+  description: "Pure vegetarian Kerala Sadya catering in Kochi and Ernakulam for weddings, Onam, housewarmings, birthdays, family functions, religious occasions and bulk orders.",
   path: "/occasions",
 });
 
 export default function OccasionsPage() {
   return (
     <>
-      <PageHero title="A Sadya for the days that matter" lead="Weddings and engagements, Onam, housewarmings, birthdays, family functions, religious and cultural occasions, and bulk catering: occasions where the meal is part of the memory. Each one is planned around the day, the guests and the family's wishes." />
+      <PageHero crumbs={[{ name: "Occasions", path: "/occasions" }]} title="A Sadya for the days that matter" lead="Weddings and engagements, Onam, housewarmings, birthdays, family functions, religious and cultural occasions, and bulk catering: occasions where the meal is part of the memory. Each one is planned around the day, the guests and the family's wishes." />
       <Section tone="white">
         <ul className="border-t border-brass/40">
           {occasions.map((o) => (

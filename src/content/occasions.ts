@@ -16,7 +16,7 @@ export type Occasion = {
  * Occasions shown on the site, as stated by the business (9 Dec 2026): weddings
  * and engagements, birthdays, housewarmings, family functions, religious and
  * cultural occasions, other special events and bulk catering, plus Onam.
- * Wedding and Onam have their own landing pages. `id` values are used in
+ * Each href is that occasion's own service page. `id` values are used in
  * enquiry links (/contact?occasion=<id>), so keep existing ids stable.
  */
 export const occasions: Occasion[] = [
@@ -24,41 +24,46 @@ export const occasions: Occasion[] = [
     id: "wedding",
     name: "Weddings and engagements",
     ml: "കല്യാണം, വിവാഹ നിശ്ചയം",
-    href: "/occasions/wedding-sadya",
+    href: "/wedding-catering",
     summary: "A traditional leaf for every guest, planned with your family around the muhurtham.",
   },
   {
     id: "onam",
     name: "Onam Sadya",
     ml: "ഓണസദ്യ",
-    href: "/occasions/onam-sadya",
+    href: "/onam-sadya-catering",
     summary: "The festival feast for your family, community or workplace. Book early for Thiruvonam week.",
   },
   {
     id: "housewarming",
     name: "Housewarming",
     ml: "ഗൃഹപ്രവേശം",
+    href: "/housewarming-catering",
     summary: "A Sadya for family and friends on the day you move in, planned around the ceremony time.",
   },
   {
     id: "birthday",
     name: "Birthdays",
     ml: "പിറന്നാൾ",
+    href: "/family-function-catering",
     summary: "A traditional meal for a birthday in the family, with the payasam everyone waits for.",
   },
   {
     id: "family",
     name: "Family functions",
+    href: "/family-function-catering",
     summary: "Gatherings at home or at a hall where a traditional vegetarian Sadya belongs.",
   },
   {
     id: "religious",
     name: "Religious and cultural occasions",
+    href: "/pure-vegetarian-catering",
     summary: "Pure vegetarian food for religious and cultural gatherings. Tell us about the occasion and its customs.",
   },
   {
     id: "bulk",
     name: "Bulk catering",
+    href: "/pure-vegetarian-catering",
     summary: "Larger gatherings and orders. Share the guest count and venue, and we will confirm what we can arrange.",
   },
   {
@@ -87,8 +92,8 @@ export const testimonials: Testimonial[] = [
 export type ExampleOccasion = { id: string; title: string; guests: string; points: string[] };
 export const exampleOccasions: ExampleOccasion[] = [
   {
-    id: "wedding-aluva",
-    title: "A wedding Sadya near Aluva",
+    id: "wedding-kochi",
+    title: "A wedding Sadya in Kochi",
     guests: "Scenario: about 300 guests",
     points: ["Serving planned around the muhurtham time", "A traditional leaf, with the family's choice of payasam", "Serving staff and paper rolls requested", "Quote shared after the dishes and arrangements are agreed"],
   },

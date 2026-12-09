@@ -7,7 +7,7 @@ export const metadata = pageMeta({ title: "Privacy", description: `How ${busines
 export default function PrivacyPage() {
   return (
     <>
-      <PageHero title="Your information" />
+      <PageHero crumbs={[{ name: "Privacy", path: "/privacy" }]} title="Your information" />
       <Section>
         <div className="max-w-2xl space-y-5 text-lg leading-relaxed text-ink-soft">
           <p><strong className="text-green-deep">Enquiry form and dish shortlist.</strong> What you type stays in your browser. This website does not send it to a server or store it. When you press &ldquo;Send on WhatsApp&rdquo; or another WhatsApp button, your browser opens WhatsApp with a message containing those details, and nothing is sent until you press Send in WhatsApp to {business.whatsapp.display}.</p>

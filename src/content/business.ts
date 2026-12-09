@@ -59,7 +59,12 @@ export const business = {
    * only says where the business is based and invites enquiries.
    */
   serviceAreaText:
-    "Based in Ernakulam. Tell us your venue when you enquire and we will confirm whether we can serve there.",
+    "We are based in Ernakulam and cater in Kochi, Perumbavoor and Angamaly. For other places nearby, tell us your venue when you enquire and we will confirm whether we can serve there.",
+  /**
+   * Places the owner confirmed on 9 Dec 2026. Only these are named as served
+   * (site copy and areaServed). Do not add a town without the owner's word.
+   */
+  areasServed: ["Kochi", "Ernakulam", "Perumbavoor", "Angamaly"],
 
   google: {
     /** Supplied share link, tested in a real browser on 30 Nov 2026. */
@@ -100,8 +105,11 @@ export const business = {
     mapEmbedSrc: null as string | null,
   },
 
-  /** Enquiry hours. Not yet confirmed (the Google profile shows "Open 24 hours"). */
-  hours: null as string | null,
+  /** Opening hours, given by the owner on 9 Dec 2026: every day, no holidays. */
+  hours: "Open every day, 7 AM to 9 PM" as string | null,
+  /** Same hours in 24-hour form, for structured data. */
+  opens: "07:00",
+  closes: "21:00",
 
   social: {
     facebook: null as string | null,

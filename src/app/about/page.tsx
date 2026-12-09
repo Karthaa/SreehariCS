@@ -25,7 +25,7 @@ export default function AboutPage() {
   const firstName = business.owner.name.split(" ")[0];
   return (
     <>
-      <PageHero
+      <PageHero crumbs={[{ name: "About", path: "/about" }]}
         eyebrow="About Sreehari"
         title={`Led by ${business.owner.name}`}
         lead={`${business.name}${business.showFoundingYear ? `, serving since ${business.foundingYear},` : ""} is a pure vegetarian caterer in ${business.market}, specialising in the traditional Kerala Sadya.`}

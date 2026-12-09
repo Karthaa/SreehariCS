@@ -29,6 +29,13 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   poweredByHeader: false,
   trailingSlash: false,
+  // Renamed pages (9 Dec 2026). /sadya is kept: Google Business Profile's Menu button links to it. 301 so search engines move the old URLs' signals across.
+  async redirects() {
+    return [
+      { source: "/occasions/wedding-sadya", destination: "/wedding-catering", statusCode: 301 },
+      { source: "/occasions/onam-sadya", destination: "/onam-sadya-catering", statusCode: 301 },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

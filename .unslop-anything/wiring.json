@@ -1,0 +1,770 @@
+{
+  "version": 1,
+  "targets": [
+    "src"
+  ],
+  "items": [
+    {
+      "kind": "file",
+      "value": "src/app/about/page.tsx",
+      "file": "src/app/about/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "route",
+      "value": "/about",
+      "line": 13,
+      "file": "src/app/about/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/contact/page.tsx",
+      "file": "src/app/contact/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "enquire",
+      "line": 39,
+      "file": "src/app/contact/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "find-us",
+      "line": 48,
+      "file": "src/app/contact/page.tsx"
+    },
+    {
+      "kind": "route",
+      "value": "/contact",
+      "line": 13,
+      "file": "src/app/contact/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/gallery/page.tsx",
+      "file": "src/app/gallery/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "route",
+      "value": "/gallery",
+      "line": 8,
+      "file": "src/app/gallery/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/globals.css",
+      "file": "src/app/globals.css",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/app/layout.tsx",
+      "file": "src/app/layout.tsx",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "main",
+      "line": 40,
+      "file": "src/app/layout.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/not-found.tsx",
+      "file": "src/app/not-found.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/sadya",
+      "line": 11,
+      "file": "src/app/not-found.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/occasions/onam-sadya/page.tsx",
+      "file": "src/app/occasions/onam-sadya/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "route",
+      "value": "/occasions/onam-sadya",
+      "line": 7,
+      "file": "src/app/occasions/onam-sadya/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/occasions/page.tsx",
+      "file": "src/app/occasions/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "route",
+      "value": "/occasions",
+      "line": 12,
+      "file": "src/app/occasions/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/occasions/wedding-sadya/page.tsx",
+      "file": "src/app/occasions/wedding-sadya/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "route",
+      "value": "/occasions/wedding-sadya",
+      "line": 7,
+      "file": "src/app/occasions/wedding-sadya/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/packages/page.tsx",
+      "file": "src/app/packages/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/sadya",
+      "line": 46,
+      "file": "src/app/packages/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/services",
+      "line": 83,
+      "file": "src/app/packages/page.tsx"
+    },
+    {
+      "kind": "route",
+      "value": "/packages",
+      "line": 12,
+      "file": "src/app/packages/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/page.tsx",
+      "file": "src/app/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/sadya",
+      "line": 42,
+      "file": "src/app/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/about",
+      "line": 65,
+      "file": "src/app/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/sadya",
+      "line": 76,
+      "file": "src/app/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/gallery",
+      "line": 181,
+      "file": "src/app/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "experience",
+      "line": 188,
+      "file": "src/app/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "find-us",
+      "line": 193,
+      "file": "src/app/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "enquire",
+      "line": 201,
+      "file": "src/app/page.tsx"
+    },
+    {
+      "kind": "route",
+      "value": "/",
+      "line": 22,
+      "file": "src/app/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/privacy/page.tsx",
+      "file": "src/app/privacy/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "route",
+      "value": "/privacy",
+      "line": 5,
+      "file": "src/app/privacy/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/reviews/page.tsx",
+      "file": "src/app/reviews/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "route",
+      "value": "/reviews",
+      "line": 12,
+      "file": "src/app/reviews/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/robots.ts",
+      "file": "src/app/robots.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/app/sadya/page.tsx",
+      "file": "src/app/sadya/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "serving",
+      "line": 69,
+      "file": "src/app/sadya/page.tsx"
+    },
+    {
+      "kind": "route",
+      "value": "/sadya",
+      "line": 17,
+      "file": "src/app/sadya/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/services/page.tsx",
+      "file": "src/app/services/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/contact#enquire",
+      "line": 46,
+      "file": "src/app/services/page.tsx"
+    },
+    {
+      "kind": "route",
+      "value": "/services",
+      "line": 13,
+      "file": "src/app/services/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/sitemap.ts",
+      "file": "src/app/sitemap.ts",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/gallery",
+      "line": 9,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/Address.tsx",
+      "file": "src/components/Address.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/CtaBand.tsx",
+      "file": "src/components/CtaBand.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/contact#enquire",
+      "line": 15,
+      "file": "src/components/CtaBand.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/DishShortlist.tsx",
+      "file": "src/components/DishShortlist.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "#shortlist",
+      "line": 40,
+      "file": "src/components/DishShortlist.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick toggle",
+      "line": 67,
+      "file": "src/components/DishShortlist.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick toggle",
+      "line": 100,
+      "file": "src/components/DishShortlist.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setExtra",
+      "line": 116,
+      "file": "src/components/DishShortlist.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setPicked",
+      "line": 126,
+      "file": "src/components/DishShortlist.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "shortlist",
+      "line": 88,
+      "file": "src/components/DishShortlist.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "shortlist-title",
+      "line": 90,
+      "file": "src/components/DishShortlist.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "shortlist-extra",
+      "line": 113,
+      "file": "src/components/DishShortlist.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/EnquiryChecklist.tsx",
+      "file": "src/components/EnquiryChecklist.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/EnquiryForm.tsx",
+      "file": "src/components/EnquiryForm.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit onSubmit",
+      "line": 116,
+      "file": "src/components/EnquiryForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange set",
+      "line": 131,
+      "file": "src/components/EnquiryForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange set",
+      "line": 136,
+      "file": "src/components/EnquiryForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange set",
+      "line": 142,
+      "file": "src/components/EnquiryForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange set",
+      "line": 153,
+      "file": "src/components/EnquiryForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange set",
+      "line": 157,
+      "file": "src/components/EnquiryForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange set",
+      "line": 164,
+      "file": "src/components/EnquiryForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange set",
+      "line": 176,
+      "file": "src/components/EnquiryForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange set",
+      "line": 185,
+      "file": "src/components/EnquiryForm.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/FindUs.tsx",
+      "file": "src/components/FindUs.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setLoad",
+      "line": 57,
+      "file": "src/components/FindUs.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/Footer.tsx",
+      "file": "src/components/Footer.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/reviews",
+      "line": 26,
+      "file": "src/components/Footer.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/privacy",
+      "line": 55,
+      "file": "src/components/Footer.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/GalleryGrid.tsx",
+      "file": "src/components/GalleryGrid.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/Header.tsx",
+      "file": "src/components/Header.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "#main",
+      "line": 42,
+      "file": "src/components/Header.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/",
+      "line": 46,
+      "file": "src/components/Header.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/",
+      "line": 97,
+      "file": "src/components/Header.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/reviews",
+      "line": 105,
+      "file": "src/components/Header.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setOpen",
+      "line": 83,
+      "file": "src/components/Header.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "mobile-nav",
+      "line": 94,
+      "file": "src/components/Header.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/HeroMedia.tsx",
+      "file": "src/components/HeroMedia.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onCanPlay setReady",
+      "line": 72,
+      "file": "src/components/HeroMedia.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPlay setPlaying",
+      "line": 73,
+      "file": "src/components/HeroMedia.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPause setPlaying",
+      "line": 74,
+      "file": "src/components/HeroMedia.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick toggle",
+      "line": 83,
+      "file": "src/components/HeroMedia.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/icons.tsx",
+      "file": "src/components/icons.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/JsonLd.tsx",
+      "file": "src/components/JsonLd.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/Logo.tsx",
+      "file": "src/components/Logo.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/MobileBar.tsx",
+      "file": "src/components/MobileBar.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/OccasionPage.tsx",
+      "file": "src/components/OccasionPage.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "#enquire",
+      "line": 26,
+      "file": "src/components/OccasionPage.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/sadya",
+      "line": 49,
+      "file": "src/components/OccasionPage.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/packages",
+      "line": 50,
+      "file": "src/components/OccasionPage.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "enquire",
+      "line": 56,
+      "file": "src/components/OccasionPage.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/PhotoFrame.tsx",
+      "file": "src/components/PhotoFrame.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ReviewCarousel.tsx",
+      "file": "src/components/ReviewCarousel.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onMouseEnter setHold",
+      "line": 118,
+      "file": "src/components/ReviewCarousel.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onMouseLeave setHold",
+      "line": 119,
+      "file": "src/components/ReviewCarousel.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onFocusCapture setHold",
+      "line": 120,
+      "file": "src/components/ReviewCarousel.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onBlurCapture if",
+      "line": 121,
+      "file": "src/components/ReviewCarousel.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setPlaying",
+      "line": 128,
+      "file": "src/components/ReviewCarousel.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick interact",
+      "line": 141,
+      "file": "src/components/ReviewCarousel.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick interact",
+      "line": 144,
+      "file": "src/components/ReviewCarousel.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerDown setPlaying",
+      "line": 158,
+      "file": "src/components/ReviewCarousel.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onKeyDown if",
+      "line": 159,
+      "file": "src/components/ReviewCarousel.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick interact",
+      "line": 181,
+      "file": "src/components/ReviewCarousel.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ReviewSection.tsx",
+      "file": "src/components/ReviewSection.tsx",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "google-feedback",
+      "line": 44,
+      "file": "src/components/ReviewSection.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/SadyaLeaf.tsx",
+      "file": "src/components/SadyaLeaf.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSelect",
+      "line": 398,
+      "file": "src/components/SadyaLeaf.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onKeyDown handleKey",
+      "line": 399,
+      "file": "src/components/SadyaLeaf.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "leafGrad",
+      "line": 326,
+      "file": "src/components/SadyaLeaf.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "leafSheen",
+      "line": 331,
+      "file": "src/components/SadyaLeaf.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "rice",
+      "line": 336,
+      "file": "src/components/SadyaLeaf.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "steel",
+      "line": 341,
+      "file": "src/components/SadyaLeaf.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "leafClip",
+      "line": 347,
+      "file": "src/components/SadyaLeaf.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/Section.tsx",
+      "file": "src/components/Section.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/WhatsAppButton.tsx",
+      "file": "src/components/WhatsAppButton.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/content/business.ts",
+      "file": "src/content/business.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/content/menu.ts",
+      "file": "src/content/menu.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/content/nav.ts",
+      "file": "src/content/nav.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/content/occasions.ts",
+      "file": "src/content/occasions.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/content/packages.ts",
+      "file": "src/content/packages.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/content/photos.ts",
+      "file": "src/content/photos.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/content/reviews.ts",
+      "file": "src/content/reviews.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/seo.ts",
+      "file": "src/lib/seo.ts",
+      "line": 1
+    }
+  ]
+}

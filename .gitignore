@@ -13,3 +13,6 @@ cloudflare-env.d.ts
 .DS_Store
 test-results/
 screenshots/
+
+# unslop-anything screenshots (kept local)
+.unslop-anything/shots/

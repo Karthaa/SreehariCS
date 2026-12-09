@@ -182,12 +182,13 @@ export default function EnquiryForm({ defaultOccasion = "", defaultPackage = "" 
           </fieldset>
           <div className="sm:col-span-2">
             <label htmlFor={`${uid}-notes`} className={label}>Additional requirements</label>
+            {/* unslop-anything-ignore placeholder-label */}
             <textarea id={`${uid}-notes`} rows={3} className={field} placeholder="Dishes to add or leave out, serving time, anything we should know" value={f.notes} onChange={(e) => set("notes", e.target.value)} />
           </div>
         </div>
       </fieldset>
 
-      <button type="submit" className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-whatsapp px-7 py-3.5 text-base font-semibold text-white shadow-[0_10px_28px_-12px_rgba(18,140,74,.8)] transition-colors hover:bg-green-deep sm:w-auto" data-track="whatsapp-form">
+      <button type="submit" className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-whatsapp px-7 py-3.5 text-base font-semibold text-white shadow-[0_6px_16px_-8px_rgba(0,0,0,.35)] transition-colors hover:bg-green-deep sm:w-auto" data-track="whatsapp-form">
         <WhatsAppIcon /> Enquire on WhatsApp
       </button>
       <p className="mt-5 border-t border-brass/20 pt-4 text-sm leading-relaxed text-ink-soft">

@@ -16,7 +16,7 @@ export default function FindUs() {
     <div className="grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-stretch">
       <div className="kasavu-panel flex flex-col p-7 sm:p-9">
         <div className="flex items-start gap-4">
-          <span className="mt-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-green/10 text-green"><PinIcon /></span>
+          <PinIcon className="mt-1.5 h-6 w-6 shrink-0 text-brass" />
           <div>
             <p className="font-display text-2xl font-semibold text-green-deep">{business.name}</p>
             <address className="mt-2 not-italic leading-relaxed text-ink-soft">

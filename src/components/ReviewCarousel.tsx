@@ -183,7 +183,7 @@ export default function ReviewCarousel({ cardHeading = "h3" }: { cardHeading?: "
             aria-current={i === index ? "true" : undefined}
             className="group flex h-11 w-9 items-center justify-center"
           >
-            <span className={`block h-1.5 rounded-full transition-all duration-300 ${i === index ? "w-6 bg-brass" : "w-1.5 bg-green-deep/25 group-hover:bg-green-deep/50"}`} />
+            <span className={`block h-1.5 rounded-full transition-colors duration-300 ${i === index ? "w-6 bg-brass" : "w-1.5 bg-green-deep/25 group-hover:bg-green-deep/50"}`} />
           </button>
         ))}
       </div>

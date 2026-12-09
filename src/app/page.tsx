@@ -52,6 +52,10 @@ export default function Home() {
               ))}
               <li className="flex items-center gap-2">
                 <span className="h-px w-3 bg-brass-light" aria-hidden="true" />
+                <Link href="/kerala-sadya-catering" className="inline-flex min-h-11 items-center underline decoration-brass-light/60 underline-offset-4 hover:text-white">Sadya catering in Ernakulam</Link>
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="h-px w-3 bg-brass-light" aria-hidden="true" />
                 <a href={business.google.reviewsReadUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline decoration-brass-light/60 underline-offset-4 hover:text-white">Google reviews<span className="sr-only"> (opens Google Maps)</span></a>
               </li>
             </ul>

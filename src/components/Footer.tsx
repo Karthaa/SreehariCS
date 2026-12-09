@@ -4,7 +4,7 @@ import { business, whatsappLink, defaultEnquiryMessage, reviewWriteHref } from "
 import { nav } from "@/content/nav";
 
 const catering = [
-  { href: "/kerala-sadya-catering", label: "Kerala Sadya catering" },
+  { href: "/kerala-sadya-catering", label: "Sadya catering in Ernakulam" },
   { href: "/wedding-catering", label: "Wedding catering" },
   { href: "/onam-sadya-catering", label: "Onam Sadya" },
   { href: "/housewarming-catering", label: "Housewarming" },

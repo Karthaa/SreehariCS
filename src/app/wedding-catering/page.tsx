@@ -29,7 +29,7 @@ export default function Page() {
         { title: "One clear quote", text: "Quoted for your guest count and venue, so you know the cost before you confirm." },
       ]}
       faqs={weddingFaqs}
-      related={[{ href: "/sadya", label: "See the Sadya dishes we commonly prepare" }, { href: "/packages", label: "How arrangements and quotes work" }, { href: "/areas#ernakulam", label: "Sadya catering across Ernakulam" }, { href: "/onam-sadya-catering", label: "Onam Sadya catering" }]}
+      related={[{ href: "/kerala-sadya-catering", label: "Kerala Sadya catering in Ernakulam" }, { href: "/sadya", label: "See the Sadya dishes we commonly prepare" }, { href: "/packages", label: "How arrangements and quotes work" }, { href: "/areas#ernakulam", label: "Sadya catering across Ernakulam" }, { href: "/onam-sadya-catering", label: "Onam Sadya catering" }]}
     />
   );
 }

@@ -29,7 +29,7 @@ export default function Page() {
         { title: "Only the help you ask for", text: "Serving staff, paper rolls, glasses or cleaning, if needed." },
       ]}
       faqs={familyFaqs}
-      related={[{ href: "/sadya", label: "See the Sadya dishes we commonly prepare" }, { href: "/housewarming-catering", label: "Housewarming catering" }, { href: "/areas#ernakulam", label: "Sadya catering across Ernakulam" }, { href: "/packages", label: "How arrangements and quotes work" }]}
+      related={[{ href: "/kerala-sadya-catering", label: "Kerala Sadya catering in Ernakulam" }, { href: "/sadya", label: "See the Sadya dishes we commonly prepare" }, { href: "/housewarming-catering", label: "Housewarming catering" }, { href: "/areas#ernakulam", label: "Sadya catering across Ernakulam" }, { href: "/packages", label: "How arrangements and quotes work" }]}
     />
   );
 }

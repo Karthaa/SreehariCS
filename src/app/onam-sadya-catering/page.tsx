@@ -29,7 +29,7 @@ export default function Page() {
         { title: "Serving help on request", text: "Serving staff, glasses and cleaning assistance can be arranged." },
       ]}
       faqs={onamFaqs}
-      related={[{ href: "/sadya", label: "See the Sadya dishes we commonly prepare" }, { href: "/packages", label: "How arrangements and quotes work" }, { href: "/areas#ernakulam", label: "Sadya catering across Ernakulam" }, { href: "/wedding-catering", label: "Wedding Sadya catering" }]}
+      related={[{ href: "/kerala-sadya-catering", label: "Kerala Sadya catering in Ernakulam" }, { href: "/sadya", label: "See the Sadya dishes we commonly prepare" }, { href: "/packages", label: "How arrangements and quotes work" }, { href: "/areas#ernakulam", label: "Sadya catering across Ernakulam" }, { href: "/wedding-catering", label: "Wedding Sadya catering" }]}
     />
   );
 }

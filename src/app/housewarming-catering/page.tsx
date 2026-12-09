@@ -29,7 +29,7 @@ export default function Page() {
         { title: "A quote before you confirm", text: "Quoted for your guest count, dishes and venue, so there are no surprises." },
       ]}
       faqs={housewarmingFaqs}
-      related={[{ href: "/sadya", label: "See the Sadya dishes we commonly prepare" }, { href: "/family-function-catering", label: "Family functions and birthdays" }, { href: "/areas#ernakulam", label: "Sadya catering across Ernakulam" }, { href: "/packages", label: "How arrangements and quotes work" }]}
+      related={[{ href: "/kerala-sadya-catering", label: "Kerala Sadya catering in Ernakulam" }, { href: "/sadya", label: "See the Sadya dishes we commonly prepare" }, { href: "/family-function-catering", label: "Family functions and birthdays" }, { href: "/areas#ernakulam", label: "Sadya catering across Ernakulam" }, { href: "/packages", label: "How arrangements and quotes work" }]}
     />
   );
 }

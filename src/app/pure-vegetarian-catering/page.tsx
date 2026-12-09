@@ -29,7 +29,7 @@ export default function Page() {
         { title: "Planned with you", text: "Our dishes are recommendations. Add, leave out or ask, and see the quote before you confirm." },
       ]}
       faqs={vegFaqs}
-      related={[{ href: "/sadya", label: "See the Sadya dishes we commonly prepare" }, { href: "/occasions", label: "All occasions we cater for" }, { href: "/areas#ernakulam", label: "Sadya catering across Ernakulam" }, { href: "/about", label: "About Sreehari and Suresh Kartha" }]}
+      related={[{ href: "/kerala-sadya-catering", label: "Kerala Sadya catering in Ernakulam" }, { href: "/sadya", label: "See the Sadya dishes we commonly prepare" }, { href: "/occasions", label: "All occasions we cater for" }, { href: "/areas#ernakulam", label: "Sadya catering across Ernakulam" }, { href: "/about", label: "About Sreehari and Suresh Kartha" }]}
     />
   );
 }

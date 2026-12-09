@@ -39,7 +39,7 @@ export default function MobileBar() {
     >
       <div className="flex gap-3">
         <a href={whatsappLink(defaultEnquiryMessage)} target="_blank" rel="noopener noreferrer" data-track="whatsapp" tabIndex={show ? 0 : -1} className="flex min-h-12 flex-[1.5] items-center justify-center gap-2 rounded-full bg-whatsapp px-3 text-[0.95rem] font-semibold text-white">
-          <WhatsAppIcon /> Enquire on WhatsApp
+          <WhatsAppIcon /> Get a quote<span className="sr-only"> on WhatsApp</span>
         </a>
         <a href={`tel:${business.phone.tel}`} tabIndex={show ? 0 : -1} className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border border-green/25 text-[0.95rem] font-semibold text-green-deep">
           <PhoneIcon /> Call

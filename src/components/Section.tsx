@@ -1,10 +1,10 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 
 export function Section({ id, children, className = "", tone = "rice", tight = false }: { id?: string; children: ReactNode; className?: string; tone?: "rice" | "deep" | "white" | "green"; tight?: boolean }) {
   const tones = { rice: "bg-rice", deep: "bg-rice-deep", white: "bg-white", green: "bg-green-deep text-rice" }[tone];
   return (
     <section id={id} className={`${tones} ${className}`}>
-      <div className={`mx-auto max-w-6xl px-5 sm:px-8 ${tight ? "py-14 sm:py-16" : "py-20 sm:py-28"}`}>{children}</div>
+      <div className={`mx-auto max-w-6xl px-5 sm:px-8 ${tight ? "py-12 sm:py-16" : "py-16 sm:py-24"}`}>{children}</div>
     </section>
   );
 }
@@ -25,14 +25,16 @@ export function SectionHeading({ eyebrow, title, ml, lead, align = "left", light
  * so each page reads as part of one printed piece rather than a stack of
  * dark blocks. (The home page has its own hero, built separately.)
  */
-export function PageHero({ eyebrow, title, ml, lead, children, aside }: { eyebrow: string; title: string; ml?: string; lead?: ReactNode; children?: ReactNode; aside?: ReactNode }) {
+export function PageHero({ eyebrow, title, ml, lead, children, aside }: { eyebrow?: string; title: string; ml?: string; lead?: ReactNode; children?: ReactNode; aside?: ReactNode }) {
   return (
     <section className="relative overflow-hidden border-b border-brass/25 bg-rice">
       <LeafPattern tone="brass" />
       <div className={`relative mx-auto grid max-w-6xl gap-10 px-5 pt-14 pb-14 sm:px-8 sm:pt-20 sm:pb-20 ${aside ? "lg:grid-cols-[1.2fr_0.8fr] lg:items-end" : ""}`}>
         <div>
-          <p className="eyebrow rise">{eyebrow}</p>
-          <h1 className="rise rise-2 mt-5 max-w-3xl font-display text-[2.9rem] leading-[1.02] font-semibold text-balance text-green-deep sm:text-[4.25rem]">{title}</h1>
+          {eyebrow && <p className="eyebrow rise mb-5">{eyebrow}</p>}
+          <h1 className="max-w-3xl font-display text-[2.9rem] leading-[1.04] font-semibold text-balance text-green-deep sm:text-[4.25rem]" aria-label={title}>
+            <MaskWords text={title} />
+          </h1>
           {ml && <p lang="ml" className="rise rise-3 mt-3 text-xl text-brass">{ml}</p>}
           {lead && <p className="rise rise-3 mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft sm:text-xl">{lead}</p>}
           {children && <div className="rise rise-4 mt-9 flex flex-wrap gap-3">{children}</div>}
@@ -68,5 +70,20 @@ export function Ornament({ className = "" }: { className?: string }) {
       <svg viewBox="0 0 24 12" className="h-3 w-6"><path d="M2 6 C7 0 17 0 22 6 C17 12 7 12 2 6Z M2 6 H22" fill="none" stroke="currentColor" strokeWidth="1.2" /></svg>
       <span className="h-px flex-1 bg-brass/35" />
     </div>
+  );
+}
+
+/** Splits a heading into words that rise out of their own line masks (see .mask-word). */
+export function MaskWords({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(" ").map((w, i) => (
+        <Fragment key={i}>
+          <span className="mask-line" aria-hidden="true">
+            <span className="mask-word" style={{ ["--i" as string]: i }}>{w}</span>
+          </span>{" "}
+        </Fragment>
+      ))}
+    </>
   );
 }

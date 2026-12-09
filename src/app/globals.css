@@ -60,18 +60,19 @@ body {
   opacity: 0.85;
 }
 
+/* Section label: a short kasavu rule and an italic note in the display face.
+   Sentence case, no letter spacing: it reads as part of a printed piece, not a UI tag. */
 .eyebrow {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.3;
   color: var(--color-brass);
   font-weight: 600;
 }
-/* A short gold rule before each label: a quiet kasavu note, not decoration. */
 .eyebrow::before {
   content: "";
   width: 1.75rem;
@@ -94,8 +95,9 @@ p { text-wrap: pretty; }
   padding: 0.7rem 1.5rem;
   font-weight: 600;
   font-size: 0.97rem;
-  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 150ms ease-out;
 }
+.btn:active { transform: scale(0.97); }
 .btn-outline {
   border: 1px solid color-mix(in srgb, var(--color-green-deep) 35%, transparent);
   color: var(--color-green-deep);
@@ -149,11 +151,39 @@ p { text-wrap: pretty; }
 .steam-2 { animation-delay: 0.7s; }
 .steam-3 { animation-delay: 1.4s; }
 
-/* Review carousel */
-.no-scrollbar { scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
-.no-scrollbar::-webkit-scrollbar { display: none; }
-.review-card { opacity: 0; transform: translateY(16px); transition: opacity 700ms cubic-bezier(.2,.7,.2,1), transform 700ms cubic-bezier(.2,.7,.2,1); }
-.review-card.is-shown { opacity: 1; transform: none; }
+/* ---------- Motion (one system, used sparingly) ----------
+   Arrivals ease out over 500-800ms; small feedback 150-200ms; only transform,
+   opacity and clip-path move. Everything is visible without JavaScript and
+   lands in its final state when the visitor prefers reduced motion. */
+:root { --ease-out: cubic-bezier(.2,.7,.2,1); }
+
+/* Pressed feedback for pill buttons and links styled as buttons */
+.press { transition-property: background-color, color, border-color, transform; transition-duration: 180ms, 180ms, 180ms, 150ms; transition-timing-function: ease-out; }
+.press:active { transform: scale(0.97); }
+
+/* Mask-rise headline: each word rises out of its own line mask, 70ms apart. */
+.mask-line { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.mask-word { display: inline-block; animation: mask-rise 760ms var(--ease-out) both; animation-delay: calc(120ms + var(--i, 0) * 70ms); }
+@keyframes mask-rise { from { transform: translateY(108%) rotate(4deg); } to { transform: none; } }
+
+/* Image reveal: a figure opens from the bottom edge once, when it scrolls into view.
+   Hidden only after the script has marked the page (.js), so a failed script never blanks it. */
+.js .reveal-img > * { clip-path: inset(100% 0 0 0); }
+.js .reveal-img img { transform: scale(1.06); }
+.js .reveal-img.is-in > * { clip-path: inset(0 0 0 0); transition: clip-path 900ms var(--ease-out); }
+.js .reveal-img.is-in img { transform: none; transition: transform 1200ms var(--ease-out); }
+
+/* Text block entrance: a short lift for headings as their section arrives. */
+.js .reveal { opacity: 0; transform: translateY(14px); }
+.js .reveal.is-in { opacity: 1; transform: none; transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); transition-delay: var(--d, 0ms); }
+
 @media (prefers-reduced-motion: reduce) {
-  .review-card { opacity: 1; transform: none; }
+  .mask-word { animation: none; }
+  .js .reveal-img > *, .js .reveal-img img, .js .reveal { clip-path: none; transform: none; opacity: 1; }
 }
+
+/* FAQ disclosure marker */
+.faq summary { list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary .faq-mark { transition: transform 200ms ease-out; }
+.faq details[open] summary .faq-mark { transform: rotate(45deg); }

@@ -17,7 +17,6 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="Contact"
         title="Let's plan your Sadya"
         lead="WhatsApp is the quickest way to reach us. Send a message directly, or use the form below to put your details together first."
         aside={

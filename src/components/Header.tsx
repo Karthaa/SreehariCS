@@ -70,9 +70,19 @@ export default function Header() {
             target="_blank"
             rel="noopener noreferrer"
             data-track="whatsapp"
-            className="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-whatsapp px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-green-deep sm:inline-flex"
+            className="press hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-whatsapp px-4 py-2.5 text-sm font-semibold text-white hover:bg-green-deep sm:inline-flex"
           >
-            <WhatsAppIcon className="h-4.5 w-4.5" /> Enquire on WhatsApp
+            <WhatsAppIcon className="h-4.5 w-4.5" /> Get a quote<span className="sr-only"> on WhatsApp</span>
+          </a>
+          {/* Phones: the same action as a compact button, so WhatsApp is one tap away on every page. */}
+          <a
+            href={whatsappLink(defaultEnquiryMessage)}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="whatsapp"
+            className="press inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full bg-whatsapp px-3.5 text-sm font-semibold text-white hover:bg-green-deep sm:hidden"
+          >
+            <WhatsAppIcon className="h-4.5 w-4.5" /> Quote<span className="sr-only"> on WhatsApp</span>
           </a>
           <button
             ref={toggleRef}
@@ -105,7 +115,10 @@ export default function Header() {
               <li><Link href="/reviews" className="block py-4 font-display text-2xl text-green-deep">Reviews</Link></li>
             </ul>
             <a href={whatsappLink(defaultEnquiryMessage)} target="_blank" rel="noopener noreferrer" data-track="whatsapp" className="mt-8 flex items-center justify-center gap-2 rounded-full bg-whatsapp px-6 py-4 font-semibold text-white">
-              <WhatsAppIcon /> Enquire on WhatsApp
+              <WhatsAppIcon /> Get a catering quote<span className="sr-only"> on WhatsApp</span>
+            </a>
+            <a href={`tel:${business.phone.tel}`} className="mt-3 flex items-center justify-center gap-2 rounded-full border border-green/25 px-6 py-4 font-semibold text-green-deep">
+              Call {business.phone.display}
             </a>
           </nav>
         </div>

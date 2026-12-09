@@ -9,8 +9,8 @@ type Props = {
   size?: "md" | "lg";
 };
 
-export default function WhatsAppButton({ message = defaultEnquiryMessage, label = "Enquire on WhatsApp", variant = "solid", className = "", size = "md" }: Props) {
-  const base = "inline-flex items-center justify-center gap-2.5 rounded-full font-semibold transition-colors duration-200 min-h-11";
+export default function WhatsAppButton({ message = defaultEnquiryMessage, label = "Get a catering quote", variant = "solid", className = "", size = "md" }: Props) {
+  const base = "press inline-flex items-center justify-center gap-2.5 rounded-full font-semibold min-h-11";
   const sizes = size === "lg" ? "px-7 py-3.5 text-base" : "px-5 py-2.5 text-[0.95rem]";
   const styles = {
     solid: "bg-whatsapp text-white hover:bg-green-deep shadow-[0_6px_16px_-8px_rgba(0,0,0,.35)]",
@@ -21,7 +21,7 @@ export default function WhatsAppButton({ message = defaultEnquiryMessage, label 
     <a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer" className={`${base} ${sizes} ${styles} ${className}`} data-track="whatsapp">
       <WhatsAppIcon />
       <span>{label}</span>
-      <span className="sr-only"> (opens WhatsApp)</span>
+      <span className="sr-only"> on WhatsApp</span>
     </a>
   );
 }

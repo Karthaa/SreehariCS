@@ -42,7 +42,6 @@ export default function SadyaPage() {
     <>
       <JsonLd data={menuLd} />
       <PageHero
-        eyebrow="Our Sadya"
         title="Dishes we commonly prepare"
         ml="ശ്രീഹരി സദ്യ"
         lead="A guide to the traditional Kerala vegetarian Sadya, served on banana leaf. Shortlist the dishes you like, add your own requests, and send them to us on WhatsApp."

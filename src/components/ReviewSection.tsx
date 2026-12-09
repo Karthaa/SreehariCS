@@ -1,38 +1,8 @@
 import { business, reviewWriteHref } from "@/content/business";
-import { experienceIntro } from "@/content/reviews";
 import { testimonials } from "@/content/occasions";
-import ReviewCarousel from "./ReviewCarousel";
 import { ArrowIcon } from "./icons";
 
-/**
- * Two clearly separate parts:
- * 1. "The Sreehari Experience": Sreehari's own words, in a carousel.
- * 2. "On Google": genuine customer feedback, word for word with its source, and
- *    the Read / Write Google Review actions.
- */
-export default function ReviewSection({ headingLevel = "h2", showExperience = true }: { headingLevel?: "h1" | "h2"; showExperience?: boolean }) {
-  const H = headingLevel;
-  const Sub = headingLevel === "h1" ? "h2" : "h3";
-  return (
-    <div>
-      {showExperience && (
-        <>
-          <div className="max-w-2xl">
-            <p className="eyebrow">Why families choose a planned Sadya</p>
-            <H className="mt-4 font-display text-[2.5rem] leading-[1.06] font-semibold text-balance text-green-deep sm:text-[3.25rem]">The Sreehari Experience</H>
-            <p className="mt-5 text-lg leading-relaxed text-ink-soft sm:text-[1.2rem]">{experienceIntro}</p>
-          </div>
-          <div className="mt-10">
-            <ReviewCarousel cardHeading={Sub} />
-          </div>
-        </>
-      )}
-
-      <GoogleFeedback headingAs={showExperience ? Sub : H} className={showExperience ? "mt-14" : ""} />
-    </div>
-  );
-}
-
+/** Genuine customer feedback from Google, word for word with its source, and the Read / Write Google Review actions. */
 export function GoogleFeedback({ headingAs = "h3", className = "" }: { headingAs?: "h1" | "h2" | "h3"; className?: string }) {
   const T = headingAs;
   const google = testimonials.filter((t) => t.source === "google");

@@ -118,8 +118,8 @@ export default function DishShortlist() {
           className="mt-2 block w-full rounded-md border border-green/25 bg-rice/40 px-4 py-3 text-base text-ink placeholder:text-ink-soft/90 focus:border-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-green/20"
         />
         <a href={href} target="_blank" rel="noopener noreferrer" data-track="whatsapp-shortlist" className="mt-6 flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-whatsapp px-6 py-3 font-semibold text-white hover:bg-green-deep">
-          <WhatsAppIcon /> Enquire on WhatsApp
-          <span className="sr-only"> (opens WhatsApp with your shortlist)</span>
+          <WhatsAppIcon /> Send my shortlist
+          <span className="sr-only"> on WhatsApp</span>
         </a>
         <p className="mt-3 text-sm leading-relaxed text-ink-soft">WhatsApp opens with your message ready. Press <strong>Send</strong> in WhatsApp to reach us. Nothing is stored on this website.</p>
         {ordered.length > 0 && (

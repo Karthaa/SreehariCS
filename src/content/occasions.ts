@@ -13,16 +13,19 @@ export type Occasion = {
 };
 
 /**
- * Occasions shown on the site. Only add occasions the owner confirms.
- * Wedding and Onam have their own landing pages.
+ * Occasions shown on the site, as stated by the business (9 Dec 2026): weddings
+ * and engagements, birthdays, housewarmings, family functions, religious and
+ * cultural occasions, other special events and bulk catering, plus Onam.
+ * Wedding and Onam have their own landing pages. `id` values are used in
+ * enquiry links (/contact?occasion=<id>), so keep existing ids stable.
  */
 export const occasions: Occasion[] = [
   {
     id: "wedding",
-    name: "Wedding Sadya",
-    ml: "കല്യാണ സദ്യ",
+    name: "Weddings and engagements",
+    ml: "കല്യാണം, വിവാഹ നിശ്ചയം",
     href: "/occasions/wedding-sadya",
-    summary: "A traditional leaf for every guest, planned with you around your muhurtham.",
+    summary: "A traditional leaf for every guest, planned with your family around the muhurtham.",
   },
   {
     id: "onam",
@@ -32,9 +35,36 @@ export const occasions: Occasion[] = [
     summary: "The festival feast for your family, community or workplace. Book early for Thiruvonam week.",
   },
   {
+    id: "housewarming",
+    name: "Housewarming",
+    ml: "ഗൃഹപ്രവേശം",
+    summary: "A Sadya for family and friends on the day you move in, planned around the ceremony time.",
+  },
+  {
+    id: "birthday",
+    name: "Birthdays",
+    ml: "പിറന്നാൾ",
+    summary: "A traditional meal for a birthday in the family, with the payasam everyone waits for.",
+  },
+  {
+    id: "family",
+    name: "Family functions",
+    summary: "Gatherings at home or at a hall where a traditional vegetarian Sadya belongs.",
+  },
+  {
+    id: "religious",
+    name: "Religious and cultural occasions",
+    summary: "Pure vegetarian food for religious and cultural gatherings. Tell us about the occasion and its customs.",
+  },
+  {
+    id: "bulk",
+    name: "Bulk catering",
+    summary: "Larger gatherings and orders. Share the guest count and venue, and we will confirm what we can arrange.",
+  },
+  {
     id: "special",
     name: "Other special occasions",
-    summary: "Family celebrations and gatherings where a traditional vegetarian Sadya belongs. Tell us about yours.",
+    summary: "Something else to celebrate? Tell us about it and we will talk through the meal with you.",
   },
 ];
 

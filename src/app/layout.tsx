@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MobileBar from "@/components/MobileBar";
 import JsonLd from "@/components/JsonLd";
+import Reveal, { revealBootScript } from "@/components/Reveal";
 import { business, siteUrl } from "@/content/business";
 import { localBusinessJsonLd } from "@/lib/seo";
 
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
     default: `${business.name} | Kerala Sadya Catering, Ernakulam`,
     template: `%s | Sreehari Catering`,
   },
-  description: `${business.positioning} for weddings, Onam and special occasions in ${business.market}. ${business.tagline}`,
+  description: `${business.positioning} for weddings, engagements, housewarmings, Onam and family occasions in ${business.market}. ${business.tagline}`,
   applicationName: business.name,
   formatDetection: { telephone: false },
 };
@@ -33,13 +34,17 @@ const cfToken = process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${display.variable} ${sans.variable} ${ml.variable}`}>
+    <html lang="en-IN" className={`${display.variable} ${sans.variable} ${ml.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: revealBootScript }} />
+      </head>
       <body className="min-h-screen antialiased">
         <JsonLd data={localBusinessJsonLd()} />
         <Header />
         <main id="main">{children}</main>
         <Footer />
         <MobileBar />
+        <Reveal />
         {cfToken && (
           <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })} />
         )}

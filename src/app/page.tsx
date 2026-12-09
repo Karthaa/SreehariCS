@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { business } from "@/content/business";
-import { dishById, menuNotes } from "@/content/menu";
+import { dishById } from "@/content/menu";
 import { occasions, gallery } from "@/content/occasions";
 import { photos } from "@/content/photos";
 import HeroMedia from "@/components/HeroMedia";
@@ -8,59 +8,72 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import EnquiryForm from "@/components/EnquiryForm";
 import EnquiryChecklist from "@/components/EnquiryChecklist";
 import FindUs from "@/components/FindUs";
-import ReviewSection from "@/components/ReviewSection";
+import { GoogleFeedback } from "@/components/ReviewSection";
+import Faq from "@/components/Faq";
 import GalleryGrid from "@/components/GalleryGrid";
 import PhotoFrame from "@/components/PhotoFrame";
-import { Section, SectionHeading, LeafPattern } from "@/components/Section";
+import { Section, SectionHeading, LeafPattern, MaskWords } from "@/components/Section";
 import { ArrowIcon } from "@/components/icons";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: `${business.name} | Kerala Sadya Catering, Ernakulam`,
   description:
-    "Pure vegetarian Kerala Sadya catering in Ernakulam for weddings, Onam and family occasions. Dishes and arrangements planned with you. Enquire on WhatsApp.",
+    "Pure vegetarian Kerala Sadya catering in Ernakulam for weddings, engagements, housewarmings, birthdays, Onam and family functions. Dishes and arrangements planned with you. Get a quote on WhatsApp.",
   path: "/",
 });
 
 export default function Home() {
+  const payasamPhoto = photos.payasam;
   return (
     <>
-      {/* HERO: AI-generated Sadya film (poster first). Food visual dominant, WhatsApp the main action. */}
+      {/* HERO: food visual first on phones, the quote action always in the first screen. */}
       <section className="relative overflow-hidden bg-green-deep text-rice">
         <LeafPattern />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-7 px-5 pt-5 pb-12 sm:px-8 sm:pt-8 lg:grid-cols-[0.72fr_1.4fr] lg:gap-10 lg:pt-14 lg:pb-16">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-7 px-5 pt-5 pb-12 sm:px-8 sm:pt-8 lg:grid-cols-[0.9fr_1.25fr] lg:gap-10 lg:pt-14 lg:pb-16">
           <div>
             <p className="rise font-display text-xl text-brass-light sm:text-2xl">{business.name}</p>
-            <h1 className="rise rise-2 mt-3 font-display text-[2.6rem] leading-[1.03] font-semibold text-balance sm:text-6xl lg:text-[3.6rem] xl:text-[3.9rem]">
-              A Kerala Sadya, planned with your family.
+            <h1 className="mt-3 font-display text-[2.6rem] leading-[1.05] font-semibold text-balance sm:text-6xl lg:text-[3.5rem] xl:text-[3.85rem]" aria-label={heroTitle}>
+              <MaskWords text={heroTitle} />
             </h1>
             <p className="rise rise-3 mt-5 max-w-md text-lg leading-relaxed text-rice/85">
-              Traditional pure vegetarian Sadya catering for weddings, Onam and family occasions in Ernakulam.
+              Pure vegetarian Kerala Sadya on banana leaf, for weddings, engagements, housewarmings, birthdays and family functions in Ernakulam.
             </p>
             <div className="rise rise-4 mt-8 flex flex-wrap gap-3">
               <WhatsAppButton size="lg" />
-              <Link href="/sadya" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-rice/35 px-6 py-3 font-semibold text-rice transition-colors hover:bg-rice hover:text-green-deep">
-                Explore the Sadya <ArrowIcon />
-              </Link>
+              <a href="#occasions" className="press inline-flex min-h-11 items-center gap-2 rounded-full border border-rice/35 px-6 py-3 font-semibold text-rice hover:bg-rice hover:text-green-deep">
+                Explore our catering services <ArrowIcon />
+              </a>
             </div>
+            <ul className="rise rise-4 mt-9 flex flex-wrap gap-x-6 gap-y-2 border-t border-rice/15 pt-5 text-[0.95rem] text-rice/80">
+              {["Pure vegetarian", "Served on banana leaf", `Led by ${business.owner.name}`].map((t) => (
+                <li key={t} className="flex items-center gap-2"><span className="h-px w-3 bg-brass-light" aria-hidden="true" />{t}</li>
+              ))}
+              <li className="flex items-center gap-2">
+                <span className="h-px w-3 bg-brass-light" aria-hidden="true" />
+                <a href={business.google.reviewsReadUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-brass-light/60 underline-offset-4 hover:text-white">Google reviews<span className="sr-only"> (opens Google Maps)</span></a>
+              </li>
+            </ul>
           </div>
-          <div className="order-first -mx-5 sm:mx-0 lg:order-none xl:-mr-12 min-[1400px]:-mr-24"><HeroMedia /></div>
+          <div className="order-first -mx-5 sm:mx-0 lg:order-none xl:-mr-10"><HeroMedia /></div>
         </div>
         <div className="kasavu" />
       </section>
 
-      {/* 1. Short introduction */}
+      {/* 1. Who we are */}
       <Section tone="rice">
         <div className={`grid gap-12 ${photos.homeLeaf ? "lg:grid-cols-[1fr_0.9fr] lg:items-center" : "lg:grid-cols-[1.1fr_0.9fr] lg:items-end"}`}>
-          <SectionHeading
-            eyebrow={`Sreehari, ${business.market}`}
-            title="Pure vegetarian, served on the leaf"
-            lead={<>Led by {business.owner.name}, Sreehari specialises in the traditional Kerala Sadya. Every occasion is different, so the dishes, the number of guests and the serving are talked through with you before anything is agreed.</>}
-          />
+          <div className="reveal">
+            <SectionHeading
+              eyebrow={`Sreehari, ${business.market}`}
+              title="Pure vegetarian, served on the leaf"
+              lead={<>Led by {business.owner.name}, Sreehari specialises in the traditional Kerala Sadya. Every occasion is different, so the dishes, the number of guests and the serving are talked through with you before anything is agreed.</>}
+            />
+          </div>
           {photos.homeLeaf ? (
-            <PhotoFrame photo={photos.homeLeaf} ratio="4/5" />
+            <div className="reveal-img"><PhotoFrame photo={photos.homeLeaf} ratio="4/5" /></div>
           ) : (
-            <aside className="border-l border-brass/50 pl-8 lg:mb-2">
+            <aside className="reveal border-l border-brass/50 pl-8 lg:mb-2" style={{ ["--d" as string]: "120ms" }}>
               <p className="font-display text-[1.75rem] leading-snug text-green-deep italic">{business.tagline}</p>
               <p className="mt-5"><Link href="/about" className="link">About Sreehari</Link></p>
             </aside>
@@ -68,10 +81,46 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* 2. Sadya preview */}
+      {/* 2. Occasions and catering services */}
+      <section id="occasions" className="relative scroll-mt-20 overflow-hidden bg-green-deep text-rice">
+        <LeafPattern />
+        <div className="relative mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+          <div className="reveal grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
+            <SectionHeading eyebrow="Catering services" title="For the days that matter" lead="A traditional Sadya, planned for the occasion, the guests and the family's wishes." light />
+            <Link href="/occasions" className="link !text-brass-light hover:!text-white">All occasions</Link>
+          </div>
+          <ul className="mt-12 grid border-t border-brass-light/25 md:grid-cols-2 md:gap-x-12">
+            {occasions.map((o) => (
+              <li key={o.id} className="flex flex-col gap-2 border-b border-brass-light/25 py-7">
+                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                  <h3 className="font-display text-[1.9rem] leading-tight font-semibold sm:text-[2.1rem]">{o.name}</h3>
+                  {o.ml && <p lang="ml" className="text-brass-light">{o.ml}</p>}
+                </div>
+                <p className="max-w-md leading-relaxed text-rice/80">{o.summary}</p>
+                <p className="mt-1 flex flex-wrap gap-x-6">
+                  <Link href={`/contact?occasion=${o.id}#enquire`} className="inline-flex min-h-11 items-center gap-2 font-semibold text-brass-light hover:text-white">
+                    Ask for a quote<span className="sr-only"> for {o.name}</span> <ArrowIcon />
+                  </Link>
+                  {o.href && (
+                    <Link href={o.href} className="inline-flex min-h-11 items-center font-semibold text-rice/80 underline decoration-rice/30 underline-offset-4 hover:text-white">
+                      Read more<span className="sr-only"> about {o.name}</span>
+                    </Link>
+                  )}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <WhatsAppButton variant="light" />
+            <p className="text-rice/75">Not listed? Tell us about your occasion.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. The signature Sadya */}
       <Section tone="white">
         <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr]">
-          <div>
+          <div className="reveal">
             <SectionHeading eyebrow="The Sadya" title="Dishes families know and love" lead="A preview of the Kerala Sadya dishes we commonly prepare. They are recommendations: your Sadya is planned with you." />
             <p className="mt-8"><Link href="/sadya" className="link">See the full list and make a shortlist</Link></p>
           </div>
@@ -93,51 +142,62 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* 3. Palada */}
+      {/* 4. Payasam feature */}
       <section className="relative overflow-hidden border-y border-brass/25 bg-rice-deep">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-          <figure>
-            <div className="relative overflow-hidden rounded-sm outline outline-1 outline-offset-[6px] outline-brass/35" style={{ aspectRatio: "2752 / 1536" }}>
-              <img
-                src="/illustrations/palada-1400.webp"
-                srcSet="/illustrations/palada-800.webp 800w, /illustrations/palada-1400.webp 1400w"
-                sizes="(min-width: 1024px) 520px, 100vw"
-                width={1400}
-                height={781}
-                loading="lazy"
-                decoding="async"
-                alt="AI illustration of payasam in a brass vessel and small steel cups on a banana leaf"
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-              <span className="absolute top-3 left-3 rounded-sm bg-green-deep px-2.5 py-1 text-xs font-semibold tracking-wide text-rice">AI illustration</span>
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+          <figure className="reveal-img">
+            <div className="relative overflow-hidden rounded-sm outline outline-1 outline-offset-[6px] outline-brass/35" style={{ aspectRatio: payasamPhoto ? `${payasamPhoto.width} / ${payasamPhoto.height}` : "2752 / 1536" }}>
+              {payasamPhoto ? (
+                <img src={payasamPhoto.src} alt={payasamPhoto.alt} width={payasamPhoto.width} height={payasamPhoto.height} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+              ) : (
+                <img
+                  src="/illustrations/palada-1400.webp"
+                  srcSet="/illustrations/palada-800.webp 800w, /illustrations/palada-1400.webp 1400w"
+                  sizes="(min-width: 1024px) 540px, 100vw"
+                  width={1400}
+                  height={781}
+                  loading="lazy"
+                  decoding="async"
+                  alt="AI illustration of payasam in a brass vessel and small steel cups on a banana leaf"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              )}
             </div>
-            <figcaption className="mt-3 flex items-baseline gap-3 text-sm text-ink-soft"><span lang="ml" className="text-brass">പാലട പ്രഥമൻ</span> Palada Pradhaman, illustrated</figcaption>
+            {!payasamPhoto && <p className="mt-3 flex items-baseline gap-3 text-sm text-ink-soft"><span className="rounded-sm bg-green-deep px-2 py-0.5 text-xs font-semibold text-rice">AI illustration</span><span lang="ml" className="text-brass">പാലട പ്രഥമൻ</span> Palada Pradhaman</p>}
           </figure>
-          <div>
+          <div className="reveal">
             <p className="eyebrow">The sweet finish</p>
             <h2 className="mt-4 font-display text-[2.25rem] leading-[1.08] font-semibold text-balance text-green-deep sm:text-5xl">A payasam to end the meal well</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-soft">Rice flakes in sweetened milk, the payasam many families look forward to. Ask about Palada Pradhaman, Gothambu Pradhaman or Parippu Pradhaman as part of your preferred Sadya selection.</p>
-            <div className="mt-7"><WhatsAppButton variant="outline" message="Namaskaram, I would like to ask about payasam for my Sadya." /></div>
+            <div className="mt-7"><WhatsAppButton variant="outline" label="Ask about payasam" message="Namaskaram, I would like to ask about payasam for my Sadya." /></div>
           </div>
         </div>
       </section>
 
-      {/* 4. Flexible menu */}
+      {/* 5. Why families choose Sreehari */}
       <Section tone="rice">
-        <SectionHeading eyebrow="Your menu" title="Flexible, not fixed" lead={menuNotes.options} />
-        <ul className="mt-12 grid border-t border-brass/35 md:grid-cols-3">
-          {flexible.map((f) => (
-            <li key={f.title} className="border-b border-brass/35 py-7 md:border-b-0 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0">
-              <h3 className="font-display text-[1.75rem] leading-tight font-semibold text-green-deep">{f.title}</h3>
-              <p className="mt-3 leading-relaxed text-ink-soft">{f.text}</p>
-            </li>
-          ))}
-        </ul>
+        <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
+          <div className="reveal lg:sticky lg:top-28 lg:self-start">
+            <SectionHeading eyebrow="Why Sreehari" title="What you can expect from us" lead="Plain promises about how we work, and nothing we cannot keep." />
+            <div className="mt-8"><WhatsAppButton /></div>
+          </div>
+          <ul className="border-t border-brass/40">
+            {reasons.map((r) => (
+              <li key={r.title} className="grid grid-cols-[2rem_1fr] gap-4 border-b border-brass/25 py-7">
+                <svg viewBox="0 0 24 12" className="mt-3 h-3 w-6 text-brass" aria-hidden="true"><path d="M2 6 C7 0 17 0 22 6 C17 12 7 12 2 6Z M2 6 H22" fill="none" stroke="currentColor" strokeWidth="1.2" /></svg>
+                <div>
+                  <h3 className="font-display text-[1.75rem] leading-tight font-semibold text-green-deep">{r.title}</h3>
+                  <p className="mt-2 leading-relaxed text-ink-soft">{r.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Section>
 
-      {/* 5. Planning and serving (the detailed serving order now lives on /sadya) */}
+      {/* 6. How the enquiry works */}
       <Section tone="white">
-        <SectionHeading eyebrow="Planning and serving" title="How we plan your Sadya" lead="There are no fixed packages to choose between. We work out the arrangements with you, and you see the quote before you confirm." />
+        <div className="reveal"><SectionHeading eyebrow="Planning and serving" title="How we plan your Sadya" lead="There are no fixed packages to choose between. We work out the arrangements with you, and you see the quote before you confirm." /></div>
         <ol className="mt-12 grid border-t border-brass/35 md:grid-cols-3">
           {planSteps.map((s, i) => (
             <li key={s.title} className="border-b border-brass/35 py-8 md:border-b-0 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0">
@@ -148,34 +208,12 @@ export default function Home() {
             </li>
           ))}
         </ol>
-        {photos.homeServing && <PhotoFrame photo={photos.homeServing} ratio="3/2" sizes="(min-width: 1152px) 1100px, 100vw" className="mt-16" />}
+        {photos.homeServing && <div className="reveal-img mt-16"><PhotoFrame photo={photos.homeServing} ratio="3/2" sizes="(min-width: 1152px) 1100px, 100vw" /></div>}
       </Section>
-
-      {/* 6. Occasions */}
-      <section className="relative overflow-hidden bg-green-deep text-rice">
-        <LeafPattern />
-        <div className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-          <SectionHeading eyebrow="Occasions" title="For the days that matter" light />
-          <ul className="mt-12 border-t border-brass-light/25">
-            {occasions.map((o) => (
-              <li key={o.id} className="grid gap-3 border-b border-brass-light/25 py-8 md:grid-cols-[0.9fr_1.4fr_auto] md:items-baseline md:gap-10">
-                <div>
-                  <h3 className="font-display text-3xl font-semibold sm:text-4xl">{o.name}</h3>
-                  {o.ml && <p lang="ml" className="mt-1 text-brass-light">{o.ml}</p>}
-                </div>
-                <p className="max-w-xl leading-relaxed text-rice/80">{o.summary}</p>
-                <Link href={o.href ?? `/contact?occasion=${o.id}#enquire`} className="inline-flex min-h-11 items-center gap-2 font-semibold text-brass-light hover:text-white">
-                  {o.href ? "Read more" : "Enquire"}<span className="sr-only"> about {o.name}</span> <ArrowIcon />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
 
       {/* Gallery (only when genuine photos exist; never AI images) */}
       {gallery.length > 0 && (
-        <Section tone="white">
+        <Section tone="rice">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading eyebrow="Gallery" title="From our recent occasions" />
             <Link href="/gallery" className="link shrink-0">See all photos</Link>
@@ -184,21 +222,31 @@ export default function Home() {
         </Section>
       )}
 
-      {/* 7. The Sreehari Experience + Google review links */}
+      {/* 7. Genuine reviews */}
       <Section tone="deep" id="experience">
-        <ReviewSection />
+        <GoogleFeedback headingAs="h2" />
       </Section>
 
-      {/* 8. Location */}
-      <Section tone="white" id="find-us">
-        <SectionHeading eyebrow="Find us" title="Visit or message us" />
+      {/* 8. Questions */}
+      <Section tone="white" id="faq">
+        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+          <div className="reveal">
+            <SectionHeading eyebrow="Questions" title="Before you enquire" lead="Short answers to what families usually ask. Anything else, just ask us on WhatsApp." />
+          </div>
+          <Faq />
+        </div>
+      </Section>
+
+      {/* 9. Location */}
+      <Section tone="rice" id="find-us">
+        <div className="reveal"><SectionHeading eyebrow="Find us" title="Visit or message us" /></div>
         <div className="mt-10">
           <FindUs />
         </div>
       </Section>
 
-      {/* 9. Final WhatsApp enquiry */}
-      <Section tone="rice" id="enquire">
+      {/* 10. Final enquiry */}
+      <Section tone="white" id="enquire">
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <SectionHeading
@@ -206,8 +254,9 @@ export default function Home() {
               title="Tell us about your occasion"
               lead="Share your date, venue and approximate guests. WhatsApp opens with your message ready; press Send in WhatsApp to reach us."
             />
-            <div className="mt-8">
+            <div className="mt-8 flex flex-wrap gap-3">
               <WhatsAppButton size="lg" />
+              <a href={`tel:${business.phone.tel}`} className="btn btn-outline">Call {business.phone.display}</a>
             </div>
             <EnquiryChecklist className="mt-10" />
           </div>
@@ -217,6 +266,16 @@ export default function Home() {
     </>
   );
 }
+
+const heroTitle = "A Kerala Sadya, planned with your family.";
+
+const reasons = [
+  { title: "Pure vegetarian, rooted in the Sadya", text: "Pure vegetarian catering, with the traditional Kerala Sadya and the banana leaf at its heart." },
+  { title: "A menu shaped around your family", text: "Start with our recommended dishes, ask for something extra, or leave out what your family would rather not have." },
+  { title: "Served with care", text: "Serving staff, paper rolls, glasses and cleaning assistance can be arranged on request, so the day runs smoothly." },
+  { title: "A clear quote before you confirm", text: "Your quote is prepared for your guest count, dishes and venue, and you see it before anything is agreed." },
+  { title: `Planned with ${business.owner.name}`, text: `${business.owner.name} and the team talk your Sadya through with you, from the first message to the day itself.` },
+];
 
 const menuTaste = [
   { label: "Curries (Kootan)", ids: ["avial", "olan", "kaalan", "sambar", "koottukari"] },
@@ -228,10 +287,4 @@ const planSteps = [
   { title: "Tell us about the occasion", text: "The date, the venue or area, the approximate guest count and the kind of occasion.", href: "/contact#enquire", link: "Start an enquiry" },
   { title: "Talk through the dishes", text: "Use our dishes as a guide, tell us your preferences, and we discuss what suits your day.", href: "/sadya", link: "See the dishes" },
   { title: "Agree the arrangements", text: "Serving staff, paper rolls, glasses and cleaning help can be arranged on request, and included in your quote.", href: "/packages", link: "How quotes work" },
-];
-
-const flexible = [
-  { title: "Start with our recommendations", text: "Begin from the dishes we commonly prepare for a traditional Sadya." },
-  { title: "Ask for additional dishes", text: "Tell us about any dish you would like that is not on our list, and we will discuss it with you." },
-  { title: "Leave out what you prefer", text: "Skip anything your family would rather not have. The final leaf is agreed with you." },
 ];

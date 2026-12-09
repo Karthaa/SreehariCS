@@ -11,6 +11,8 @@
 export type Photo = { src: string; alt: string; width: number; height: number };
 
 export const photos: Record<
+  | "hero" // Landscape 16:9, at least 2400 px wide: a full Sadya leaf from above in daylight. Replaces the AI film.
+  | "payasam" // Landscape 16:9: payasam in the uruli or being served. Replaces the AI palada illustration.
   | "homeLeaf" // A complete Sadya served on banana leaf, close and well lit.
   | "homeServing" // The team serving at a real event (rows of leaves, servers).
   | "menuFeature" // Payasam or a few curries, plated or in serving vessels.
@@ -18,6 +20,8 @@ export const photos: Record<
   | "hospitality", // Serving staff or hall set-up at an event.
   Photo | null
 > = {
+  hero: null,
+  payasam: null,
   homeLeaf: null,
   homeServing: null,
   menuFeature: null,

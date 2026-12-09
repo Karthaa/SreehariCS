@@ -7,15 +7,15 @@ import { ArrowIcon } from "@/components/icons";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Occasions: Wedding and Onam Sadya",
-  description: "Traditional Kerala vegetarian Sadya for weddings, Onam and family occasions in Ernakulam, planned with you by Sreehari.",
+  title: "Occasions and Catering Services",
+  description: "Traditional Kerala vegetarian Sadya for weddings and engagements, Onam, housewarmings, birthdays, family functions, religious occasions and bulk catering in Ernakulam.",
   path: "/occasions",
 });
 
 export default function OccasionsPage() {
   return (
     <>
-      <PageHero eyebrow="Occasions" title="A Sadya for the days that matter" lead="Weddings, Onam and family occasions where the meal is part of the memory. Each one is planned around the day, the guests and the family's wishes." />
+      <PageHero title="A Sadya for the days that matter" lead="Weddings and engagements, Onam, housewarmings, birthdays, family functions, religious and cultural occasions, and bulk catering: occasions where the meal is part of the memory. Each one is planned around the day, the guests and the family's wishes." />
       <Section tone="white">
         <ul className="border-t border-brass/40">
           {occasions.map((o) => (
@@ -28,8 +28,8 @@ export default function OccasionsPage() {
               <div>
                 <p className="max-w-xl text-lg leading-relaxed text-ink-soft">{o.summary}</p>
                 <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3">
-                  <Link href={`/contact?occasion=${o.id}#enquire`} className="btn bg-green-deep text-rice hover:bg-green">
-                    Enquire<span className="sr-only"> about {o.name}</span> <ArrowIcon />
+                  <Link href={`/contact?occasion=${o.id}#enquire`} className="link inline-flex min-h-11 items-center gap-2">
+                    Ask for a quote<span className="sr-only"> for {o.name}</span> <ArrowIcon />
                   </Link>
                   {o.href && <Link href={o.href} className="link">Read more<span className="sr-only"> about {o.name}</span></Link>}
                 </div>
@@ -47,7 +47,7 @@ export default function OccasionsPage() {
         <ul className="mt-12 grid gap-6 md:grid-cols-3">
           {exampleOccasions.map((e) => (
             <li key={e.id} className="kasavu-panel flex flex-col p-7">
-              <p className="text-xs font-semibold tracking-[0.18em] text-brass uppercase">Illustrative scenario</p>
+              <p className="eyebrow !text-base">Illustrative scenario</p>
               <h3 className="mt-3 font-display text-[1.75rem] leading-tight font-semibold text-green-deep">{e.title}</h3>
               <p className="mt-1 text-sm font-semibold text-ink-soft">{e.guests}</p>
               <ul className="mt-5 flex-1 space-y-2.5 border-t border-brass/25 pt-5">

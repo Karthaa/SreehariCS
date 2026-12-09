@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { photos } from "@/content/photos";
 
 /**
  * Hero visual: an AI-generated Sadya film (Gemini), poster first.
@@ -16,6 +17,21 @@ import { useEffect, useRef, useState } from "react";
  *   "AI illustration" label sit on the left.
  */
 export default function HeroMedia() {
+  // A genuine Sreehari photograph, once supplied, replaces the AI film entirely.
+  const real = photos.hero;
+  if (real) {
+    return (
+      <figure className="relative">
+        <div className="relative aspect-video overflow-hidden bg-green-deep shadow-[0_40px_80px_-40px_rgba(0,0,0,.6)] sm:rounded-sm sm:outline sm:outline-1 sm:outline-offset-[6px] sm:outline-brass-light/35">
+          <img src={real.src} alt={real.alt} width={real.width} height={real.height} fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        </div>
+      </figure>
+    );
+  }
+  return <AiFilm />;
+}
+
+function AiFilm() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [load, setLoad] = useState(false);
   const [playing, setPlaying] = useState(false);

@@ -51,9 +51,9 @@ export default function Footer() {
       <div className="border-t border-rice/10">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-sm text-rice/60 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>© {year} {business.name}. Owner: {business.owner.name}.</p>
-          <p className="flex gap-4">
+          <p className="flex flex-col gap-x-6 sm:flex-row sm:items-center">
             <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-white">Privacy</Link>
-            <span>Sadya images on this site are illustrations, some AI-generated, not photographs.</span>
+            <span className="max-w-md">Sadya images on this site are illustrations, some AI-generated, not photographs.</span>
           </p>
         </div>
       </div>

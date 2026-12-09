@@ -113,7 +113,7 @@ export default function EnquiryForm({ defaultOccasion = "", defaultPackage = "" 
   const errCount = Object.values(errors).filter(Boolean).length;
 
   return (
-    <form onSubmit={onSubmit} noValidate className="kasavu-panel p-6 sm:p-10" aria-label="Sadya enquiry" data-mobilebar-hide>
+    <form onSubmit={onSubmit} noValidate className="kasavu-panel self-start p-6 sm:p-10" aria-label="Sadya enquiry" data-mobilebar-hide>
       <div role="alert" aria-live="assertive">
         {errCount > 0 && (
           <p className="mb-6 rounded-md border border-[#a3321f]/30 bg-[#a3321f]/5 px-4 py-3 text-sm font-medium text-[#a3321f]">
@@ -125,6 +125,13 @@ export default function EnquiryForm({ defaultOccasion = "", defaultPackage = "" 
       <fieldset>
         <legend className="font-display text-2xl font-semibold text-green-deep">Your event</legend>
         <div className="mt-4 grid gap-5 sm:grid-cols-2">
+          <div>
+            <label htmlFor={`${uid}-occasion`} className={label}>Occasion <span className="font-normal text-ink-soft">(optional)</span></label>
+            <select {...aria("occasion")} className={field} value={f.occasion} onChange={(e) => set("occasion", e.target.value)}>
+              <option value="">Not specified</option>
+              {occasions.map((o) => (<option key={o.id} value={o.id}>{o.name}</option>))}
+            </select>
+          </div>
           <div>
             <label htmlFor={`${uid}-date`} className={label}>Event date <span className="font-normal text-ink-soft">(required)</span></label>
             <span id={`${uid}-date-hint`} className={hint}>Shown as DD/MM/YYYY in your message.</span>
@@ -145,21 +152,20 @@ export default function EnquiryForm({ defaultOccasion = "", defaultPackage = "" 
         </div>
       </fieldset>
 
-      <fieldset className="mt-9 border-t border-brass/20 pt-7">
-        <legend className="font-display text-2xl font-semibold text-green-deep">More details <span className="text-base font-normal text-ink-soft">(optional)</span></legend>
+      <details className="group mt-9 border-t border-brass/20 pt-6" open={Boolean(f.name || f.pkg || f.addOns.length || f.notes) || undefined}>
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-display text-2xl font-semibold text-green-deep [&::-webkit-details-marker]:hidden">
+          <span>Add more details <span className="text-base font-normal text-ink-soft">(optional)</span></span>
+          <svg viewBox="0 0 20 20" className="h-5 w-5 shrink-0 text-brass transition-transform duration-200 group-open:rotate-45" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+        </summary>
+        <p className="mt-1 text-sm text-ink-soft">Your name, menu preference, serving help and any other requirements.</p>
+      <fieldset className="mt-2">
+        <legend className="sr-only">More details (optional)</legend>
         <div className="mt-4 grid gap-5 sm:grid-cols-2">
           <div>
             <label htmlFor={`${uid}-name`} className={label}>Your name</label>
             <input {...aria("name")} className={field} autoComplete="name" value={f.name} onChange={(e) => set("name", e.target.value)} />
           </div>
           <div>
-            <label htmlFor={`${uid}-occasion`} className={label}>Occasion</label>
-            <select {...aria("occasion")} className={field} value={f.occasion} onChange={(e) => set("occasion", e.target.value)}>
-              <option value="">Not specified</option>
-              {occasions.map((o) => (<option key={o.id} value={o.id}>{o.name}</option>))}
-            </select>
-          </div>
-          <div className="sm:col-span-2">
             <label htmlFor={`${uid}-pkg`} className={label}>Menu preference</label>
             <select id={`${uid}-pkg`} className={field} value={f.pkg} onChange={(e) => set("pkg", e.target.value)}>
               <option value="">Not sure yet</option>
@@ -187,9 +193,10 @@ export default function EnquiryForm({ defaultOccasion = "", defaultPackage = "" 
           </div>
         </div>
       </fieldset>
+      </details>
 
       <button type="submit" className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-whatsapp px-7 py-3.5 text-base font-semibold text-white shadow-[0_6px_16px_-8px_rgba(0,0,0,.35)] transition-colors hover:bg-green-deep sm:w-auto" data-track="whatsapp-form">
-        <WhatsAppIcon /> Enquire on WhatsApp
+        <WhatsAppIcon /> Send my enquiry on WhatsApp
       </button>
       <p className="mt-5 border-t border-brass/20 pt-4 text-sm leading-relaxed text-ink-soft">
         This opens WhatsApp with your message ready to send to {business.whatsapp.display}. Your enquiry reaches us only when you press <strong>Send</strong> in WhatsApp. Nothing is stored on this website.

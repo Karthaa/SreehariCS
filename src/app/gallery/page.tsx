@@ -12,7 +12,7 @@ export default function GalleryPage() {
   if (!gallery.length) notFound();
   return (
     <>
-      <PageHero eyebrow="Gallery" title="Our Sadya, at real occasions" />
+      <PageHero title="Our Sadya, at real occasions" />
       <Section><GalleryGrid /></Section>
       <CtaBand />
     </>

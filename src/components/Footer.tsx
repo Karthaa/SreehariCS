@@ -19,27 +19,27 @@ export default function Footer() {
         </div>
         <div>
           <p className="eyebrow !text-brass-light">Explore</p>
-          <ul className="mt-4 space-y-2.5 text-rice/85">
+          <ul className="mt-3 text-rice/85">
             {nav.map((n) => (
-              <li key={n.href}><Link href={n.href} className="hover:text-white hover:underline underline-offset-4">{n.label}</Link></li>
+              <li key={n.href}><Link href={n.href} className="inline-flex min-h-11 items-center hover:text-white hover:underline underline-offset-4">{n.label}</Link></li>
             ))}
-            <li><Link href="/reviews" className="hover:text-white hover:underline underline-offset-4">Reviews</Link></li>
+            <li><Link href="/reviews" className="inline-flex min-h-11 items-center hover:text-white hover:underline underline-offset-4">Reviews</Link></li>
           </ul>
         </div>
         <div>
           <p className="eyebrow !text-brass-light">Contact</p>
-          <address className="mt-4 space-y-3 not-italic text-rice/85">
+          <address className="mt-4 space-y-1 not-italic text-rice/85">
             <p>
               {business.address.display.map((l, i) => (<span key={l}>{i > 0 && <br />}{l}</span>))}
             </p>
             <p>
-              <a href={whatsappLink(defaultEnquiryMessage)} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline underline-offset-4" data-track="whatsapp">WhatsApp {business.whatsapp.display}</a>
+              <a href={whatsappLink(defaultEnquiryMessage)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-white hover:underline underline-offset-4" data-track="whatsapp">WhatsApp {business.whatsapp.display}</a>
             </p>
             <p>
-              <a href={`tel:${business.phone.tel}`} className="hover:text-white hover:underline underline-offset-4">Call {business.phone.display}</a>
+              <a href={`tel:${business.phone.tel}`} className="inline-flex min-h-11 items-center hover:text-white hover:underline underline-offset-4">Call {business.phone.display}</a>
             </p>
             <p>
-              <a href={business.google.directionsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline underline-offset-4">Find us on Google Maps</a>
+              <a href={business.google.directionsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-white hover:underline underline-offset-4">Find us on Google Maps</a>
             </p>
             <p className="flex flex-wrap gap-x-5 text-sm text-rice/75">
               <a href={business.google.reviewsReadUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-white hover:underline underline-offset-4">Google reviews</a>

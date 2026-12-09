@@ -10,7 +10,7 @@ export default function PrivacyPage() {
       <PageHero title="Your information" />
       <Section>
         <div className="max-w-2xl space-y-5 text-lg leading-relaxed text-ink-soft">
-          <p><strong className="text-green-deep">Enquiry form and dish shortlist.</strong> What you type stays in your browser. This website does not send it to a server or store it. When you press &ldquo;Send my enquiry on WhatsApp&rdquo; or another WhatsApp button, your browser opens WhatsApp with a message containing those details, and nothing is sent until you press Send in WhatsApp to {business.whatsapp.display}.</p>
+          <p><strong className="text-green-deep">Enquiry form and dish shortlist.</strong> What you type stays in your browser. This website does not send it to a server or store it. When you press &ldquo;Send on WhatsApp&rdquo; or another WhatsApp button, your browser opens WhatsApp with a message containing those details, and nothing is sent until you press Send in WhatsApp to {business.whatsapp.display}.</p>
           <p><strong className="text-green-deep">WhatsApp messages.</strong> Messages you send us are used only to reply to your enquiry and plan your booking. WhatsApp&apos;s own privacy policy applies to the app.</p>
           <p><strong className="text-green-deep">Cookies and analytics.</strong> This website sets no cookies and does not currently use any analytics or advertising tools.</p>
           <p><strong className="text-green-deep">Hosting.</strong> The site is hosted on Cloudflare, which processes technical request data (such as your IP address and browser type) to deliver and protect the site, and may keep short-term logs.</p>

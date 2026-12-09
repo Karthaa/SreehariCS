@@ -115,6 +115,8 @@ p { text-wrap: pretty; }
   transition: color 160ms ease, text-decoration-color 160ms ease;
 }
 .link:hover { color: var(--color-green-deep); text-decoration-color: var(--color-brass); }
+/* A link on its own line (not inside a sentence) is a tap target: give it a full 44px height. */
+p > .link:only-child, div > .link:only-child, .link.shrink-0 { display: inline-flex; min-height: 2.75rem; align-items: center; }
 
 /* Kasavu panel: an ivory panel edged with a fine gold double line. */
 .kasavu-panel {

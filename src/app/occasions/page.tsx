@@ -31,7 +31,7 @@ export default function OccasionsPage() {
                   <Link href={`/contact?occasion=${o.id}#enquire`} className="link inline-flex min-h-11 items-center gap-2">
                     Ask for a quote<span className="sr-only"> for {o.name}</span> <ArrowIcon />
                   </Link>
-                  {o.href && <Link href={o.href} className="link">Read more<span className="sr-only"> about {o.name}</span></Link>}
+                  {o.href && <Link href={o.href} className="link inline-flex min-h-11 items-center">Read more<span className="sr-only"> about {o.name}</span></Link>}
                 </div>
               </div>
             </li>

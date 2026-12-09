@@ -54,12 +54,13 @@ export default function OccasionPage({ occasionId, eyebrow, title, ml, lead, poi
         </div>
       </Section>
       <Section tone="rice" id="enquire">
-        <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:grid-rows-[auto_1fr]">
           <div>
             <SectionHeading eyebrow="Enquire" title="Check your date" lead="Send your details and we will reply on WhatsApp to talk through availability and the arrangements." />
-            <EnquiryChecklist className="mt-10" />
           </div>
-          <EnquiryForm defaultOccasion={occasionId} />
+          <EnquiryForm defaultOccasion={occasionId} className="lg:col-start-2 lg:row-span-2 lg:row-start-1" />
+          {/* On phones the checklist follows the form, so the form comes first. */}
+          <EnquiryChecklist className="lg:col-start-1" />
         </div>
       </Section>
     </>

@@ -43,7 +43,7 @@ export default function PackagesPage() {
                 <Link href={`/contact?package=${p.id}#enquire`} className="btn bg-green-deep text-rice hover:bg-green">
                   Ask for a quote <ArrowIcon />
                 </Link>
-                <Link href="/sadya" className="link">See the dishes</Link>
+                <Link href="/sadya" className="link inline-flex min-h-11 items-center">See the dishes</Link>
               </div>
             </article>
           ))}

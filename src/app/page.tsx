@@ -30,16 +30,16 @@ export default function Home() {
       {/* HERO: food visual first on phones, the quote action always in the first screen. */}
       <section className="relative overflow-hidden bg-green-deep text-rice">
         <LeafPattern />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-7 px-5 pt-5 pb-12 sm:px-8 sm:pt-8 lg:grid-cols-[0.9fr_1.25fr] lg:gap-10 lg:pt-14 lg:pb-16">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-5 px-5 pt-0 pb-10 sm:gap-7 sm:pt-8 sm:pb-12 sm:px-8 lg:grid-cols-[0.9fr_1.25fr] lg:gap-10 lg:pt-14 lg:pb-16">
           <div>
-            <p className="rise font-display text-xl text-brass-light sm:text-2xl">{business.name}</p>
-            <h1 className="mt-3 font-display text-[2.6rem] leading-[1.05] font-semibold text-balance sm:text-6xl lg:text-[3.5rem] xl:text-[3.85rem]" aria-label={heroTitle}>
+            <p className="rise hidden font-display text-xl text-brass-light sm:block sm:text-2xl">{business.name}</p>
+            <h1 className="font-display text-[2.35rem] sm:mt-3 leading-[1.05] font-semibold text-balance sm:text-6xl lg:text-[3.5rem] xl:text-[3.85rem]" aria-label={heroTitle}>
               <MaskWords text={heroTitle} />
             </h1>
-            <p className="rise rise-3 mt-5 max-w-md text-lg leading-relaxed text-rice/85">
+            <p className="rise rise-3 mt-4 max-w-md text-[1.05rem] leading-relaxed text-rice/85 sm:mt-5 sm:text-lg">
               Pure vegetarian Kerala Sadya on banana leaf, for weddings, engagements, housewarmings, birthdays and family functions in Ernakulam.
             </p>
-            <div className="rise rise-4 mt-8 flex flex-wrap gap-3">
+            <div className="rise rise-4 mt-6 flex flex-wrap gap-3 sm:mt-8">
               <WhatsAppButton size="lg" />
               <a href="#occasions" className="press inline-flex min-h-11 items-center gap-2 rounded-full border border-rice/35 px-6 py-3 font-semibold text-rice hover:bg-rice hover:text-green-deep">
                 Explore our catering services <ArrowIcon />
@@ -51,7 +51,7 @@ export default function Home() {
               ))}
               <li className="flex items-center gap-2">
                 <span className="h-px w-3 bg-brass-light" aria-hidden="true" />
-                <a href={business.google.reviewsReadUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-brass-light/60 underline-offset-4 hover:text-white">Google reviews<span className="sr-only"> (opens Google Maps)</span></a>
+                <a href={business.google.reviewsReadUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline decoration-brass-light/60 underline-offset-4 hover:text-white">Google reviews<span className="sr-only"> (opens Google Maps)</span></a>
               </li>
             </ul>
           </div>
@@ -87,13 +87,13 @@ export default function Home() {
         <div className="relative mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
           <div className="reveal grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
             <SectionHeading eyebrow="Catering services" title="For the days that matter" lead="A traditional Sadya, planned for the occasion, the guests and the family's wishes." light />
-            <Link href="/occasions" className="link !text-brass-light hover:!text-white">All occasions</Link>
+            <Link href="/occasions" className="link inline-flex min-h-11 items-center !text-brass-light hover:!text-white">All occasions</Link>
           </div>
           <ul className="mt-12 grid border-t border-brass-light/25 md:grid-cols-2 md:gap-x-12">
             {occasions.map((o) => (
-              <li key={o.id} className="flex flex-col gap-2 border-b border-brass-light/25 py-7">
+              <li key={o.id} className="flex flex-col gap-1.5 border-b border-brass-light/25 py-5 sm:gap-2 sm:py-7">
                 <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                  <h3 className="font-display text-[1.9rem] leading-tight font-semibold sm:text-[2.1rem]">{o.name}</h3>
+                  <h3 className="font-display text-[1.65rem] leading-tight font-semibold sm:text-[2.1rem]">{o.name}</h3>
                   {o.ml && <p lang="ml" className="text-brass-light">{o.ml}</p>}
                 </div>
                 <p className="max-w-md leading-relaxed text-rice/80">{o.summary}</p>
@@ -163,7 +163,7 @@ export default function Home() {
                 />
               )}
             </div>
-            {!payasamPhoto && <p className="mt-3 flex items-baseline gap-3 text-sm text-ink-soft"><span className="rounded-sm bg-green-deep px-2 py-0.5 text-xs font-semibold text-rice">AI illustration</span><span lang="ml" className="text-brass">പാലട പ്രഥമൻ</span> Palada Pradhaman</p>}
+            {!payasamPhoto && <p className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-ink-soft"><span className="whitespace-nowrap rounded-sm bg-green-deep px-2 py-0.5 text-xs font-semibold text-rice">AI illustration</span><span lang="ml" className="text-brass">പാലട പ്രഥമൻ</span> Palada Pradhaman</p>}
           </figure>
           <div className="reveal">
             <p className="eyebrow">The sweet finish</p>
@@ -229,7 +229,7 @@ export default function Home() {
 
       {/* 8. Questions */}
       <Section tone="white" id="faq">
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:grid-rows-[auto_1fr]">
           <div className="reveal">
             <SectionHeading eyebrow="Questions" title="Before you enquire" lead="Short answers to what families usually ask. Anything else, just ask us on WhatsApp." />
           </div>
@@ -258,9 +258,10 @@ export default function Home() {
               <WhatsAppButton size="lg" />
               <a href={`tel:${business.phone.tel}`} className="btn btn-outline">Call {business.phone.display}</a>
             </div>
-            <EnquiryChecklist className="mt-10" />
           </div>
-          <EnquiryForm />
+          <EnquiryForm className="lg:col-start-2 lg:row-span-2 lg:row-start-1" />
+          {/* On phones the checklist follows the form, so the form comes first. */}
+          <EnquiryChecklist className="lg:col-start-1" />
         </div>
       </Section>
     </>

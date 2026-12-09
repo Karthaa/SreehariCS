@@ -22,7 +22,7 @@ export default function ContactPage() {
         aside={
           <div className="kasavu-panel p-7 sm:p-8">
             <p className="eyebrow">WhatsApp and phone</p>
-            <a href={whatsappLink(defaultEnquiryMessage)} target="_blank" rel="noopener noreferrer" data-track="whatsapp" className="mt-4 flex items-center gap-3 font-display text-[2rem] leading-none font-semibold text-green-deep hover:text-green">
+            <a href={whatsappLink(defaultEnquiryMessage)} target="_blank" rel="noopener noreferrer" data-track="whatsapp" className="mt-4 flex min-h-11 items-center gap-3 font-display text-[2rem] leading-none font-semibold text-green-deep hover:text-green">
               <WhatsAppIcon className="h-6 w-6 text-whatsapp" /> {business.whatsapp.display}
               <span className="sr-only"> (opens WhatsApp)</span>
             </a>
@@ -36,12 +36,13 @@ export default function ContactPage() {
         <WhatsAppButton size="lg" />
       </PageHero>
       <Section id="enquire" tone="white">
-        <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:grid-rows-[auto_1fr]">
           <div>
             <SectionHeading eyebrow="Enquiry form" title="Your Sadya details" lead="Fill in what you know. WhatsApp opens with a ready message, and you can edit it before sending." />
-            <EnquiryChecklist className="mt-10" />
           </div>
-          <EnquiryForm />
+          <EnquiryForm className="lg:col-start-2 lg:row-span-2 lg:row-start-1" />
+          {/* On phones the checklist follows the form, so the form comes first. */}
+          <EnquiryChecklist className="lg:col-start-1" />
         </div>
       </Section>
       <Section tone="deep" id="find-us">

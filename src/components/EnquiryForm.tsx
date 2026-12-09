@@ -44,7 +44,7 @@ export function buildEnquiryMessage(f: Fields) {
   return lines.join("\n");
 }
 
-export default function EnquiryForm({ defaultOccasion = "", defaultPackage = "" }: { defaultOccasion?: string; defaultPackage?: string }) {
+export default function EnquiryForm({ defaultOccasion = "", defaultPackage = "", className = "" }: { defaultOccasion?: string; defaultPackage?: string; className?: string }) {
   const uid = useId();
   const [f, setF] = useState<Fields>({ ...empty, occasion: defaultOccasion, pkg: defaultPackage });
   const [errors, setErrors] = useState<Partial<Record<keyof Fields, string>>>({});
@@ -113,7 +113,7 @@ export default function EnquiryForm({ defaultOccasion = "", defaultPackage = "" 
   const errCount = Object.values(errors).filter(Boolean).length;
 
   return (
-    <form onSubmit={onSubmit} noValidate className="kasavu-panel self-start p-6 sm:p-10" aria-label="Sadya enquiry" data-mobilebar-hide>
+    <form onSubmit={onSubmit} noValidate className={`kasavu-panel self-start p-5 sm:p-10 ${className}`} aria-label="Sadya enquiry" data-mobilebar-hide>
       <div role="alert" aria-live="assertive">
         {errCount > 0 && (
           <p className="mb-6 rounded-md border border-[#a3321f]/30 bg-[#a3321f]/5 px-4 py-3 text-sm font-medium text-[#a3321f]">
@@ -196,7 +196,7 @@ export default function EnquiryForm({ defaultOccasion = "", defaultPackage = "" 
       </details>
 
       <button type="submit" className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-whatsapp px-7 py-3.5 text-base font-semibold text-white shadow-[0_6px_16px_-8px_rgba(0,0,0,.35)] transition-colors hover:bg-green-deep sm:w-auto" data-track="whatsapp-form">
-        <WhatsAppIcon /> Send my enquiry on WhatsApp
+        <WhatsAppIcon /> Send on WhatsApp
       </button>
       <p className="mt-5 border-t border-brass/20 pt-4 text-sm leading-relaxed text-ink-soft">
         This opens WhatsApp with your message ready to send to {business.whatsapp.display}. Your enquiry reaches us only when you press <strong>Send</strong> in WhatsApp. Nothing is stored on this website.

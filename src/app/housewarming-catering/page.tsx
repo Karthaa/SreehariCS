@@ -20,7 +20,7 @@ export default function Page() {
       lead="A Sadya for family and friends on the day you move in, planned around the ceremony time."
       message="Namaskaram, I would like a quote for a housewarming Sadya from Sreehari."
       intro={[
-        "Sreehari caters pure vegetarian Kerala Sadya on banana leaf for housewarmings (gruhapravesham) across Ernakulam district, including Kochi, Aluva, Perumbavoor and Angamaly.",
+        "Sreehari caters pure vegetarian Kerala Sadya on banana leaf for housewarmings (gruhapravesham, or paalu kaachal) across Ernakulam district, including Kochi, Aluva, Perumbavoor and Angamaly.",
         <>Tell us the ceremony time, where the meal will be served and roughly how many guests you expect. We plan the dishes and serving with you and send a quote before anything is agreed. Pick the dishes for the housewarming leaf from <Link href="/sadya" className="link">the Sadya dishes we commonly prepare</Link>.</>,
       ]}
       points={[

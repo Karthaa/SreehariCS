@@ -21,6 +21,15 @@ export function pageMeta({ title, description, path, absoluteTitle = false }: { 
 }
 
 /** Site-wide structured data as one @graph. Every URL and @id comes from siteUrl. */
+const offerServices: [string, string, string][] = [
+  ["Kerala Sadya catering", "/kerala-sadya-catering", "Traditional pure vegetarian Kerala Sadya (Sadhya) served on banana leaf, in Ernakulam and Kochi."],
+  ["Wedding Sadya catering", "/wedding-catering", "Kalyana Sadya for weddings and engagements in Ernakulam and Kochi, with the serving planned around the muhurtham."],
+  ["Onam Sadya catering", "/onam-sadya-catering", "Onam Sadya on banana leaf for families, associations and workplaces in Ernakulam and Kochi."],
+  ["Housewarming Sadya catering", "/housewarming-catering", "Sadya for a housewarming (Grihapravesham, paalu kaachal) in Ernakulam and Kochi, timed to the ceremony."],
+  ["Pure vegetarian catering", "/pure-vegetarian-catering", "Pure veg catering in Ernakulam and Kochi for religious and cultural occasions, family events and bulk orders."],
+  ["Family function and birthday catering", "/family-function-catering", "Kerala Sadya for family functions and birthdays at home or at a hall in Ernakulam and Kochi."],
+];
+
 export function siteGraph() {
   const maps = business.google.directionsUrl;
   return {
@@ -84,6 +93,17 @@ export function siteGraph() {
         hasMap: maps,
         sameAs: [maps, business.social.facebook].filter(Boolean),
         hasMenu: `${siteUrl}/sadya`,
+        // The services the pages describe, so search and AI tools can match
+        // phrases like "Sadya catering in Kochi". Same facts as the pages.
+        knowsAbout: ["Kerala Sadya (Sadhya, സദ്യ)", "Wedding Sadya (Kalyana Sadya, കല്യാണ സദ്യ)", "Onam Sadya (ഓണസദ്യ)", "Housewarming Sadya", "Pure vegetarian catering", "Banana leaf Sadya"],
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Pure vegetarian Sadya catering in Ernakulam and Kochi",
+          itemListElement: offerServices.map(([name, path, description]) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name, url: `${siteUrl}${path}`, description, provider: { "@id": `${siteUrl}/#business` } },
+          })),
+        },
         parentOrganization: { "@id": `${siteUrl}/#org` },
       },
     ],

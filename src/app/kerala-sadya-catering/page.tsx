@@ -25,7 +25,7 @@ const lead =
   "Sreehari Pure Vegetarian Catering Service is a Kerala Sadya (Sadhya) caterer based in Ernakulam, serving a traditional pure vegetarian Sadya on banana leaf for weddings, Onam, housewarmings and family functions in Kochi and across Ernakulam district. Send your date, venue and guest count on WhatsApp or call us, and we will confirm availability and send you a quote.";
 
 export const metadata = pageMeta({
-  title: "Sadya Catering in Ernakulam | Pure Veg Kerala Sadya | Sreehari",
+  title: "Sadya Catering in Ernakulam & Kochi | Pure Veg | Sreehari",
   absoluteTitle: true,
   description:
     "Kerala Sadya catering in Ernakulam: pure vegetarian, on banana leaf, for weddings and functions in Kochi, Aluva, Perumbavoor and Angamaly. Enquire on WhatsApp.",
@@ -56,6 +56,21 @@ const faqs: FaqItem[] = [
     a: "Yes. Every guest gets a fresh banana leaf, with the dishes served in rounds and payasam to finish.",
   },
   { q: "Where in Ernakulam do you cater?", a: business.serviceAreaText },
+  {
+    q: "Do you cater Sadya in Kochi (Cochin)?",
+    a: "Yes. We cater Sadya for homes and halls in Kochi, and near Aluva, Kakkanad, Kalamassery, Edappally, Kizhakkambalam, Perumbavoor and Angamaly. Send your venue and we will confirm.",
+  },
+  {
+    q: "Is Sadya the same as Sadhya?",
+    a: "Yes. Sadya, Sadhya and സദ്യ are spellings of the same traditional Kerala vegetarian feast served on banana leaf.",
+  },
+  {
+    q: "Which occasions do you cater Sadya for?",
+    a: "Weddings (kalyana Sadya), engagements, housewarmings, Onam and family functions such as birthdays, at home or at a hall.",
+  },
+  ...(business.hours
+    ? [{ q: "When can we contact you?", a: `${business.hours}. The quickest way is WhatsApp on ${business.whatsapp.display}, with your date, venue and guest count.` }]
+    : []),
   common.dishes,
   common.price,
   common.staff,
@@ -87,7 +102,10 @@ export default function Page() {
               The Kerala Sadya is what Sreehari does. Led by {business.owner.name}, we cook only vegetarian food, and the leaf is planned with each family: the dishes, the number of guests and the way it is served are agreed with you before anything is confirmed.
             </p>
             <p>
-              We are based in Ernakulam and cater across the district, with weddings and larger family functions as our main work. If you are comparing Sadya caterers in Ernakulam, send us your date first. Availability is the first thing to check, especially in the wedding season and around Onam.
+              We are based in Ernakulam and cater across the district, with weddings and larger family functions as our main work. If you are comparing Sadya caterers in Ernakulam or Kochi, send us your date first. Availability is the first thing to check, especially in the wedding season and around Onam.
+            </p>
+            <p>
+              Whether you call it a <span lang="ml">സദ്യ</span>, a <span lang="ml">കല്യാണ സദ്യ</span> for a wedding or an <span lang="ml">ഓണസദ്യ</span> at Onam, it is the same banana leaf Sadya, cooked as pure vegetarian catering (<span lang="ml">വെജിറ്റേറിയൻ കാറ്ററിംഗ്</span>) for homes and halls in Aluva, Kakkanad, Kalamassery, Edappally, Kizhakkambalam, Perumbavoor, Angamaly and Kochi.
             </p>
           </div>
         </div>

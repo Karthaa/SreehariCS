@@ -20,7 +20,7 @@ export default function PrivacyPage() {
           )}
           <p><strong className="text-green-deep">Hosting.</strong> The site is hosted on Cloudflare, which processes technical request data (such as your IP address and browser type) to deliver and protect the site, and may keep short-term logs.</p>
           <p><strong className="text-green-deep">Google.</strong> Links to Google Maps and Google reviews take you to Google, whose own privacy policy applies there. No Google content is loaded on this site until you follow one of those links.</p>
-          <p>Questions? Message us on WhatsApp at {business.whatsapp.display}.</p>
+          <p>Questions? Message us on WhatsApp at {business.whatsapp.display}, or email <a href={`mailto:${business.email}`} className="link break-all">{business.email}</a>.</p>
         </div>
       </Section>
     </>

@@ -48,6 +48,8 @@ export function siteGraph() {
         "@type": ["FoodEstablishment", "LocalBusiness"],
         "@id": `${siteUrl}/#business`,
         name: business.name,
+        // The Google Business Profile name, so search and AI tools match the two.
+        alternateName: ["Sreehari Pure Vegetarian Catering Services", "Sreehari Catering"],
         slogan: business.tagline,
         description: `Pure vegetarian Kerala Sadya catering, served on banana leaf, for weddings, engagements, housewarmings, Onam and family functions. Based in Ernakulam, catering in ${business.areasServed.filter((a) => a !== "Ernakulam").join(", ")}.`,
         url: `${siteUrl}/`,

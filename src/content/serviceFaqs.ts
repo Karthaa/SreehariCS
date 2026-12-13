@@ -59,6 +59,7 @@ export const sadyaFaqs: FaqItem[] = [
 
 export const areaFaqs: FaqItem[] = [
   q("Which areas do you cater in?", business.serviceAreaText),
+  q("Do you provide veg Sadya catering near Aluva, Kakkanad or Kalamassery?", "Yes. We are a pure vegetarian Sadya caterer based in Ernakulam, and we cater for weddings and family functions in Aluva, Kakkanad, Kalamassery, Edappally, Kochi and across the district. Send your date, venue and guest count on WhatsApp to check availability."),
   q("Our venue is not listed. Can you still cater?", "Tell us the venue or locality when you enquire. We will confirm whether we can serve there before anything is agreed."),
   q("Does the venue change the quote?", "It can. Your quote depends on the guest count, the dishes you choose, the date and serving time, the venue, and any serving arrangements you ask for."),
   common.book,

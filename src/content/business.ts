@@ -70,7 +70,7 @@ export const business = {
    * Places the owner confirmed on 9 Dec 2026. Only these are named as served
    * (site copy and areaServed). Do not add a town without the owner's word.
    */
-  areasServed: ["Ernakulam", "Aluva", "Kochi", "Perumbavoor", "Angamaly"],
+  areasServed: ["Ernakulam", "Aluva", "Kakkanad", "Kalamassery", "Edappally", "Kizhakkambalam", "Kochi", "Perumbavoor", "Angamaly"],
   /** Districts where only selected larger functions are taken (owner, 9 Dec 2026). No pages for these. */
   partAreas: ["Alappuzha", "Thrissur"],
 

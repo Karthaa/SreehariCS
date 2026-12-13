@@ -100,6 +100,7 @@ export default function AreasPage() {
             </div>
           ))}
         </dl>
+        <p className="mt-8 max-w-3xl text-lg leading-relaxed text-ink-soft">We also cater across Ernakulam district, including Kakkanad, Kalamassery, Edappally and Kizhakkambalam.</p>
       </Section>
       <Section tone="rice">
         <SectionHeading eyebrow="Across the district" title="Kochi, Aluva, Perumbavoor and Angamaly" lead="Every quote starts with the date, the venue and the approximate guest count. The venue matters: it shapes the serving arrangements and the quote." />

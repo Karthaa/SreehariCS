@@ -40,6 +40,8 @@ export function siteGraph() {
         "@id": `${siteUrl}/#website`,
         url: `${siteUrl}/`,
         name: business.name,
+        // Google's site-name feature reads these; same names as the business entity.
+        alternateName: ["Sreehari Catering", "Sreehari Pure Vegetarian Catering Services"],
         inLanguage: "en-IN",
         publisher: { "@id": `${siteUrl}/#org` },
       },

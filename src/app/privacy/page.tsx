@@ -1,7 +1,7 @@
 import { business } from "@/content/business";
 import { PageHero, Section } from "@/components/Section";
 import { pageMeta } from "@/lib/seo";
-import { gaId } from "@/lib/track";
+import { clarityId, gaId } from "@/lib/track";
 
 export const metadata = pageMeta({ title: "Privacy", description: `How ${business.name} handles your information.`, path: "/privacy" });
 
@@ -17,6 +17,9 @@ export default function PrivacyPage() {
             <p><strong className="text-green-deep">Cookies and analytics.</strong> We use Google Analytics to count visits and how many people press the WhatsApp, call and enquiry buttons. It sets cookies and sends Google technical data such as the page visited and your approximate location. It never receives what you type in the enquiry form. We use no advertising tools.</p>
           ) : (
             <p><strong className="text-green-deep">Cookies and analytics.</strong> This website sets no cookies and does not currently use any analytics or advertising tools.</p>
+          )}
+          {clarityId && (
+            <p><strong className="text-green-deep">Heatmaps.</strong> We use Microsoft Clarity to see, in aggregate, how visitors scroll and click, so we can improve the pages. It sets cookies and records page interactions with all text you type and all numbers masked, so it never captures form entries or phone numbers. Microsoft&apos;s privacy statement applies.</p>
           )}
           <p><strong className="text-green-deep">Hosting.</strong> The site is hosted on Cloudflare, which processes technical request data (such as your IP address and browser type) to deliver and protect the site, and may keep short-term logs.</p>
           <p><strong className="text-green-deep">Google.</strong> Links to Google Maps and Google reviews take you to Google, whose own privacy policy applies there. No Google content is loaded on this site until you follow one of those links.</p>

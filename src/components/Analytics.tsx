@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { gaId, track } from "@/lib/track";
+import { clarityId, gaId, track } from "@/lib/track";
 
 /**
  * Google Analytics 4, only when NEXT_PUBLIC_GA_ID is set. gtag.js is loaded
@@ -14,6 +14,27 @@ import { gaId, track } from "@/lib/track";
  * - enquiry_submit: sent by EnquiryForm after a valid submit.
  */
 export default function Analytics() {
+  // Microsoft Clarity, only when NEXT_PUBLIC_CLARITY_ID is set; loaded when idle.
+  useEffect(() => {
+    if (!clarityId) return;
+    const w = window as unknown as { clarity?: { (...a: unknown[]): void; q?: unknown[] } };
+    if (!w.clarity) {
+      const c = function clarity(...a: unknown[]) {
+        (c.q = c.q || []).push(a);
+      } as { (...a: unknown[]): void; q?: unknown[] };
+      w.clarity = c;
+    }
+    const load = () => {
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = `https://www.clarity.ms/tag/${encodeURIComponent(clarityId)}`;
+      document.head.appendChild(s);
+    };
+    const idle = () => ("requestIdleCallback" in window ? window.requestIdleCallback(load, { timeout: 4000 }) : setTimeout(load, 2000));
+    if (document.readyState === "complete") idle();
+    else window.addEventListener("load", idle, { once: true });
+  }, []);
+
   useEffect(() => {
     if (!gaId) return;
     const w = window as unknown as { dataLayer: unknown[]; gtag: (...a: unknown[]) => void };

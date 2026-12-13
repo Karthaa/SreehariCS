@@ -4,6 +4,9 @@ import type { NextConfig } from "next";
 const ga = process.env.NEXT_PUBLIC_GA_ID ? " https://www.googletagmanager.com" : "";
 const gaConnect = process.env.NEXT_PUBLIC_GA_ID ? " https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com" : "";
 const gaImg = process.env.NEXT_PUBLIC_GA_ID ? " https://*.google-analytics.com https://www.googletagmanager.com" : "";
+// Microsoft Clarity hosts, only when NEXT_PUBLIC_CLARITY_ID is set.
+const cl = process.env.NEXT_PUBLIC_CLARITY_ID ? " https://*.clarity.ms" : "";
+const clImg = process.env.NEXT_PUBLIC_CLARITY_ID ? " https://*.clarity.ms https://c.bing.com" : "";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -15,11 +18,11 @@ const securityHeaders = [
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      `script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com${ga}`,
+      `script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com${ga}${cl}`,
       "style-src 'self' 'unsafe-inline'",
-      `img-src 'self' data: https://*.googleapis.com https://*.gstatic.com https://*.google.com${gaImg}`,
+      `img-src 'self' data: https://*.googleapis.com https://*.gstatic.com https://*.google.com${gaImg}${clImg}`,
       "font-src 'self'",
-      `connect-src 'self' https://cloudflareinsights.com${gaConnect}`,
+      `connect-src 'self' https://cloudflareinsights.com${gaConnect}${cl}`,
       "frame-src https://www.google.com https://maps.google.com",
       "base-uri 'self'",
       "form-action 'self'",

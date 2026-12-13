@@ -57,9 +57,13 @@ export default function Footer() {
               <a href={`tel:${business.phone.tel}`} className="inline-flex min-h-11 items-center hover:text-white hover:underline underline-offset-4">Call {business.phone.display}</a>
             </p>}
             <p>
+              <a href={`mailto:${business.email}`} className="inline-flex min-h-11 items-center break-all hover:text-white hover:underline underline-offset-4">{business.email}</a>
+            </p>
+            <p>
               <a href={business.google.directionsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-white hover:underline underline-offset-4">Find us on Google Maps</a>
             </p>
             {business.hours && <p className="text-rice">{business.hours}</p>}
+            <p className="text-sm text-rice/75">FSSAI Reg. No. {business.fssaiReg}</p>
             <p className="flex flex-wrap gap-x-5 text-sm text-rice/75">
               <a href={business.google.reviewsReadUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-white hover:underline underline-offset-4">Google reviews</a>
               <a href={reviewWriteHref()} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-white hover:underline underline-offset-4">Write a review</a>

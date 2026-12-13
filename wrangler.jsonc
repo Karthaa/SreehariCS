@@ -8,7 +8,11 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
-  "observability": { "enabled": true }
-  // Custom domain: after the domain is on Cloudflare, add for example
-  // "routes": [{ "pattern": "example.com", "custom_domain": true }]
+  "observability": { "enabled": true },
+  "routes": [
+    { "pattern": "sreeharicatering.com", "custom_domain": true },
+    { "pattern": "www.sreeharicatering.com", "custom_domain": true }
+  ],
+  // worker-entry.mjs sends workers.dev and www visitors to this host with a 301.
+  "vars": { "CANONICAL_HOST": "sreeharicatering.com" }
 }

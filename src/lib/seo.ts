@@ -54,6 +54,7 @@ export function siteGraph() {
         logo: `${siteUrl}/brand/sreehari-logo.png`,
         image: [`${siteUrl}/photos/sadya-service-dining-hall.webp`, `${siteUrl}/og-photo.jpg`],
         telephone: business.phone.tel,
+        email: business.email,
         servesCuisine: ["Kerala", "South Indian", "Vegetarian"],
         founder: { "@type": "Person", name: business.owner.name },
         ...(business.showFoundingYear ? { foundingDate: String(business.foundingYear) } : {}),

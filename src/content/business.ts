@@ -45,6 +45,12 @@ export const business = {
     display: "+91 96331 49274",
   },
 
+  /** Public business email, chosen by the owner (13 Dec 2026). */
+  email: "sreeharicateringservice@gmail.com",
+
+  /** Food safety registration (a registration certificate, not a licence). Show exactly as given. */
+  fssaiReg: "21319181000799",
+
   /** Address exactly as supplied by the owner. Nothing is added to it. */
   address: {
     lines: ["Kalathil Krishna Bhavan", "Near Kalathil Vettakorumakan Temple"],

@@ -37,6 +37,10 @@ export default function ContactPage() {
             ) : (
               <p className="mt-3 text-sm text-ink-soft">Message us on WhatsApp and we will reply there.</p>
             )}
+            <p className="mt-4 text-sm text-ink-soft">
+              Email: <a href={`mailto:${business.email}`} className="font-semibold text-green-deep underline underline-offset-4 break-all">{business.email}</a>
+            </p>
+            <p className="mt-2 text-sm text-ink-soft">FSSAI Reg. No. {business.fssaiReg}</p>
           </div>
         }
       >

@@ -22,13 +22,13 @@ import { pageMeta, serviceJsonLd } from "@/lib/seo";
  */
 const path = "/kerala-sadya-catering";
 const lead =
-  "Sreehari Pure Vegetarian Catering Service is a Kerala Sadya caterer based in Ernakulam, serving a traditional pure vegetarian Sadya on banana leaf for weddings, Onam, housewarmings and family functions. Send your date, venue and guest count on WhatsApp or call us, and we will confirm availability and send you a quote.";
+  "Sreehari Pure Vegetarian Catering Service is a Kerala Sadya (Sadhya) caterer based in Ernakulam, serving a traditional pure vegetarian Sadya on banana leaf for weddings, Onam, housewarmings and family functions in Kochi and across Ernakulam district. Send your date, venue and guest count on WhatsApp or call us, and we will confirm availability and send you a quote.";
 
 export const metadata = pageMeta({
   title: "Sadya Catering in Ernakulam | Pure Veg Kerala Sadya | Sreehari",
   absoluteTitle: true,
   description:
-    "Kerala Sadya catering in Ernakulam: pure vegetarian, served on banana leaf for weddings and family functions in Kochi, Perumbavoor and Angamaly. Enquire on WhatsApp.",
+    "Kerala Sadya catering in Ernakulam: pure vegetarian, on banana leaf, for weddings and functions in Kochi, Aluva, Perumbavoor and Angamaly. Enquire on WhatsApp.",
   path,
 });
 
@@ -70,7 +70,7 @@ export default function Page() {
       <JsonLd data={serviceJsonLd({ name: "Kerala Sadya catering in Ernakulam", path, description: lead })} />
       <PageHero
         crumbs={[{ name: "Kerala Sadya catering in Ernakulam", path }]}
-        title="Kerala Sadya catering in Ernakulam"
+        title="Kerala Sadya catering in Ernakulam and Kochi"
         ml="സദ്യ കാറ്ററിംഗ് എറണാകുളം"
         lead={lead}
       >
@@ -158,13 +158,13 @@ export default function Page() {
           <SectionHeading eyebrow="Where we cater" title="Across Ernakulam" />
           <div className="max-w-2xl space-y-5 text-lg leading-relaxed text-ink-soft">
             <p>
-              Ernakulam is home. We cater across the district, including Kochi, Perumbavoor and Angamaly, at wedding halls, auditoriums, temple halls and family homes.
+              Ernakulam is home. We cater across the district, including Kochi, Aluva, Perumbavoor and Angamaly, at wedding halls, auditoriums, temple halls and family homes.
             </p>
             <p>
               We also take selected weddings and larger functions in parts of Alappuzha and Thrissur districts. Tell us your venue when you enquire and we will confirm whether we can serve there.
             </p>
             <ul className="flex flex-col">
-              <li><Link href="/areas#ernakulam" className="link inline-flex min-h-11 items-center">Sadya catering across Ernakulam district</Link></li>
+              <li><Link href="/areas#ernakulam" className="link inline-flex min-h-11 items-center">Areas we cater in: Kochi, Aluva, Perumbavoor, Angamaly</Link></li>
               <li><Link href="/areas#beyond-ernakulam" className="link inline-flex min-h-11 items-center">Selected functions in Alappuzha and Thrissur</Link></li>
             </ul>
           </div>

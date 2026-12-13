@@ -8,9 +8,9 @@ import { areaFaqs } from "@/content/serviceFaqs";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Sadya Catering across Ernakulam, Kochi, Perumbavoor & Angamaly",
+  title: "Areas we cater: Kochi, Aluva, Perumbavoor, Angamaly | Sreehari",
   absoluteTitle: true,
-  description: "Kerala Sadya catering across Ernakulam district: weddings and larger functions in Kochi, Perumbavoor and Angamaly, and selected events in Alappuzha and Thrissur.",
+  description: "We cater in Kochi, Aluva, Perumbavoor, Angamaly and across Ernakulam, plus selected weddings and larger functions in parts of Alappuzha and Thrissur districts.",
   path: "/areas",
 });
 
@@ -26,6 +26,12 @@ const towns = [
     name: "Kochi",
     ml: "കൊച്ചി",
     text: "From weddings at auditoriums to housewarmings in flats, Kochi occasions come in every size. Tell us the venue and the serving time; if the hall has its own rules on timing or serving space, share those too, and we plan around them.",
+  },
+  {
+    id: "aluva",
+    name: "Aluva",
+    ml: "ആലുവ",
+    text: "Aluva is close to our base, so families in and around Aluva can enquire for weddings, housewarmings and family functions at halls and at home. Send the date, the venue and the approximate guest count, and we confirm the arrangements and the quote on WhatsApp.",
   },
   {
     id: "perumbavoor",
@@ -60,19 +66,32 @@ const ernakulam = [
   },
 ];
 
+const book = areaFaqs[areaFaqs.length - 1];
+const areaFaqsLinked = [
+  ...areaFaqs.slice(0, -1),
+  {
+    ...book,
+    rich: (
+      <>
+        Send your date, venue or area and approximate guest count on <a href="https://wa.me/919633149274" target="_blank" rel="noopener noreferrer" className="link">WhatsApp</a>, or use the <Link href="/contact#enquire" className="link">enquiry form</Link>. We talk through the dishes and arrangements, confirm availability, and send you a quote. When you are happy with it, you confirm.
+      </>
+    ),
+  },
+];
+
 export default function AreasPage() {
   return (
     <>
       <PageHero
         crumbs={[{ name: "Areas we cater in", path: "/areas" }]}
-        title="Sadya catering across Ernakulam: Kochi, Perumbavoor, Angamaly"
+        title="Where we cater: Kochi, Aluva, Perumbavoor, Angamaly and across Ernakulam district"
         lead="Pure vegetarian Kerala Sadya from our base in Ernakulam, best for weddings and larger family functions. If your venue is somewhere else nearby, ask: we will tell you honestly whether we can serve there."
       >
         <WhatsAppButton message="Namaskaram, I would like to check whether Sreehari can cater at my venue." />
         <CallButton />
       </PageHero>
       <Section tone="white" id="ernakulam">
-        <SectionHeading eyebrow="Our base" title="Sadya catering in Ernakulam" ml="എറണാകുളം" lead="Ernakulam is home: we are based at Kalathil Krishna Bhavan, near Kalathil Vettakorumakan Temple, and cater for weddings, engagements, housewarmings, Onam and family functions across the district." />
+        <SectionHeading eyebrow="Our base" title="Across Ernakulam district" ml="എറണാകുളം" lead="Ernakulam is home: we are based at Kalathil Krishna Bhavan, near Kalathil Vettakorumakan Temple, and cater for weddings, engagements, housewarmings, Onam and family functions across the district." />
         <dl className="mt-12 grid gap-x-12 border-t border-brass/40 md:grid-cols-2">
           {ernakulam.map((e) => (
             <div key={e.title} className="border-b border-brass/25 py-7">
@@ -83,8 +102,8 @@ export default function AreasPage() {
         </dl>
       </Section>
       <Section tone="rice">
-        <SectionHeading eyebrow="Across the district" title="Kochi, Perumbavoor and Angamaly" lead="Every quote starts with the date, the venue and the approximate guest count. The venue matters: it shapes the serving arrangements and the quote." />
-        <div className="mt-12 grid gap-x-12 border-t border-brass/40 md:grid-cols-3">
+        <SectionHeading eyebrow="Across the district" title="Kochi, Aluva, Perumbavoor and Angamaly" lead="Every quote starts with the date, the venue and the approximate guest count. The venue matters: it shapes the serving arrangements and the quote." />
+        <div className="mt-12 grid gap-x-12 border-t border-brass/40 md:grid-cols-2">
           {towns.map((a) => (
             <section key={a.id} id={a.id} aria-labelledby={`${a.id}-h`} className="border-b border-brass/25 py-8">
               <h3 id={`${a.id}-h`} className="font-display text-[1.9rem] leading-tight font-semibold text-green-deep">
@@ -111,7 +130,7 @@ export default function AreasPage() {
               <li><Link href="/housewarming-catering" className="link inline-flex min-h-11 items-center">Housewarming Sadya</Link></li>
               <li><Link href="/family-function-catering" className="link inline-flex min-h-11 items-center">Family functions and birthdays</Link></li>
               <li><Link href="/pure-vegetarian-catering" className="link inline-flex min-h-11 items-center">Pure vegetarian catering for religious occasions and bulk orders</Link></li>
-              <li><Link href="/kerala-sadya-catering" className="link inline-flex min-h-11 items-center">Kerala Sadya catering</Link></li>
+              <li><Link href="/kerala-sadya-catering" className="link inline-flex min-h-11 items-center">Kerala Sadya catering in Ernakulam and Kochi</Link></li>
               <li><Link href="/sadya" className="link inline-flex min-h-11 items-center">The Sadya dishes we commonly prepare</Link></li>
             </ul>
           </div>
@@ -123,7 +142,14 @@ export default function AreasPage() {
       </Section>
       <Section tone="rice">
         <SectionHeading eyebrow="Questions" title="About where we cater" />
-        <div className="mt-10 max-w-4xl"><Faq items={areaFaqs} /></div>
+        <div className="mt-10 max-w-4xl"><Faq items={areaFaqsLinked} /></div>
+      </Section>
+      <Section tone="white" id="enquire">
+        <SectionHeading eyebrow="Enquire" title="Check your date" lead="Send your venue or area and the date on WhatsApp, and we will tell you whether we can serve there." />
+        <div className="mt-8 flex flex-wrap gap-3">
+          <WhatsAppButton message="Namaskaram, I would like to check whether Sreehari can cater at my venue." />
+          <CallButton />
+        </div>
       </Section>
     </>
   );

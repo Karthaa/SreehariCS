@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MobileBar from "@/components/MobileBar";
 import JsonLd from "@/components/JsonLd";
+import Analytics from "@/components/Analytics";
 import Reveal, { revealBootScript } from "@/components/Reveal";
 import { business, siteUrl } from "@/content/business";
 import { siteGraph } from "@/lib/seo";
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <MobileBar />
         <Reveal />
+        <Analytics />
         {cfToken && (
           <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })} />
         )}

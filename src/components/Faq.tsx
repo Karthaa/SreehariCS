@@ -23,7 +23,7 @@ export default function Faq({ items = siteFaqs, withJsonLd = true }: { items?: F
                 {f.q}
                 <svg viewBox="0 0 20 20" className="faq-mark h-5 w-5 shrink-0 text-brass" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
               </summary>
-              <p className="max-w-3xl pb-6 text-lg leading-relaxed text-ink-soft">{f.a}</p>
+              <p className="max-w-3xl pb-6 text-lg leading-relaxed text-ink-soft">{f.rich ?? f.a}</p>
             </details>
           </li>
         ))}

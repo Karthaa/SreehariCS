@@ -72,7 +72,7 @@ export default function Home() {
             <SectionHeading
               eyebrow={`Sreehari, ${business.market}`}
               title="Pure vegetarian, served on the leaf"
-              lead={<>Led by {business.owner.name}, Sreehari specialises in the traditional Kerala Sadya, catering from Ernakulam for families in Kochi, Perumbavoor and Angamaly. Every occasion is different, so the dishes, the number of guests and the serving are talked through with you before anything is agreed.</>}
+              lead={<>Led by {business.owner.name}, Sreehari specialises in the traditional Kerala Sadya, catering from Ernakulam for families in Kochi, Aluva, Perumbavoor and Angamaly. Every occasion is different, so the dishes, the number of guests and the serving are talked through with you before anything is agreed.</>}
             />
           </div>
           {photos.homeLeaf ? (
@@ -168,7 +168,8 @@ export default function Home() {
                 />
               )}
             </div>
-            {!payasamPhoto && <p className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-ink-soft"><span className="whitespace-nowrap rounded-sm bg-green-deep px-2 py-0.5 text-xs font-semibold text-rice">AI illustration</span><span lang="ml" className="text-brass">പാലട പ്രഥമൻ</span> Palada Pradhaman</p>}
+            {!payasamPhoto && <p className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-ink-soft"><span className="whitespace-nowrap rounded-sm bg-green-deep px-2 py-0.5 text-xs font-semibold text-rice">AI illustration</span>{" "}<span lang="ml" className="text-brass">പാലട പ്രഥമൻ</span> Palada Pradhaman</p>}
+            {!payasamPhoto && <p className="mt-2 text-sm text-ink-soft italic">An AI-generated illustration of payasam, not a photograph of Sreehari&apos;s food.</p>}
           </figure>
           <div className="reveal">
             <p className="eyebrow">The sweet finish</p>

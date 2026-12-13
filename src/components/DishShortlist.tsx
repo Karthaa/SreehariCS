@@ -121,6 +121,7 @@ export default function DishShortlist() {
           <WhatsAppIcon /> Send my shortlist
           <span className="sr-only"> on WhatsApp</span>
         </a>
+        <p className="mt-3 text-sm leading-relaxed text-ink">Sending your shortlist is an enquiry, not a booking. We check your date, agree the dishes with you and send a quote before anything is confirmed.</p>
         <p className="mt-3 text-sm leading-relaxed text-ink-soft">WhatsApp opens with your message ready. Press <strong>Send</strong> in WhatsApp to reach us. Nothing is stored on this website.</p>
         {ordered.length > 0 && (
           <button type="button" onClick={() => setPicked([])} className="mt-4 min-h-11 text-sm font-semibold text-green underline underline-offset-4 hover:text-green-deep">Clear shortlist</button>

@@ -5,7 +5,7 @@ import { gallery } from "@/content/occasions";
 export const dynamic = "force-static";
 
 /** Date the page content last changed. Update it when a page's text changes. */
-const updated = "2026-12-09";
+const updated = "2026-12-13";
 
 export const sitemapPaths = [
   "/",

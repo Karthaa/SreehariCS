@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import PhotoFrame from "./PhotoFrame";
 import EnquiryChecklist from "./EnquiryChecklist";
 import { occasions } from "@/content/occasions";
@@ -7,7 +8,6 @@ import EnquiryForm from "./EnquiryForm";
 import WhatsAppButton from "./WhatsAppButton";
 import CallButton from "./CallButton";
 import Faq from "./Faq";
-import { menuNotes } from "@/content/menu";
 import type { FaqItem } from "@/content/faq";
 import { serviceJsonLd, type Crumb } from "@/lib/seo";
 import JsonLd from "./JsonLd";
@@ -19,9 +19,11 @@ type Props = {
   crumbs: Crumb[];
   title: string;
   ml?: string;
-  lead: string;
+  lead?: string;
+  /** Plain-text summary for the Service structured data; defaults to the lead. */
+  description?: string;
   /** Short paragraphs of page-specific copy shown under the hero. */
-  intro: string[];
+  intro: ReactNode[];
   points: { title: string; text: string }[];
   faqs: FaqItem[];
   related: { href: string; label: string }[];
@@ -29,12 +31,12 @@ type Props = {
 };
 
 /** Layout shared by the service pages: hero, what to expect, questions, related pages and the enquiry form. */
-export default function OccasionPage({ occasionId, crumbs, title, ml, lead, intro, points, faqs, related, message }: Props) {
+export default function OccasionPage({ occasionId, crumbs, title, ml, lead, description, intro, points, faqs, related, message }: Props) {
   const photo = occasions.find((o) => o.id === occasionId)?.photo;
   const here = crumbs[crumbs.length - 1];
   return (
     <>
-      <JsonLd data={serviceJsonLd({ name: here.name, path: here.path, description: lead })} />
+      <JsonLd data={serviceJsonLd({ name: here.name, path: here.path, description: description ?? lead ?? title })} />
       <PageHero crumbs={crumbs} title={title} ml={ml} lead={lead}>
         <WhatsAppButton message={message} />
         <CallButton />
@@ -43,7 +45,7 @@ export default function OccasionPage({ occasionId, crumbs, title, ml, lead, intr
         <div className="grid gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
           <div>
             <div className="max-w-2xl space-y-5 text-lg leading-relaxed text-ink-soft">
-              {intro.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
+              {intro.map((p, i) => <p key={i}>{p}</p>)}
             </div>
             <h2 className="mt-14 font-display text-[2.2rem] leading-tight font-semibold text-green-deep sm:text-[2.6rem]">What to expect</h2>
             <dl className="mt-8 border-t border-brass/40">
@@ -59,10 +61,8 @@ export default function OccasionPage({ occasionId, crumbs, title, ml, lead, intr
             <PhotoFrame photo={photo} ratio="4/5" sizes="(min-width: 1024px) 40vw, 100vw" />
           ) : (
             <aside className="kasavu-panel p-8 sm:p-10 lg:mt-4">
-              <h2 className="font-display text-2xl font-semibold text-green-deep">Your occasion, your leaf</h2>
-              <p className="mt-4 text-lg leading-relaxed text-ink-soft">{menuNotes.options}</p>
-              <p className="mt-4 leading-relaxed text-ink-soft">{menuNotes.arrangements}</p>
-              <ul className="mt-6 flex flex-col">
+              <h2 className="font-display text-2xl font-semibold text-green-deep">Related pages</h2>
+              <ul className="mt-4 flex flex-col">
                 {related.map((r) => (
                   <li key={r.href}><Link href={r.href} className="link inline-flex min-h-11 items-center">{r.label}</Link></li>
                 ))}
@@ -74,6 +74,11 @@ export default function OccasionPage({ occasionId, crumbs, title, ml, lead, intr
       <Section tone="rice">
         <SectionHeading eyebrow="Questions" title="Before you enquire" />
         <div className="mt-10 max-w-4xl"><Faq items={faqs} /></div>
+        {here.path !== "/kerala-sadya-catering" && (
+          <p className="mt-8 max-w-4xl text-lg leading-relaxed text-ink-soft">
+            More answers on dishes, serving help and quotes: <Link href="/kerala-sadya-catering" className="link">Kerala Sadya catering in Ernakulam and Kochi</Link>
+          </p>
+        )}
       </Section>
       <Section tone="white" id="enquire">
         <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:grid-rows-[auto_1fr]">

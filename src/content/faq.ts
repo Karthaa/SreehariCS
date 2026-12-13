@@ -6,7 +6,8 @@ import { menuNotes } from "./menu";
  * already confirmed elsewhere on the site (business.ts, menu.ts, packages.ts).
  * Do not add prices, capacities, minimum orders, years or areas here.
  */
-export type FaqItem = { q: string; a: string };
+/** `rich` is an optional linked version of `a` for display; `a` stays the plain text used in FAQPage data. */
+export type FaqItem = { q: string; a: string; rich?: import("react").ReactNode };
 
 export const faqs: FaqItem[] = [
   {

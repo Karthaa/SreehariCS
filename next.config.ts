@@ -1,5 +1,10 @@
 import type { NextConfig } from "next";
 
+// Google Analytics hosts are allowed only when NEXT_PUBLIC_GA_ID is set at build time.
+const ga = process.env.NEXT_PUBLIC_GA_ID ? " https://www.googletagmanager.com" : "";
+const gaConnect = process.env.NEXT_PUBLIC_GA_ID ? " https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com" : "";
+const gaImg = process.env.NEXT_PUBLIC_GA_ID ? " https://*.google-analytics.com https://www.googletagmanager.com" : "";
+
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -10,11 +15,11 @@ const securityHeaders = [
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
+      `script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com${ga}`,
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: https://*.googleapis.com https://*.gstatic.com https://*.google.com",
+      `img-src 'self' data: https://*.googleapis.com https://*.gstatic.com https://*.google.com${gaImg}`,
       "font-src 'self'",
-      "connect-src 'self' https://cloudflareinsights.com",
+      `connect-src 'self' https://cloudflareinsights.com${gaConnect}`,
       "frame-src https://www.google.com https://maps.google.com",
       "base-uri 'self'",
       "form-action 'self'",

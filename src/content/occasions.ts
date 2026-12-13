@@ -32,7 +32,7 @@ export const occasions: Occasion[] = [
     name: "Onam Sadya",
     ml: "ഓണസദ്യ",
     href: "/onam-sadya-catering",
-    summary: "The festival feast for your family, community or workplace. Book early for Thiruvonam week.",
+    summary: "The festival feast for family gatherings, communities and workplaces. Book early for Thiruvonam week.",
   },
   {
     id: "housewarming",
@@ -52,7 +52,7 @@ export const occasions: Occasion[] = [
     id: "family",
     name: "Family functions",
     href: "/family-function-catering",
-    summary: "Gatherings at home or at a hall where a traditional vegetarian Sadya belongs.",
+    summary: "Choroonu, naming ceremonies, anniversaries and poojas, with a full Sadya for your guests at home or at a hall.",
   },
   {
     id: "religious",
@@ -96,20 +96,20 @@ export type ExampleOccasion = { id: string; title: string; guests: string; point
 export const exampleOccasions: ExampleOccasion[] = [
   {
     id: "wedding-kochi",
-    title: "A wedding Sadya in Kochi",
-    guests: "Scenario: about 300 guests",
+    title: "A wedding Sadya",
+    guests: "Scenario: a large wedding, about 300 guests",
     points: ["Serving planned around the muhurtham time", "A traditional leaf, with the family's choice of payasam", "Serving staff and paper rolls requested", "Quote shared after the dishes and arrangements are agreed"],
   },
   {
     id: "onam-angamaly",
-    title: "An Onam Sadya in Angamaly",
-    guests: "Scenario: about 120 guests",
+    title: "An Onam Sadya",
+    guests: "Scenario: a festival gathering, about 120 guests",
     points: ["Date booked early for the festival days", "Dishes agreed with the organisers", "Glasses and cleaning help after the meal", "Venue confirmed before the quote"],
   },
   {
     id: "family-perumbavoor",
-    title: "A family function at home in Perumbavoor",
-    guests: "Scenario: about 60 guests",
+    title: "A family function at home",
+    guests: "Scenario: a family ceremony at home",
     points: ["A smaller selection chosen with the family", "Serving time fixed around the function", "Only the help the family asked for", "Everything confirmed on WhatsApp"],
   },
 ];

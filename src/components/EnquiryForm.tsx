@@ -5,6 +5,7 @@ import { business, whatsappLink } from "@/content/business";
 import { occasions } from "@/content/occasions";
 import { packages, addOns } from "@/content/packages";
 import { WhatsAppIcon } from "./icons";
+import { track } from "@/lib/track";
 
 type Fields = {
   date: string;
@@ -94,6 +95,7 @@ export default function EnquiryForm({ defaultOccasion = "", defaultPackage = "",
     }
     const url = whatsappLink(buildEnquiryMessage(f));
     setSentUrl(url);
+    track("enquiry_submit", { occasion: f.occasion || "not_specified" });
     const w = window.open(url, "_blank", "noopener,noreferrer");
     if (!w) window.location.href = url;
   }

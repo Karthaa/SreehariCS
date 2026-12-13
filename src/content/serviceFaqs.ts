@@ -20,44 +20,32 @@ export const common = {
 const q = (q: string, a: string): FaqItem => ({ q, a });
 
 export const weddingFaqs: FaqItem[] = [
-  q("Do you cater for engagements as well as weddings?", "Yes. We cater for weddings and engagements, with a traditional leaf for every guest, planned with your family."),
+  q("Do you cater for the engagement (nischayam) as well as the wedding?", "Yes. We cater for weddings and engagements, with a traditional leaf for every guest, planned with your family."),
   q("Can the serving be timed to the muhurtham?", "Yes. Share your ceremony time when you enquire and we plan the serving around it."),
-  common.dishes,
-  common.staff,
-  common.price,
-  common.where,
+  q("How early should we enquire for a wedding?", "As soon as the muhurtham date is fixed, so we can check availability before you finalise the hall."),
+  q("Do you cater weddings outside Ernakulam district?", "We take selected weddings in parts of Alappuzha and Thrissur districts. Tell us the hall and the date, and we will confirm whether we can serve there."),
 ];
 
 export const onamFaqs: FaqItem[] = [
   q("When should we book an Onam Sadya?", "As early as you can. Send your date and guest count early so we can confirm availability for the festival days, especially Thiruvonam week."),
-  q("Do you cater Onam Sadya for workplaces and associations?", "Yes. We cater Onam Sadya for families, residents' associations and workplaces. Tell us the guest count and venue, and we will quote for it."),
-  common.dishes,
-  common.staff,
-  common.where,
+  q("Do you cater Onam Sadya for workplaces and associations?", "Yes. We cater Onam Sadya for family gatherings, residents' associations and workplaces. Tell us the guest count and venue, and we will quote for it."),
+  q("Can we have the Sadya on Uthradam or another festival day?", "Tell us the day and serving time you want, and we will confirm availability for that festival day when you enquire."),
 ];
 
 export const housewarmingFaqs: FaqItem[] = [
   q("Can the Sadya be planned around the housewarming ceremony?", "Yes. Tell us the ceremony time and we plan the serving around it, so the meal is ready when your guests sit down."),
   q("Can you serve at the new house?", "Tell us where the meal will be served, at the new house or at a hall nearby, along with the guest count. We talk through the arrangements with you before anything is agreed."),
-  common.dishes,
-  common.staff,
-  common.price,
 ];
 
 export const familyFaqs: FaqItem[] = [
-  q("Do you cater for smaller family gatherings?", "Yes. Family functions at home or at a hall are part of what we do. Share the approximate guest count and we will talk through a selection that suits it."),
+  q("Which family functions do you cater for?", "Choroonu, naming ceremonies, birthdays, wedding anniversaries, poojas and other planned family functions where a full Sadya is served to your guests. Share the date, the venue and the approximate guest count, and we will suggest a selection and send a quote."),
   q("Do you cater for birthdays?", "Yes. A traditional Sadya for a birthday in the family, with the payasam everyone waits for."),
-  common.dishes,
-  common.staff,
-  common.where,
 ];
 
 export const vegFaqs: FaqItem[] = [
   common.veg,
   q("Do you cater for religious and cultural occasions?", "Yes. We prepare pure vegetarian food for religious and cultural gatherings. Tell us about the occasion and its customs when you enquire."),
   q("Do you take bulk catering orders?", "Yes. For larger gatherings and orders, share the guest count and venue, and we will confirm what we can arrange."),
-  common.dishes,
-  common.price,
 ];
 
 export const sadyaFaqs: FaqItem[] = [
